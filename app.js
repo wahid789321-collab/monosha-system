@@ -313,13 +313,16 @@ function handleMaterialFile(file) {
       alert("الصورة جاهزة، دوسي حفظ المادة 📷");
     };
     img.src = URL.createObjectURL(file);
-  } else if (file.name.endsWith(".pdf")) {
-    $("materialText").value = "ملف PDF مرفق: " + file.name;
-  } else {
+  } else if (/\.(txt|md)$/i.test(file.name)) {
     file.text().then(t => $("materialText").value = t);
+  } else {
+    pendingFileName = file.name;
+    $("materialText").value = "ملف مرفق: " + file.name;
+    alert("الملف جاهز: " + file.name + "، دوسي حفظ المادة 📎");
   }
 }
 let pendingImage = "";
+let pendingFileName = "";
 $("materialFile").onchange = e => handleMaterialFile(e.target.files[0]);
 $("cameraFile").onchange = e => handleMaterialFile(e.target.files[0]);
 
@@ -327,7 +330,7 @@ $("summarizeBtn").onclick = () => {
   const title = $("materialTitle").value.trim() || "مادة بدون اسم";
   const text = $("materialText").value.trim();
   if (!text) { alert("حطي نص المادة الأول."); return; }
-  state.materials.unshift({ title, text, summary: summarize(text), image: pendingImage, date: todayKey() }); pendingImage = "";
+  state.materials.unshift({ title, text, summary: summarize(text), image: pendingImage, fileName: pendingFileName, date: todayKey() }); pendingImage = ""; pendingFileName = "";
   $("materialTitle").value = ""; $("materialText").value = "";
   save(); renderAll();
 };
