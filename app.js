@@ -205,10 +205,15 @@ window.deleteMaterial = i => { state.materials.splice(i, 1); save(); renderAll()
 function renderProjects() {
   $("projectsList").innerHTML = state.projects.map((p, i) =>
     `<div class="card"><h3>${esc(p.title)}</h3>
-     <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button>
+     <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button><button class="btn gold" onclick="fullscreenProject(${i})">⛶ شاشة كاملة</button>
      </div>
      <iframe id="projectFrame${i}" class="preview hidden" sandbox="allow-scripts" title="${esc(p.title)}"></iframe></div>`).join("");
 }
+window.fullscreenProject = i => {
+  openProject(i);
+  const frame = $("projectFrame" + i);
+  if (frame.requestFullscreen) frame.requestFullscreen();
+};
 window.openProject = i => {
   const frame = $("projectFrame" + i);
   frame.srcdoc = state.projects[i].code;
