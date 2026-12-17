@@ -239,6 +239,7 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
     $("section-" + btn.dataset.section).classList.add("active");
+    if (btn.dataset.section === "assistant") renderChat();
   };
 });
 
