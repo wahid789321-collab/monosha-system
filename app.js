@@ -209,12 +209,27 @@ $("saveProjectBtn").onclick = () => {
   save(); renderAll();
 };
 
-$("saveMessageBtn").onclick = () => {
+$("saveMessageBtn").onclick = async () => {
   const text = $("messageText").value.trim();
   if (!text) return;
   state.messages.push({ text, date: new Date().toLocaleString("ar-EG") });
   save(); renderAll();
   $("messageText").value = "";
+  if (window.FIREBASE_CONFIG && window.firebase) {
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+      await firebase.firestore().collection("messages").add({
+        text,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        read: false
+      });
+      $("messageStatus").textContent = "وصلت رسالتك ✓";
+      return;
+    } catch (e) {
+      $("messageStatus").textContent = "اتحفظت الرسالة، بس الإرسال الأونلاين ما كملش. جربي تاني.";
+      return;
+    }
+  }
   const wa = (state.settings.whatsapp || "").replace(/\D/g, "");
   const email = state.settings.email || "";
   if (wa) {

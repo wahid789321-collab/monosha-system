@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الأدمن | الرسائل</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="adminLogin" class="login-screen">
+  <div class="login-card">
+    <div class="logo">✦</div>
+    <h1>لوحة الأدمن</h1>
+    <p class="subtitle">دخول أحمد بس</p>
+    <input type="email" id="adminEmail" placeholder="الإيميل" autocomplete="username">
+    <input type="password" id="adminPassword" placeholder="كلمة المرور" autocomplete="current-password">
+    <button id="adminLoginBtn" class="btn gold full">دخول</button>
+    <p id="adminError" class="error"></p>
+  </div>
+</section>
+
+<div id="adminApp" class="app hidden">
+  <main class="main" style="width:100%">
+    <header>
+      <h1>💌 الرسائل اللي وصلت</h1>
+      <p id="adminStatus"></p>
+    </header>
+    <div class="row" style="margin-bottom:16px">
+      <button id="refreshBtn" class="btn gold">تحديث الرسائل</button>
+      <button id="adminLogoutBtn" class="btn outline">تسجيل الخروج</button>
+    </div>
+    <div id="adminMessages"></div>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
