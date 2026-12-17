@@ -12,7 +12,46 @@ state = Object.assign({
   settings: { whatsapp: "", email: "" }
 }, state);
 
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+const MONOSHA_EMAIL = "monosha@monosha-system.app";
+let cloudTimer = null;
+function cloudDb() {
+  if (!window.FIREBASE_CONFIG || !window.firebase) return null;
+  if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+  return firebase.firestore();
+}
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(state));
+  const db = cloudDb();
+  if (!db || !firebase.auth().currentUser) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(() => {
+    db.collection("users").doc("monosha").set({
+      wirdDone: state.wirdDone,
+      tasks: state.tasks,
+      materials: state.materials,
+      projects: state.projects,
+      messages: state.messages,
+      settings: state.settings,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).catch(() => {});
+  }, 800);
+}
+async function loadCloud() {
+  const db = cloudDb();
+  if (!db) return;
+  try {
+    const doc = await db.collection("users").doc("monosha").get();
+    if (doc.exists) {
+      const data = doc.data();
+      ["wirdDone", "tasks", "materials", "projects", "messages", "settings"].forEach(k => {
+        if (data[k] !== undefined) state[k] = data[k];
+      });
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } else {
+      save();
+    }
+  } catch (e) {}
+}
 function hash(text) {
   let h = 0;
   for (let i = 0; i < text.length; i++) h = ((h << 5) - h + text.charCodeAt(i)) | 0;
@@ -43,16 +82,33 @@ function todayWird() {
 }
 
 function setupLogin() {
-  $("loginHint").textContent = state.passwordHash
-    ? "ادخلي كلمة المرور عشان يفتح نظامك."
-    : "أول مرة: اختاري كلمة مرور لنظامك واحفظيها كويس.";
-  $("loginBtn").onclick = () => {
+  $("loginHint").textContent = "ادخلي كلمة مرورك عشان يفتح نظامك، وأول مرة اختاري كلمة مرور واحفظيها كويس.";
+  $("loginBtn").onclick = async () => {
     const pass = $("passwordInput").value.trim();
-    if (pass.length < 4) { $("loginError").textContent = "كلمة المرور لازم تكون 4 حروف أو أرقام على الأقل."; return; }
-    if (!state.passwordHash) { state.passwordHash = hash(pass); save(); }
-    else if (state.passwordHash !== hash(pass)) { $("loginError").textContent = "كلمة المرور غلط، جربي تاني."; return; }
-    sessionStorage.setItem("monoshaLoggedIn", "1");
-    showAfterLogin();
+    if (pass.length < 6) { $("loginError").textContent = "كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل."; return; }
+    $("loginError").textContent = "";
+    $("loginBtn").textContent = "بنفتح نظامك...";
+    try {
+      cloudDb();
+      try {
+        await firebase.auth().signInWithEmailAndPassword(MONOSHA_EMAIL, pass);
+      } catch (e) {
+        if (e.code === "auth/user-not-found" || e.code === "auth/invalid-credential") {
+          try {
+            await firebase.auth().createUserWithEmailAndPassword(MONOSHA_EMAIL, pass);
+          } catch (e2) {
+            if (e2.code === "auth/email-already-in-use") throw e;
+            throw e2;
+          }
+        } else throw e;
+      }
+      await loadCloud();
+      sessionStorage.setItem("monoshaLoggedIn", "1");
+      showAfterLogin();
+    } catch (e) {
+      $("loginError").textContent = "كلمة المرور غلط، جربي تاني.";
+    }
+    $("loginBtn").textContent = "دخول";
   };
   $("passwordInput").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
 }
@@ -160,7 +216,11 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
 
 $("lockDoneBtn").onclick = markWirdDone;
 $("wirdDoneBtn").onclick = () => { markWirdDone(); };
-$("logoutBtn").onclick = () => { sessionStorage.removeItem("monoshaLoggedIn"); location.reload(); };
+$("logoutBtn").onclick = async () => {
+  sessionStorage.removeItem("monoshaLoggedIn");
+  try { cloudDb(); await firebase.auth().signOut(); } catch (e) {}
+  location.reload();
+};
 
 $("addTaskBtn").onclick = () => {
   const text = $("taskInput").value.trim();
@@ -250,17 +310,26 @@ $("saveSettingsBtn").onclick = () => {
   $("settingsStatus").textContent = "اتحفظت الإعدادات ✓";
 };
 
-$("changePasswordBtn").onclick = () => {
+$("changePasswordBtn").onclick = async () => {
   const pass = $("newPassword").value.trim();
-  if (pass.length < 4) { alert("كلمة المرور لازم تكون 4 على الأقل."); return; }
-  state.passwordHash = hash(pass);
-  save();
-  $("newPassword").value = "";
-  alert("اتغيرت كلمة المرور ✓");
+  if (pass.length < 6) { alert("كلمة المرور لازم تكون 6 على الأقل."); return; }
+  try {
+    cloudDb();
+    await firebase.auth().currentUser.updatePassword(pass);
+    $("newPassword").value = "";
+    alert("اتغيرت كلمة المرور ✓");
+  } catch (e) {
+    alert("ما عرفناش نغير كلمة المرور، سجلي خروج وادخلي تاني وجربي.");
+  }
 };
 
 setupLogin();
-if (sessionStorage.getItem("monoshaLoggedIn")) showAfterLogin();
+if (sessionStorage.getItem("monoshaLoggedIn")) {
+  cloudDb();
+  firebase.auth().onAuthStateChanged(async user => {
+    if (user) { await loadCloud(); showAfterLogin(); }
+  });
+}
 
 // مساعد منوشة الذكي
 function addChatMsg(text, who) {
