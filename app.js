@@ -313,6 +313,26 @@ function handleMaterialFile(file) {
       alert("الصورة جاهزة، دوسي حفظ المادة 📷");
     };
     img.src = URL.createObjectURL(file);
+  } else if (/\.pdf$/i.test(file.name)) {
+    pendingFileName = file.name;
+    $("materialText").value = "جاري قراءة ملف PDF... ⏳";
+    file.arrayBuffer().then(async buf => {
+      try {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        let text = "";
+        for (let p = 1; p <= Math.min(pdf.numPages, 30); p++) {
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          text += content.items.map(i => i.str).join(" ") + "\n";
+        }
+        $("materialText").value = text.trim() || "الملف ده صور ومفيهوش نص، صوّري الصفحات بالكاميرا أو ابعتيه لمساعد منوشة.";
+        alert("اتقرأ الملف ✅ دوسي لخصي واحفظي");
+      } catch (e) {
+        $("materialText").value = "ملف PDF مرفق: " + file.name;
+        alert("معرفتش أقرأ الملف، ابعتيه لمساعد منوشة يلخصهولك 🤖");
+      }
+    });
   } else if (/\.(txt|md)$/i.test(file.name)) {
     file.text().then(t => $("materialText").value = t);
   } else {
