@@ -165,3 +165,6 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 .envelope-icon{font-size:3.2rem;animation:floaty 2.4s ease-in-out infinite}
 .envelope small{display:block;color:#be185d;font-weight:700;margin-top:4px}
 .envelope-body{margin-top:18px;background:rgba(255,255,255,.9);border:1px solid rgba(192,132,252,.4);border-radius:20px;padding:20px;line-height:2.1;text-align:right;white-space:pre-line;animation:fadeUp .4s ease both}
+.hero-text{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid rgba(192,132,252,.5);border-radius:24px;padding:20px 24px;box-shadow:0 18px 40px rgba(147,51,234,.2)}
+.hero-title{color:#2e1065!important;text-shadow:none!important}
+.hero-text p{color:#4c1d95!important}
