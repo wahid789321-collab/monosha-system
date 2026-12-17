@@ -23,7 +23,7 @@ if (!window.FIREBASE_CONFIG) {
   auth.onAuthStateChanged(user => {
     $("adminLogin").classList.toggle("hidden", !!user);
     $("adminApp").classList.toggle("hidden", !user);
-    if (user) loadMessages();
+    if (user) { loadMessages(); loadProjects(); }
   });
 
   async function loadMessages() {
@@ -48,6 +48,39 @@ if (!window.FIREBASE_CONFIG) {
       $("adminStatus").textContent = "حصلت مشكلة وإحنا بنجيب الرسائل، اتأكد من قواعد Firestore.";
     }
   }
+  async function loadProjects() {
+    try {
+      const doc = await db.collection("users").doc("monosha").get();
+      const projects = (doc.exists && doc.data().projects) || [];
+      $("adminProjects").innerHTML = projects.map((p,i)=>`<div class="row" style="margin-top:10px"><span>${esc(p.title)}</span><button class="small-btn" onclick="deleteAdminProject(${i})">حذف</button></div>`).join("");
+    } catch(e) {}
+  }
+  window.deleteAdminProject = async i => {
+    const ref = db.collection("users").doc("monosha");
+    const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+    const projects = data.projects || []; projects.splice(i,1);
+    await ref.set({ projects }, { merge: true }); loadProjects();
+  };
+  $("adminProjectFile").onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    if (!$("adminProjectTitle").value) $("adminProjectTitle").value = file.name.replace(/\.[^.]+$/, "");
+    file.text().then(t => $("adminProjectCode").value = t);
+  };
+  $("adminAddProjectBtn").onclick = async () => {
+    const title = $("adminProjectTitle").value.trim() || "مشروع HTML";
+    const code = $("adminProjectCode").value.trim();
+    if (!code) { $("adminProjectStatus").textContent = "حط الكود الأول."; return; }
+    try {
+      const ref = db.collection("users").doc("monosha");
+      const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+      const projects = data.projects || [];
+      projects.unshift({ title, code, date: new Date().toISOString().slice(0,10) });
+      await ref.set({ projects }, { merge: true });
+      $("adminProjectTitle").value = ""; $("adminProjectCode").value = "";
+      $("adminProjectStatus").textContent = "اتضاف المشروع وهيظهر عند منوشة ✓";
+      loadProjects();
+    } catch(e) { $("adminProjectStatus").textContent = "حصلت مشكلة، جرب تاني."; }
+  };
   window.markRead = async id => { await db.collection("messages").doc(id).update({ read: true }); loadMessages(); };
   window.deleteMessage = async id => { if (confirm("متأكد إنك عاوز تحذف الرسالة دي؟")) { await db.collection("messages").doc(id).delete(); loadMessages(); } };
 }

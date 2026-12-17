@@ -204,7 +204,7 @@ function renderProjects() {
   $("projectsList").innerHTML = state.projects.map((p, i) =>
     `<div class="card"><h3>${esc(p.title)}</h3>
      <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button>
-     <button class="small-btn" onclick="deleteProject(${i})">حذف</button></div>
+     </div>
      <iframe id="projectFrame${i}" class="preview hidden" sandbox="allow-scripts" title="${esc(p.title)}"></iframe></div>`).join("");
 }
 window.openProject = i => {
@@ -283,28 +283,8 @@ $("summarizeBtn").onclick = () => {
   save(); renderAll();
 };
 
-$("projectFile").onchange = e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (!$("projectTitle").value) $("projectTitle").value = file.name.replace(/\.[^.]+$/, "");
-  file.text().then(t => $("projectCode").value = t);
-};
 
-$("previewProjectBtn").onclick = () => {
-  const frame = $("projectPreview");
-  frame.srcdoc = $("projectCode").value;
-  frame.classList.remove("hidden");
-};
 
-$("saveProjectBtn").onclick = () => {
-  const title = $("projectTitle").value.trim() || "مشروع HTML";
-  const code = $("projectCode").value.trim();
-  if (!code) { alert("حطي كود HTML الأول."); return; }
-  state.projects.unshift({ title, code, date: todayKey() });
-  $("projectTitle").value = ""; $("projectCode").value = "";
-  $("projectPreview").classList.add("hidden");
-  save(); renderAll();
-};
 
 $("saveMessageBtn").onclick = async () => {
   const text = $("messageText").value.trim();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لوحة الأدمن | الرسائل</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <section id="adminLogin" class="login-screen">
@@ -29,6 +29,17 @@
       <button id="refreshBtn" class="btn gold">تحديث الرسائل</button>
       <button id="adminLogoutBtn" class="btn outline">تسجيل الخروج</button>
     </div>
+    <div class="card">
+      <h3>💻 إضافة مشروع HTML لمنوشة</h3>
+      <input id="adminProjectTitle" placeholder="اسم المشروع">
+      <textarea id="adminProjectCode" rows="8" class="code" placeholder="الصق كود HTML هنا..."></textarea>
+      <div class="row">
+        <label class="btn outline file-label">ارفع ملف HTML<input type="file" id="adminProjectFile" accept=".html,.htm" hidden></label>
+        <button id="adminAddProjectBtn" class="btn gold">إضافة المشروع</button>
+      </div>
+      <p id="adminProjectStatus" class="status"></p>
+      <div id="adminProjects"></div>
+    </div>
     <div id="adminMessages"></div>
   </main>
 </div>
@@ -37,6 +48,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js?v=2"></script>
-<script src="admin.js"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>
