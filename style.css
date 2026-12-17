@@ -87,3 +87,5 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
   .wird-text{font-size:1.2rem;line-height:2.1;max-height:50vh}
   h1{font-size:1.6rem}
 }
+.material-img{width:100%;border-radius:14px;margin:10px 0;border:1px solid rgba(212,175,55,.35)}
+.file-label{cursor:pointer;text-align:center}

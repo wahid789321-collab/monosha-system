@@ -9,6 +9,7 @@ state = Object.assign({
   materials: [],
   projects: [],
   messages: [],
+  chat: [],
   settings: { whatsapp: "", email: "" }
 }, state);
 
@@ -31,6 +32,7 @@ function save() {
       materials: state.materials,
       projects: state.projects,
       messages: state.messages,
+      chat: state.chat,
       settings: state.settings,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).catch(() => {});
@@ -43,7 +45,7 @@ async function loadCloud() {
     const doc = await db.collection("users").doc("monosha").get();
     if (doc.exists) {
       const data = doc.data();
-      ["wirdDone", "tasks", "materials", "projects", "messages", "settings"].forEach(k => {
+      ["wirdDone", "tasks", "materials", "projects", "messages", "settings", "chat"].forEach(k => {
         if (data[k] !== undefined) state[k] = data[k];
       });
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -161,7 +163,7 @@ function renderAll() {
   $("statMessages").textContent = state.messages.length;
   $("settingWhatsapp").value = state.settings.whatsapp || "";
   $("settingEmail").value = state.settings.email || "";
-  renderTasks(); renderWirdHistory(); renderMaterials(); renderProjects(); renderMessages();
+  renderTasks(); renderWirdHistory(); renderMaterials(); renderProjects(); renderMessages(); renderChat();
 }
 
 function renderTasks() {
@@ -193,7 +195,7 @@ function summarize(text) {
 
 function renderMaterials() {
   $("materialsList").innerHTML = state.materials.map((m, i) =>
-    `<div class="card"><h3>${esc(m.title)}</h3><p class="summary">${esc(m.summary)}</p>
+    `<div class="card"><h3>${esc(m.title)}</h3>${m.image ? `<img class="material-img" src="${m.image}" alt="">` : ""}<p class="summary">${esc(m.summary)}</p>
      <button class="small-btn" onclick="deleteMaterial(${i})">حذف</button></div>`).join("");
 }
 window.deleteMaterial = i => { state.materials.splice(i, 1); save(); renderAll(); };
@@ -212,6 +214,11 @@ window.openProject = i => {
 };
 window.deleteProject = i => { state.projects.splice(i, 1); save(); renderAll(); };
 
+function renderChat() {
+  if (!state.chat || !state.chat.length) return;
+  $("chatBox").innerHTML = state.chat.map(m => `<div class="chat-msg ${m.role}">${esc(m.text)}</div>`).join("");
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+}
 function renderMessages() {
   $("messagesList").innerHTML = state.messages.slice().reverse().map(m =>
     `<li><span>${esc(m.text)}</span><span>${esc(m.date)}</span></li>`).join("") || "<li>لسه مفيش رسائل.</li>";
@@ -242,18 +249,36 @@ $("addTaskBtn").onclick = () => {
   save(); renderTasks();
 };
 
-$("materialFile").onchange = e => {
-  const file = e.target.files[0];
+function handleMaterialFile(file) {
   if (!file) return;
-  if (!$("materialTitle").value) $("materialTitle").value = file.name.replace(/\.[^.]+$/, "");
-  file.text().then(t => $("materialText").value = t);
-};
+  if (!$("materialTitle").value) $("materialTitle").value = file.name.replace(/\.[^.]+$/, "") || "صورة من الكاميرا";
+  if (file.type.startsWith("image/")) {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 900 / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * scale; canvas.height = img.height * scale;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      pendingImage = canvas.toDataURL("image/jpeg", 0.72);
+      $("materialText").value = $("materialText").value || "صورة مرفقة 📷";
+      alert("الصورة جاهزة، دوسي حفظ المادة 📷");
+    };
+    img.src = URL.createObjectURL(file);
+  } else if (file.name.endsWith(".pdf")) {
+    $("materialText").value = "ملف PDF مرفق: " + file.name;
+  } else {
+    file.text().then(t => $("materialText").value = t);
+  }
+}
+let pendingImage = "";
+$("materialFile").onchange = e => handleMaterialFile(e.target.files[0]);
+$("cameraFile").onchange = e => handleMaterialFile(e.target.files[0]);
 
 $("summarizeBtn").onclick = () => {
   const title = $("materialTitle").value.trim() || "مادة بدون اسم";
   const text = $("materialText").value.trim();
   if (!text) { alert("حطي نص المادة الأول."); return; }
-  state.materials.unshift({ title, text, summary: summarize(text), date: todayKey() });
+  state.materials.unshift({ title, text, summary: summarize(text), image: pendingImage, date: todayKey() }); pendingImage = "";
   $("materialTitle").value = ""; $("materialText").value = "";
   save(); renderAll();
 };
@@ -357,6 +382,7 @@ async function sendChat() {
   if (!text) return;
   $("chatInput").value = "";
   addChatMsg(text, "user");
+  state.chat = state.chat || []; state.chat.push({ role: "user", text }); save();
   if (!window.AI_ENDPOINT) {
     addChatMsg("أنا لسه بجهز وهرتبط قريب إن شاء الله ✨", "bot");
     return;
@@ -370,10 +396,12 @@ async function sendChat() {
     });
     const data = await res.json();
     waiting.textContent = data.reply || data.answer || data.text || "معلش، ما عرفتش أرد المرة دي. جربي تاني.";
+    state.chat.push({ role: "bot", text: waiting.textContent }); state.chat = state.chat.slice(-100); save();
   } catch (e) {
     waiting.textContent = "حصلت مشكلة في الاتصال، جربي تاني كمان شوية.";
   }
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
 }
 $("chatSendBtn").onclick = sendChat;
+$("clearChatBtn").onclick = () => { state.chat = []; save(); $("chatBox").innerHTML = '<div class="chat-msg bot">أهلًا منوشة ✨ أنا مساعدك الذكي، اسأليني أي حاجة.</div>'; };
 $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
