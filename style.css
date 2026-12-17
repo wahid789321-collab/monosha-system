@@ -91,3 +91,7 @@ label{color:var(--muted);font-weight:700}
 .clickable{cursor:pointer;transition:transform .2s,box-shadow .2s}
 .clickable:active{transform:scale(.97)}
 .view-btn{margin-top:14px;padding:10px 26px}
+@media(max-width:820px){
+  .sidebar{top:0!important;bottom:auto!important;border-top:none!important;border-bottom:1px solid var(--border)!important;padding-top:env(safe-area-inset-top)}
+  .content{padding-top:96px!important;padding-bottom:24px!important}
+}
