@@ -95,3 +95,4 @@ label{color:var(--muted);font-weight:700}
   .sidebar{top:0!important;bottom:auto!important;border-top:none!important;border-bottom:1px solid var(--border)!important;padding-top:env(safe-area-inset-top)}
   .content{padding-top:96px!important;padding-bottom:24px!important}
 }
+@media(max-width:820px){.main{padding:96px 14px 24px!important}.brand{display:none}}
