@@ -161,3 +161,7 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 .folder-card .row{gap:10px}
 .folder-card .btn.gold{flex:1}
 .folder-card .btn.outline{flex:1}
+.envelope{background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(252,231,243,.9));border:1px solid rgba(244,114,182,.5);border-radius:26px;padding:24px;margin-bottom:14px;text-align:center;cursor:pointer;box-shadow:0 18px 40px rgba(236,72,153,.2);color:#2e1065}
+.envelope-icon{font-size:3.2rem;animation:floaty 2.4s ease-in-out infinite}
+.envelope small{display:block;color:#be185d;font-weight:700;margin-top:4px}
+.envelope-body{margin-top:18px;background:rgba(255,255,255,.9);border:1px solid rgba(192,132,252,.4);border-radius:20px;padding:20px;line-height:2.1;text-align:right;white-space:pre-line;animation:fadeUp .4s ease both}

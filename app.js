@@ -245,8 +245,10 @@ function renderChat() {
 }
 function renderInbox() {
   $("inboxList").innerHTML = (state.inbox || []).map((m, i) =>
-    `<div class="chat-msg bot" style="max-width:100%;margin-bottom:10px">${esc(m.text)}<div class="status">${esc(m.date || "")}</div><button class="small-btn" onclick="deleteInbox(${i})">مسح</button></div>`).reverse().join("") || "<p>لسه مفيش رسائل.</p>";
+    `<div class="envelope" onclick="toggleInbox(${i})"><div class="envelope-icon">💌</div><strong>رسالة من الباشمهندس</strong><small>دوسي عشان تفتحيها 💗</small><div class="status">${esc(m.date || "")}</div>
+     <div class="envelope-body hidden" id="inbox${i}">${esc(m.text)}<br><button class="small-btn" onclick="event.stopPropagation();deleteInbox(${i})">مسح</button></div></div>`).reverse().join("") || "<p>لسه مفيش رسائل.</p>";
 }
+window.toggleInbox = i => $("inbox" + i).classList.toggle("hidden");
 window.deleteInbox = i => { state.inbox.splice(i, 1); save(); renderAll(); };
 window.deleteMessage = i => { state.messages.splice(i, 1); save(); renderAll(); };
 function renderMessages() {
