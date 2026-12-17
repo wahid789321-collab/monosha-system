@@ -81,6 +81,19 @@ if (!window.FIREBASE_CONFIG) {
       loadProjects();
     } catch(e) { $("adminProjectStatus").textContent = "حصلت مشكلة، جرب تاني."; }
   };
+  $("adminSendBtn").onclick = async () => {
+    const text = $("adminMessageText").value.trim();
+    if (!text) return;
+    try {
+      const ref = db.collection("users").doc("monosha");
+      const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+      const inbox = data.inbox || [];
+      inbox.push({ text, date: new Date().toLocaleString("ar-EG") });
+      await ref.set({ inbox }, { merge: true });
+      $("adminMessageText").value = "";
+      $("adminSendStatus").textContent = "وصلت رسالتك لمنوشة ✓";
+    } catch(e) { $("adminSendStatus").textContent = "حصلت مشكلة، جرب تاني."; }
+  };
   window.markRead = async id => { await db.collection("messages").doc(id).update({ read: true }); loadMessages(); };
   window.deleteMessage = async id => { if (confirm("متأكد إنك عاوز تحذف الرسالة دي؟")) { await db.collection("messages").doc(id).delete(); loadMessages(); } };
 }

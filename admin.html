@@ -29,6 +29,12 @@
       <button id="refreshBtn" class="btn gold">تحديث الرسائل</button>
       <button id="adminLogoutBtn" class="btn outline">تسجيل الخروج</button>
     </div>
+    <div class="card highlight">
+      <h3>💌 ابعت رسالة لمنوشة</h3>
+      <textarea id="adminMessageText" rows="4" placeholder="اكتب رسالتك ليها..."></textarea>
+      <button id="adminSendBtn" class="btn gold">إرسال الرسالة</button>
+      <p id="adminSendStatus" class="status"></p>
+    </div>
     <div class="card">
       <h3>💻 إضافة مشروع HTML لمنوشة</h3>
       <input id="adminProjectTitle" placeholder="اسم المشروع">
@@ -48,6 +54,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js?v=2"></script>
-<script src="admin.js?v=2"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

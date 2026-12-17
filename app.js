@@ -10,6 +10,7 @@ state = Object.assign({
   projects: [],
   messages: [],
   chat: [],
+  inbox: [],
   settings: { whatsapp: "", email: "" }
 }, state);
 
@@ -33,6 +34,7 @@ function save() {
       projects: state.projects,
       messages: state.messages,
       chat: state.chat,
+      inbox: state.inbox,
       settings: state.settings,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).catch(() => {});
@@ -45,7 +47,7 @@ async function loadCloud() {
     const doc = await db.collection("users").doc("monosha").get();
     if (doc.exists) {
       const data = doc.data();
-      ["wirdDone", "tasks", "materials", "projects", "messages", "settings", "chat"].forEach(k => {
+      ["wirdDone", "tasks", "materials", "projects", "messages", "settings", "chat", "inbox"].forEach(k => {
         if (data[k] !== undefined) state[k] = data[k];
       });
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -219,7 +221,12 @@ function renderChat() {
   $("chatBox").innerHTML = state.chat.map(m => `<div class="chat-msg ${m.role}">${esc(m.text)}</div>`).join("");
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
 }
+function renderInbox() {
+  $("inboxList").innerHTML = (state.inbox || []).slice().reverse().map(m =>
+    `<div class="chat-msg bot" style="max-width:100%;margin-bottom:10px">${esc(m.text)}<div class="status">${esc(m.date || "")}</div></div>`).join("") || "<p>لسه مفيش رسائل.</p>";
+}
 function renderMessages() {
+  renderInbox();
   $("messagesList").innerHTML = state.messages.slice().reverse().map(m =>
     `<li><span>${esc(m.text)}</span><span>${esc(m.date)}</span></li>`).join("") || "<li>لسه مفيش رسائل.</li>";
 }
