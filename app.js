@@ -344,6 +344,7 @@ function handleMaterialFile(file) {
 let pendingImage = "";
 let pendingFileName = "";
 $("materialFile").onchange = e => handleMaterialFile(e.target.files[0]);
+document.querySelectorAll(".materialFileInput").forEach(input => input.onchange = e => handleMaterialFile(e.target.files[0]));
 $("cameraFile").onchange = e => handleMaterialFile(e.target.files[0]);
 
 $("summarizeBtn").onclick = () => {

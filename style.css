@@ -137,3 +137,16 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 @media(max-width:820px){.hero-title{font-size:2rem}}
 .material-card,.card p,.card span{color:#4c1d95}
 .small-btn{background:rgba(236,72,153,.16)!important;color:#be185d!important;border:1px solid rgba(236,72,153,.45)!important}
+.materials-head{text-align:center;margin-bottom:20px}
+.materials-head h1{font-size:2.3rem;color:#2e1065}
+.materials-head p{color:#7e57c2;font-weight:700}
+.file-types{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.file-type{background:rgba(255,255,255,.78);border:1px solid rgba(192,132,252,.45);border-radius:24px;padding:22px 10px;text-align:center;cursor:pointer;box-shadow:0 16px 36px rgba(147,51,234,.14);display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .2s}
+.file-type:active{transform:scale(.96)}
+.ft-icon{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.15rem;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.file-type.pdf .ft-icon{background:linear-gradient(145deg,#ef4444,#dc2626)}
+.file-type.ppt .ft-icon{background:linear-gradient(145deg,#fb923c,#ea580c);border-radius:50%}
+.file-type.word .ft-icon{background:linear-gradient(145deg,#3b82f6,#1d4ed8)}
+.file-type.img .ft-icon{background:linear-gradient(145deg,#a855f7,#ec4899);font-size:1.7rem}
+.file-type small{color:#7e57c2}
+@media(max-width:820px){.file-types{grid-template-columns:repeat(2,1fr)}}

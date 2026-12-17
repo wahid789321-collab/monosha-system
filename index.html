@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>منوشة | نظامي الدراسي</title>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -98,13 +98,19 @@
 
     <!-- المواد -->
     <section id="section-materials" class="page">
-      <header><h1><span class="nav-icon">📖</span><span>موادي</span></h1><p>حطي المادة هنا، والنظام يلخصهالك في نقط.</p></header>
+      <header class="materials-head"><h1>موادي والتلخيص ✨</h1><p>ارفعي ملفاتك، نظميها، ولخصيها في ثوانٍ</p></header>
+      <div class="file-types">
+        <label class="file-type pdf"><span class="ft-icon">PDF</span><strong>PDF</strong><small>ملفات PDF</small><input type="file" class="materialFileInput" accept=".pdf" hidden></label>
+        <label class="file-type ppt"><span class="ft-icon">P</span><strong>PowerPoint</strong><small>عروض تقديمية</small><input type="file" class="materialFileInput" accept=".ppt,.pptx" hidden></label>
+        <label class="file-type word"><span class="ft-icon">W</span><strong>Word</strong><small>ملفات Word</small><input type="file" class="materialFileInput" accept=".doc,.docx" hidden></label>
+        <label class="file-type img"><span class="ft-icon">🖼️</span><strong>صورة</strong><small>صور الصفحات</small><input type="file" class="materialFileInput" accept="image/*" hidden></label>
+      </div>
       <div class="card">
         <input id="materialTitle" placeholder="اسم المادة أو الدرس">
         <textarea id="materialText" rows="8" placeholder="الصقي نص المادة هنا..."></textarea>
         <div class="row">
           <label class="btn outline file-label">📷 صوّري بالكاميرا<input type="file" id="cameraFile" accept="image/*" capture="environment" hidden></label>
-          <label class="btn outline file-label">📎 ارفعي أي ملف<input type="file" id="materialFile" accept="image/*,.txt,.md,.pdf" hidden></label>
+          <label class="btn outline file-label">📎 ارفعي أي ملف<input type="file" id="materialFile" accept="*/*" hidden></label>
           <button id="summarizeBtn" class="btn gold">لخصي واحفظي</button>
         </div>
       </div>
@@ -183,6 +189,6 @@
 <script src="firebase-config.js?v=2"></script>
 <script src="ai-config.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>
