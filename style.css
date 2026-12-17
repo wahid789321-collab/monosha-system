@@ -151,3 +151,7 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 .file-type small{color:#7e57c2}
 @media(max-width:820px){.file-types{grid-template-columns:repeat(2,1fr)}}
 .summary{color:#2e1065!important;font-weight:600;line-height:2;white-space:pre-line;margin-top:16px;background:rgba(255,255,255,.85);border:1px solid rgba(192,132,252,.4);border-radius:18px;padding:18px}
+.folder-card{border-radius:26px!important}
+.folder-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.folder-icon{font-size:2.2rem;background:linear-gradient(145deg,#fef3c7,#fde68a);border-radius:16px;padding:8px 12px;box-shadow:0 12px 26px rgba(245,158,11,.3)}
+.folder-head h3{margin:0;color:#2e1065}

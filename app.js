@@ -197,7 +197,7 @@ function summarize(text) {
 
 function renderMaterials() {
   $("materialsList").innerHTML = state.materials.map((m, i) =>
-    `<div class="card"><h3>${esc(m.title)}</h3>${m.image ? `<img class="material-img" src="${m.image}" alt="">` : ""}
+    `<div class="card folder-card"><div class="folder-head"><span class="folder-icon">📁</span><h3>${esc(m.title)}</h3></div>${m.image ? `<img class="material-img" src="${m.image}" alt="">` : ""}
      <div class="row"><button class="btn gold" onclick="toggleSummary(${i})">عرض الملخص 👁️</button>
      <button class="btn outline" onclick="downloadSummary(${i})">نزّليه PDF 📥</button>
      <button class="small-btn" onclick="deleteMaterial(${i})">حذف</button></div>
