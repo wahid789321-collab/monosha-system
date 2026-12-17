@@ -30,7 +30,7 @@
     <div class="wird-box">
       <h2 id="lockWirdTitle"></h2>
       <p id="lockWirdDetail"></p>
-      <a id="lockWirdLink" class="btn outline" target="_blank" rel="noopener">افتحي الورد للقراءة</a>
+      <div id="lockWirdText" class="wird-text">بنحمل الورد...</div>
     </div>
     <button id="lockDoneBtn" class="btn gold full">قرأت وردي ✓</button>
   </div>
@@ -86,9 +86,10 @@
         <h2 id="wirdTitle"></h2>
         <p id="wirdDetail"></p>
         <div class="row">
-          <a id="wirdLink" class="btn gold" target="_blank" rel="noopener">افتحي الورد للقراءة</a>
+          
           <button id="wirdDoneBtn" class="btn outline">قرأت وردي ✓</button>
         </div>
+        <div id="wirdText" class="wird-text">بنحمل الورد...</div>
         <p id="wirdStatus" class="status"></p>
       </div>
       <div class="card"><h3>سجل الورد</h3><ul id="wirdHistory" class="list"></ul></div>
@@ -178,6 +179,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js?v=2"></script>
 <script src="ai-config.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

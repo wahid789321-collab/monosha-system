@@ -67,14 +67,29 @@ function esc(text) {
 }
 
 const wirdList = [
-  { title: "سورة الكهف", detail: "الآيات 1 - 10", url: "https://quran.com/18/1-10" },
-  { title: "سورة يس", detail: "الآيات 1 - 20", url: "https://quran.com/36/1-20" },
-  { title: "سورة الملك", detail: "السورة كاملة", url: "https://quran.com/67" },
-  { title: "سورة الرحمن", detail: "الآيات 1 - 30", url: "https://quran.com/55/1-30" },
-  { title: "سورة البقرة", detail: "الآيات 1 - 20", url: "https://quran.com/2/1-20" },
-  { title: "سورة آل عمران", detail: "الآيات 1 - 20", url: "https://quran.com/3/1-20" },
-  { title: "سورة الإخلاص والمعوذتين", detail: "ثلاث مرات", url: "https://quran.com/112" }
+  { title: "سورة الكهف", detail: "الآيات 1 - 10", surah: 18, from: 1, to: 10 },
+  { title: "سورة يس", detail: "الآيات 1 - 20", surah: 36, from: 1, to: 20 },
+  { title: "سورة الملك", detail: "السورة كاملة", surah: 67, from: 1, to: 30 },
+  { title: "سورة الرحمن", detail: "الآيات 1 - 30", surah: 55, from: 1, to: 30 },
+  { title: "سورة البقرة", detail: "الآيات 1 - 20", surah: 2, from: 1, to: 20 },
+  { title: "سورة آل عمران", detail: "الآيات 1 - 20", surah: 3, from: 1, to: 20 },
+  { title: "سورة الإخلاص", detail: "السورة كاملة ثلاث مرات", surah: 112, from: 1, to: 4 }
 ];
+async function loadWirdText() {
+  const wird = todayWird();
+  try {
+    const res = await fetch("https://api.alquran.cloud/v1/surah/" + wird.surah + "/quran-uthmani");
+    const json = await res.json();
+    const ayahs = json.data.ayahs.slice(wird.from - 1, wird.to);
+    const html = ayahs.map(a => esc(a.text) + ' <span class="ayah-num">﴿' + a.numberInSurah + '﴾</span>').join(" ");
+    $("lockWirdText").innerHTML = html;
+    $("wirdText").innerHTML = html;
+  } catch (e) {
+    const msg = "ما عرفناش نحمل الورد، اتأكدي من النت واعملي تحديث للصفحة.";
+    $("lockWirdText").textContent = msg;
+    $("wirdText").textContent = msg;
+  }
+}
 function todayWird() {
   const d = new Date();
   const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
@@ -115,7 +130,7 @@ function showAfterLogin() {
   const wird = todayWird();
   $("lockWirdTitle").textContent = wird.title;
   $("lockWirdDetail").textContent = wird.detail;
-  $("lockWirdLink").href = wird.url;
+  loadWirdText();
   if (state.wirdDone[todayKey()]) openApp();
   else $("wirdLock").classList.remove("hidden");
 }
@@ -139,7 +154,6 @@ function renderAll() {
   $("homeWirdStatus").textContent = state.wirdDone[todayKey()] ? "خلصتي ورد النهارده ✓" : "لسه ما خلصتيش ورد النهارده";
   $("wirdTitle").textContent = wird.title;
   $("wirdDetail").textContent = wird.detail;
-  $("wirdLink").href = wird.url;
   $("wirdStatus").textContent = state.wirdDone[todayKey()] ? "ورد النهارده اتقرأ ✓" : "";
   $("statMaterials").textContent = state.materials.length;
   $("statProjects").textContent = state.projects.length;
