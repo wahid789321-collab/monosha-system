@@ -91,15 +91,10 @@ function setupLogin() {
     try {
       cloudDb();
       try {
-        await firebase.auth().signInWithEmailAndPassword(MONOSHA_EMAIL, pass);
+        await firebase.auth().createUserWithEmailAndPassword(MONOSHA_EMAIL, pass);
       } catch (e) {
-        if (e.code === "auth/user-not-found" || e.code === "auth/invalid-credential") {
-          try {
-            await firebase.auth().createUserWithEmailAndPassword(MONOSHA_EMAIL, pass);
-          } catch (e2) {
-            if (e2.code === "auth/email-already-in-use") throw e;
-            throw e2;
-          }
+        if (e.code === "auth/email-already-in-use") {
+          await firebase.auth().signInWithEmailAndPassword(MONOSHA_EMAIL, pass);
         } else throw e;
       }
       await loadCloud();
