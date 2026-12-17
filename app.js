@@ -202,7 +202,14 @@ function renderMaterials() {
 }
 window.deleteMaterial = i => { state.materials.splice(i, 1); save(); renderAll(); };
 
-function renderProjects() {
+async function renderProjects() {
+  if (!state.projects.some(p => p.title.includes("بحبك يا منوشة"))) {
+    try {
+      const code = await (await fetch("love.html")).text();
+      state.projects.unshift({ title: "بحبك يا منوشة 💗", code, date: "17 / 12 / 2026" });
+      save();
+    } catch (e) {}
+  }
   $("projectsList").innerHTML = state.projects.map((p, i) =>
     `<div class="card"><h3>${esc(p.title)}</h3>
      <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button><button class="btn gold" onclick="fullscreenProject(${i})">⛶ شاشة كاملة</button><button class="btn outline" onclick="toggleMusic(this)">🎵 ميوزك هادية</button>

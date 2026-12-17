@@ -1,60 +1,75 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بحبك يا منوشة</title><style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100vw}
-body{font-family:sans-serif;background:radial-gradient(700px 500px at 85% 0,rgba(236,72,153,.55),transparent 60%),radial-gradient(700px 500px at 0 60%,rgba(124,58,237,.55),transparent 60%),linear-gradient(170deg,#20093f,#0d0520);color:#fff;margin:0;padding:30px 16px 60px;text-align:center}
-h1{font-size:2.7rem;margin:10px 0;background:linear-gradient(135deg,#fbcfe8,#f472b6,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.heart{font-size:4.2rem;animation:beat 1s ease-in-out infinite}
+body{font-family:sans-serif;background:radial-gradient(700px 500px at 85% 0,rgba(236,72,153,.55),transparent 60%),radial-gradient(700px 500px at 0 100%,rgba(124,58,237,.55),transparent 60%),linear-gradient(170deg,#20093f,#0d0520);color:#fff;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 16px;text-align:center}
+.wrap{width:100%;max-width:620px}
+.heart{font-size:3.6rem;animation:beat 1s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.22)}45%{transform:scale(1.06)}}
-.card{background:rgba(255,255,255,.09);border:1px solid rgba(249,168,212,.5);border-radius:30px;padding:30px 24px;margin:24px auto;max-width:600px;backdrop-filter:blur(16px);box-shadow:0 26px 60px rgba(236,72,153,.35);opacity:0;transform:translateY(36px);transition:all .8s ease}
-.card.show{opacity:1;transform:none}
-.card h2{font-size:1.7rem;color:#fbcfe8}
-.type{font-size:1.28rem;line-height:2.15;min-height:60px;white-space:pre-line}
-button{font-family:inherit;font-weight:900;border:none;cursor:pointer;border-radius:999px;padding:17px 34px;font-size:1.18rem;color:#fff;background:linear-gradient(135deg,#ec4899,#a855f7);box-shadow:0 16px 38px rgba(236,72,153,.55);margin:8px}
-#happy{font-size:1.45rem;font-weight:900;color:#fbcfe8;min-height:95px;line-height:1.9}
+h1{font-size:2.4rem;background:linear-gradient(135deg,#fbcfe8,#f472b6,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0 18px}
+.card{background:rgba(255,255,255,.09);border:1px solid rgba(249,168,212,.5);border-radius:30px;padding:34px 26px;backdrop-filter:blur(16px);box-shadow:0 26px 60px rgba(236,72,153,.35);min-height:380px;display:flex;flex-direction:column;justify-content:center;animation:up .6s ease both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+h2{font-size:1.8rem;color:#fbcfe8;margin-top:0}
+#text{font-size:1.35rem;line-height:2.2;white-space:pre-line;min-height:150px}
+#text::after{content:"▌";color:#f472b6;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+button{font-family:inherit;font-weight:900;border:none;cursor:pointer;border-radius:999px;padding:17px 40px;font-size:1.2rem;color:#fff;background:linear-gradient(135deg,#ec4899,#a855f7);box-shadow:0 16px 38px rgba(236,72,153,.55);margin-top:22px;transition:all .3s}
+button:active{transform:scale(.95)}
+.hidden{display:none!important}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dot.active{background:#f472b6;transform:scale(1.35)}
 .float{position:fixed;bottom:-40px;max-width:40px;animation:rise linear infinite;pointer-events:none;z-index:0}
 @keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
-.big{font-size:2rem;font-weight:900;color:#f9a8d4}
 </style></head><body>
-<div class="heart">💗</div><h1>بحبك يا منوشة</h1><p>أول مشروع من قلبي ليكي 😍 انزلي لتحت وشوفي المفاجآت</p>
-<div class="card"><h2>🎵 أغنيتنا</h2><p class="type" data-text="خطفتي قلبي بعنيكي 💗
-وباب قلبي فتح ليكي
-خلاص العقدة هي اتفكت
-عددكي أهنيكي 😍"></p><audio id="song" loop preload="auto"></audio></div>
-<div class="card"><h2>💌 أول الحكاية</h2><p class="type" data-text="في 5 / 3 / 2024 عرفنا بعض لأول مرة 🌸
-يومها مكنتش أعرف إن الصدفة دي هتغير حياتي كلها
-وإن البنت اللي عرفتها هتبقى أجمل حاجة حصلتلي 💗"></p></div>
-<div class="card"><h2>📞 أول بحبك</h2><p class="type" data-text="في 9 / 3 / 2024 كلمتك فون لأول مرة 📞
-وقولتلك بحبك
-ومن يومها وقلبي اختارك
-ومفيش بعدك حبيب تاني 😍"></p></div>
-<div class="card"><h2>🎂 عيد ميلادك</h2><p class="big">10 / 5 / 2008</p><p class="type" data-text="أحلى يوم اتولدت فيه منوشة 🎂
-اليوم اللي الدنيا نورت فيه
-وكل سنة وانتي طيبة وجنبي يا أمورة 💗"></p></div>
-<div class="card"><h2>😍 رسايل سعيدة</h2><div id="happy">دوسي الزرار وخدي رسالة من قلبي ✨</div><button id="happyBtn">💗 رسالة جديدة</button></div>
-<div class="card"><h2>🌸 ليه بحبك؟</h2><p class="type" data-text="عشان ضحكتك بتنور يومي 😍
-عشان وجودك بيطمني 🤍
-عشان انتي أجمل صدفة في حياتي ✨
-عشان قلبي اختارك من أول مرة 💗
-وعشان مفيش زيك في الدنيا كلها 🌸"></p></div>
-<div class="card"><h2>🤲 دعوة ليكي</h2><p class="type" data-text="ربنا يوفقك وينجحك يا منوشة 🤲
-ويفتح عليكي فتوح العارفين
-ويحققلك كل اللي بتحلمي بيه
-ويخليكي ليا وميحرمنيش منك أبدًا 💗
-متنساش تصلي على النبي ﷺ"></p></div>
-<div class="card"><h2>🌚 وعد</h2><p class="type" data-text="كل يوم مشروع جديد لحد يوم 14 💗
-كل يوم مفاجأة صغيرة من قلبي ليكي
-عشان تعرفي قد إيه بحبك 😍"></p><p>اتعمل بحب في 17 / 12 / 2026</p></div>
+<div class="wrap">
+<div class="heart">💗</div><h1>بحبك يا منوشة</h1>
+<div class="card" id="card">
+<h2 id="title"></h2>
+<div id="text"></div>
+<div><button id="nextBtn" class="hidden">التالي ➜</button></div>
+</div>
+<div class="dots" id="dots"></div>
+<p>اتعمل بحب في 17 / 12 / 2026 🌚</p>
+</div>
+<audio id="song" loop preload="auto"></audio>
 <script src="https://wahid789321-collab.github.io/monosha-system/love-audio.js"></script>
 <script>
 const song=document.getElementById('song');
 if(window.LOVE_AUDIO)song.src=window.LOVE_AUDIO;
-const tryPlay=()=>{song.play().catch(()=>{});};
+const tryPlay=()=>song.play().catch(()=>{});
 tryPlay();
 document.addEventListener('pointerdown',tryPlay,{once:true});
-function typeText(el){const text=el.dataset.text;let i=0;const timer=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(timer);},45);}
-const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');entry.target.querySelectorAll('.type').forEach(el=>{if(!el.dataset.done){el.dataset.done=1;typeText(el);}});}});},{threshold:.35});
-document.querySelectorAll('.card').forEach(card=>observer.observe(card));
-const msgs=['انتي أجمل حاجة في يومي يا منوشة 😍','ضحكتك عندي بالدنيا كلها 💗','ربنا يخليكي ليا وميحرمنيش منك أبدًا 🤲','انتي سعادتي وفرحتي وكل حياتي ✨','كل يوم بحبك أكتر من اللي قبله 💜','انتي أمورتي وقلبي وروحي 🌸','وجودك جنبي بيخلي الدنيا أحلى 🌙','بحبك قد البحر وسماه يا منوشة 💗','انتي النور اللي في حياتي ✨','قلبي بيضحك أول ما يشوفك 🥰'];
-let last=-1;
-document.getElementById('happyBtn').onclick=()=>{let i;do{i=Math.floor(Math.random()*msgs.length);}while(i===last);last=i;document.getElementById('happy').textContent=msgs[i];};
-for(let i=0;i<24;i++){const el=document.createElement('div');el.className='float';el.textContent=['💗','😍','✨','🌸','💜','🥰'][i%6];el.style.left=Math.random()*86+'vw';el.style.fontSize=(18+Math.random()*24)+'px';el.style.animationDuration=(7+Math.random()*8)+'s';el.style.animationDelay=(Math.random()*8)+'s';document.body.appendChild(el);}
+const slides=[
+{title:'🎵 أغنيتنا',text:'خطفتي قلبي بعنيكي 💗\nوباب قلبي فتح ليكي\nخلاص العقدة هي اتفكت\nعددكي أهنيكي 😍'},
+{title:'💌 أول الحكاية',text:'في 5 / 3 / 2024 عرفنا بعض لأول مرة 🌸\nيومها مكنتش أعرف إن الصدفة دي هتغير حياتي كلها\nوإن البنت اللي عرفتها هتبقى أجمل حاجة حصلتلي 💗'},
+{title:'📞 أول بحبك',text:'في 9 / 3 / 2024 كلمتك فون لأول مرة 📞\nوقولتلك بحبك\nومن يومها وقلبي اختارك\nومفيش بعدك حبيب تاني 😍'},
+{title:'🎂 عيد ميلادك',text:'10 / 5 / 2008 🎂\nأحلى يوم اتولدت فيه منوشة\nاليوم اللي الدنيا نورت فيه\nوكل سنة وانتي طيبة وجنبي يا أمورة 💗'},
+{title:'🌸 ليه بحبك؟',text:'عشان ضحكتك بتنور يومي 😍\nعشان وجودك بيطمني 🤍\nعشان انتي أجمل صدفة في حياتي ✨\nعشان قلبي اختارك من أول مرة 💗\nوعشان مفيش زيك في الدنيا كلها 🌸'},
+{title:'😍 رسالة سعيدة',text:'انتي أجمل حاجة في يومي يا منوشة 😍\nضحكتك عندي بالدنيا كلها 💗\nكل يوم بحبك أكتر من اللي قبله 💜'},
+{title:'🤲 دعوة ليكي',text:'ربنا يوفقك وينجحك يا منوشة 🤲\nويفتح عليكي فتوح العارفين\nويحققلك كل اللي بتحلمي بيه\nويخليكي ليا وميحرمنيش منك أبدًا 💗\nمتنساش تصلي على النبي ﷺ'},
+{title:'🌚 وعد',text:'كل يوم مشروع جديد لحد يوم 14 💗\nكل يوم مفاجأة صغيرة من قلبي ليكي\nعشان تعرفي قد إيه بحبك 😍\nبحبك يا منوشة 💗'}
+];
+let current=0,timer=null;
+const titleEl=document.getElementById('title'),textEl=document.getElementById('text'),nextBtn=document.getElementById('nextBtn'),dotsEl=document.getElementById('dots'),card=document.getElementById('card');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot';dotsEl.appendChild(d);});
+function showSlide(i){
+  current=i;
+  document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',j===i));
+  titleEl.textContent=slides[i].title;
+  textEl.textContent='';
+  nextBtn.classList.add('hidden');
+  card.style.animation='none';void card.offsetWidth;card.style.animation='';
+  const text=slides[i].text;let pos=0;
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    textEl.textContent=text.slice(0,++pos);
+    if(pos>=text.length){
+      clearInterval(timer);
+      nextBtn.textContent=i===slides.length-1?'من الأول 🔄':'التالي ➜';
+      nextBtn.classList.remove('hidden');
+    }
+  },50);
+}
+nextBtn.onclick=()=>showSlide((current+1)%slides.length);
+showSlide(0);
+for(let i=0;i<22;i++){const el=document.createElement('div');el.className='float';el.textContent=['💗','😍','✨','🌸','💜','🥰'][i%6];el.style.left=Math.random()*86+'vw';el.style.fontSize=(18+Math.random()*24)+'px';el.style.animationDuration=(7+Math.random()*8)+'s';el.style.animationDelay=(Math.random()*8)+'s';document.body.appendChild(el);}
 </script></body></html>
