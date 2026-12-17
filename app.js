@@ -98,7 +98,8 @@ function todayWird() {
 
 function setupLogin() {
   $("loginHint").textContent = "ادخلي كلمة مرورك عشان يفتح نظامك، وأول مرة اختاري كلمة مرور واحفظيها كويس.";
-  $("loginBtn").onclick = async () => {
+  $("showPass").onchange = e => { $("passwordInput").type = e.target.checked ? "text" : "password"; };
+$("loginBtn").onclick = async () => {
     const pass = $("passwordInput").value.trim();
     if (pass.length < 6) { $("loginError").textContent = "كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل."; return; }
     $("loginError").textContent = "";
