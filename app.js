@@ -364,9 +364,51 @@ function addChatMsg(text, who) {
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
   return div;
 }
+let chatAttachment = null;
+function fileToBase64(file) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.readAsDataURL(file);
+  });
+}
+async function handleChatFile(file) {
+  if (!file) return;
+  if (file.type.startsWith("image/")) {
+    chatAttachment = { mimeType: "image/jpeg", data: await fileToBase64(file), label: "📷 صورة مرفقة" };
+  } else if (file.name.endsWith(".pdf")) {
+    chatAttachment = { mimeType: "application/pdf", data: await fileToBase64(file), label: "📄 " + file.name };
+  } else {
+    chatAttachment = { text: await file.text(), label: "📄 " + file.name };
+  }
+  $("attachPreview").textContent = chatAttachment.label + " جاهزة للإرسال ✓";
+}
+$("chatCamera").onchange = e => handleChatFile(e.target.files[0]);
+$("chatFile").onchange = e => handleChatFile(e.target.files[0]);
+let recorder = null, recordChunks = [];
+$("recordBtn").onclick = async () => {
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream);
+    recordChunks = [];
+    recorder.ondataavailable = e => recordChunks.push(e.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      $("recordBtn").textContent = "🎙️";
+      const blob = new Blob(recordChunks, { type: recorder.mimeType || "audio/webm" });
+      chatAttachment = { mimeType: blob.type.split(";")[0], data: await fileToBase64(blob), label: "🎙️ ريكورد صوتي" };
+      $("attachPreview").textContent = chatAttachment.label + " جاهز للإرسال ✓";
+    };
+    recorder.start();
+    $("recordBtn").textContent = "⏹️";
+    $("attachPreview").textContent = "بن سجل... دوسي ⏹️ لما تخلصي";
+  } catch (e) { $("attachPreview").textContent = "المايك مش متاح، اتأكدي من الإذن."; }
+};
 async function sendChat() {
-  const text = $("chatInput").value.trim();
-  if (!text) return;
+  let text = $("chatInput").value.trim();
+  if (!text && !chatAttachment) return;
+  if (!text) text = chatAttachment && chatAttachment.mimeType && chatAttachment.mimeType.startsWith("audio") ? "اسمع الريكورد ورد عليا" : "اشرح اللي في المرفق ده";
   $("chatInput").value = "";
   addChatMsg(text, "user");
   state.chat = state.chat || []; state.chat.push({ role: "user", text }); save();
@@ -379,7 +421,7 @@ async function sendChat() {
     const res = await fetch(window.AI_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text })
+      body: JSON.stringify({ message: text + (chatAttachment && chatAttachment.text ? "\n\n" + chatAttachment.text.slice(0, 8000) : ""), attachment: chatAttachment && chatAttachment.data ? { mimeType: chatAttachment.mimeType, data: chatAttachment.data } : null })
     });
     const data = await res.json();
     waiting.textContent = data.reply || data.answer || data.text || "معلش، ما عرفتش أرد المرة دي. جربي تاني.";
@@ -387,6 +429,7 @@ async function sendChat() {
   } catch (e) {
     waiting.textContent = "حصلت مشكلة في الاتصال، جربي تاني كمان شوية.";
   }
+  chatAttachment = null; $("attachPreview").textContent = "";
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
 }
 $("chatSendBtn").onclick = sendChat;
