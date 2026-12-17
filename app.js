@@ -106,7 +106,9 @@ function setupLogin() {
       sessionStorage.setItem("monoshaLoggedIn", "1");
       showAfterLogin();
     } catch (e) {
-      $("loginError").textContent = "كلمة المرور غلط، جربي تاني.";
+      $("loginError").textContent = (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password")
+        ? "كلمة المرور غلط، جربي تاني."
+        : "حصلت مشكلة في الدخول (" + (e.code || "unknown") + ")، جربي تاني بعد شوية.";
     }
     $("loginBtn").textContent = "دخول";
   };
