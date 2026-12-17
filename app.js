@@ -212,7 +212,7 @@ async function renderProjects() {
   }
   $("projectsList").innerHTML = state.projects.map((p, i) =>
     `<div class="card"><h3>${esc(p.title)}</h3>
-     <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button><button class="btn gold" onclick="fullscreenProject(${i})">⛶ شاشة كاملة</button><button class="btn outline" onclick="toggleMusic(this)">🎵 ميوزك هادية</button>
+     <div class="row"><button class="btn gold" onclick="fullscreenProject(${i})">افتحي يا قمري 🌚❤️</button>
      </div>
      <iframe id="projectFrame${i}" class="preview hidden" sandbox="allow-scripts" allow="autoplay; fullscreen" title="${esc(p.title)}"></iframe></div>`).join("");
 }
