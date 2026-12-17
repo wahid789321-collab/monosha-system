@@ -205,7 +205,7 @@ window.deleteMaterial = i => { state.materials.splice(i, 1); save(); renderAll()
 function renderProjects() {
   $("projectsList").innerHTML = state.projects.map((p, i) =>
     `<div class="card"><h3>${esc(p.title)}</h3>
-     <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button><button class="btn gold" onclick="fullscreenProject(${i})">⛶ شاشة كاملة</button>
+     <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button><button class="btn gold" onclick="fullscreenProject(${i})">⛶ شاشة كاملة</button><button class="btn outline" onclick="toggleMusic(this)">🎵 ميوزك هادية</button>
      </div>
      <iframe id="projectFrame${i}" class="preview hidden" sandbox="allow-scripts" title="${esc(p.title)}"></iframe></div>`).join("");
 }
@@ -250,6 +250,30 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
 
 $("lockDoneBtn").onclick = markWirdDone;
 $("wirdDoneBtn").onclick = () => { markWirdDone(); };
+let musicCtx = null, musicTimer = null;
+window.toggleMusic = (btn) => {
+  if (musicCtx) {
+    clearInterval(musicTimer); musicCtx.close(); musicCtx = null;
+    if (btn) btn.textContent = "🎵 ميوزك هادية"; return;
+  }
+  musicCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const chords = [[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+  let step = 0;
+  const playChord = () => {
+    const chord = chords[step++ % chords.length];
+    chord.forEach((freq, i) => {
+      const osc = musicCtx.createOscillator(), gain = musicCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, musicCtx.currentTime + i * 0.35);
+      gain.gain.linearRampToValueAtTime(0.06, musicCtx.currentTime + i * 0.35 + 0.8);
+      gain.gain.exponentialRampToValueAtTime(0.0001, musicCtx.currentTime + 4.5);
+      osc.connect(gain).connect(musicCtx.destination);
+      osc.start(musicCtx.currentTime + i * 0.35); osc.stop(musicCtx.currentTime + 4.6);
+    });
+  };
+  playChord(); musicTimer = setInterval(playChord, 4200);
+  if (btn) btn.textContent = "⏹️ وقفي الميوزك";
+};
 $("logoutBtn").onclick = async () => {
   sessionStorage.removeItem("monoshaLoggedIn");
   try { cloudDb(); await firebase.auth().signOut(); } catch (e) {}
