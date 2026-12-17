@@ -261,3 +261,38 @@ $("changePasswordBtn").onclick = () => {
 
 setupLogin();
 if (sessionStorage.getItem("monoshaLoggedIn")) showAfterLogin();
+
+// مساعد منوشة الذكي
+function addChatMsg(text, who) {
+  const div = document.createElement("div");
+  div.className = "chat-msg " + who;
+  div.textContent = text;
+  $("chatBox").appendChild(div);
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+  return div;
+}
+async function sendChat() {
+  const text = $("chatInput").value.trim();
+  if (!text) return;
+  $("chatInput").value = "";
+  addChatMsg(text, "user");
+  if (!window.AI_ENDPOINT) {
+    addChatMsg("أنا لسه بجهز وهرتبط قريب إن شاء الله ✨", "bot");
+    return;
+  }
+  const waiting = addChatMsg("بفكر في الرد...", "bot");
+  try {
+    const res = await fetch(window.AI_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+    waiting.textContent = data.reply || data.answer || data.text || "معلش، ما عرفتش أرد المرة دي. جربي تاني.";
+  } catch (e) {
+    waiting.textContent = "حصلت مشكلة في الاتصال، جربي تاني كمان شوية.";
+  }
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+}
+$("chatSendBtn").onclick = sendChat;
+$("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });

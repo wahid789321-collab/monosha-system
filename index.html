@@ -49,6 +49,7 @@
       <button class="nav-btn" data-section="materials">📚 موادّي والتلخيص</button>
       <button class="nav-btn" data-section="projects">💻 مشاريع HTML</button>
       <button class="nav-btn" data-section="message">💌 راسلني</button>
+      <button class="nav-btn" data-section="assistant">🤖 مساعد منوشة</button>
       <button class="nav-btn" data-section="settings">⚙️ الإعدادات</button>
     </nav>
     <button id="logoutBtn" class="btn outline full">تسجيل الخروج</button>
@@ -136,6 +137,21 @@
       <div class="card"><h3>رسايلك اللي فاتت</h3><ul id="messagesList" class="list"></ul></div>
     </section>
 
+    <!-- مساعد الذكاء الاصطناعي -->
+    <section id="section-assistant" class="page">
+      <header><h1>🤖 مساعد منوشة</h1><p>اسألي أي سؤال، والمساعد هيرد عليكي ويساعدك في المذاكرة.</p></header>
+      <div class="card">
+        <div id="chatBox" class="chat-box">
+          <div class="chat-msg bot">أهلًا منوشة ✨ أنا مساعدك الذكي، اسأليني أي حاجة.</div>
+        </div>
+        <div class="row">
+          <input id="chatInput" placeholder="اكتبي سؤالك هنا...">
+          <button id="chatSendBtn" class="btn gold">إرسال</button>
+        </div>
+        <p id="chatStatus" class="status"></p>
+      </div>
+    </section>
+
     <!-- الإعدادات -->
     <section id="section-settings" class="page">
       <header><h1>⚙️ الإعدادات</h1><p>إعدادات النظام والرسائل.</p></header>
@@ -160,6 +176,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="ai-config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
