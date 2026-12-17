@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منوشة | نظامي الدراسي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo">✦</div>
+    <h1>منوشة</h1>
+    <p class="subtitle">نظامي الدراسي الشخصي</p>
+    <p id="loginHint" class="hint"></p>
+    <input type="password" id="passwordInput" placeholder="كلمة المرور" autocomplete="current-password">
+    <button id="loginBtn" class="btn gold full">دخول</button>
+    <p id="loginError" class="error"></p>
+  </div>
+</section>
+
+<!-- شاشة قفل الورد -->
+<section id="wirdLock" class="login-screen hidden">
+  <div class="login-card wide">
+    <div class="logo">📖</div>
+    <h1>ورد القرآن اليومي</h1>
+    <p class="subtitle">قبل ما يفتح النظام، اقرئي وردك النهارده 🌙</p>
+    <div class="wird-box">
+      <h2 id="lockWirdTitle"></h2>
+      <p id="lockWirdDetail"></p>
+      <a id="lockWirdLink" class="btn outline" target="_blank" rel="noopener">افتحي الورد للقراءة</a>
+    </div>
+    <button id="lockDoneBtn" class="btn gold full">قرأت وردي ✓</button>
+  </div>
+</section>
+
+<!-- النظام -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo small">✦</div>
+      <div><strong>منوشة</strong><span>نظامي الدراسي</span></div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-section="home">🏠 الرئيسية</button>
+      <button class="nav-btn" data-section="wird">📖 ورد القرآن</button>
+      <button class="nav-btn" data-section="materials">📚 موادّي والتلخيص</button>
+      <button class="nav-btn" data-section="projects">💻 مشاريع HTML</button>
+      <button class="nav-btn" data-section="message">💌 راسلني</button>
+      <button class="nav-btn" data-section="settings">⚙️ الإعدادات</button>
+    </nav>
+    <button id="logoutBtn" class="btn outline full">تسجيل الخروج</button>
+  </aside>
+
+  <main class="main">
+    <!-- الرئيسية -->
+    <section id="section-home" class="page active">
+      <header><h1>أهلًا منوشة ✨</h1><p id="todayDate"></p></header>
+      <div class="grid">
+        <div class="card highlight">
+          <h3>📖 ورد القرآن اليومي</h3>
+          <p id="homeWird"></p>
+          <p id="homeWirdStatus" class="status"></p>
+        </div>
+        <div class="card"><h3>📚 المواد</h3><p class="big" id="statMaterials">0</p><span>مادة وملخص محفوظ</span></div>
+        <div class="card"><h3>💻 مشاريع HTML</h3><p class="big" id="statProjects">0</p><span>مشروع محفوظ</span></div>
+        <div class="card"><h3>💌 الرسائل</h3><p class="big" id="statMessages">0</p><span>رسالة مكتوبة</span></div>
+      </div>
+      <div class="card">
+        <h3>⭐ حاجات مهمة</h3>
+        <div class="row">
+          <input id="taskInput" placeholder="اكتبي حاجة مهمة...">
+          <button id="addTaskBtn" class="btn gold">إضافة</button>
+        </div>
+        <ul id="taskList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- الورد -->
+    <section id="section-wird" class="page">
+      <header><h1>📖 ورد القرآن</h1><p>وردك اليومي وسجل الأيام اللي قرأتي فيها.</p></header>
+      <div class="card highlight">
+        <h2 id="wirdTitle"></h2>
+        <p id="wirdDetail"></p>
+        <div class="row">
+          <a id="wirdLink" class="btn gold" target="_blank" rel="noopener">افتحي الورد للقراءة</a>
+          <button id="wirdDoneBtn" class="btn outline">قرأت وردي ✓</button>
+        </div>
+        <p id="wirdStatus" class="status"></p>
+      </div>
+      <div class="card"><h3>سجل الورد</h3><ul id="wirdHistory" class="list"></ul></div>
+    </section>
+
+    <!-- المواد -->
+    <section id="section-materials" class="page">
+      <header><h1>📚 موادّي والتلخيص</h1><p>حطي المادة هنا، والنظام يلخصهالك في نقط.</p></header>
+      <div class="card">
+        <input id="materialTitle" placeholder="اسم المادة أو الدرس">
+        <textarea id="materialText" rows="8" placeholder="الصقي نص المادة هنا..."></textarea>
+        <div class="row">
+          <label class="btn outline file-label">ارفعي ملف نصي<input type="file" id="materialFile" accept=".txt,.md" hidden></label>
+          <button id="summarizeBtn" class="btn gold">لخصي واحفظي</button>
+        </div>
+      </div>
+      <div id="materialsList"></div>
+    </section>
+
+    <!-- مشاريع HTML -->
+    <section id="section-projects" class="page">
+      <header><h1>💻 مشاريع HTML</h1><p>ضيفي مشروعك وشوفي نتيجته على طول جوه النظام.</p></header>
+      <div class="card">
+        <input id="projectTitle" placeholder="اسم المشروع">
+        <textarea id="projectCode" rows="8" class="code" placeholder="الصقي كود HTML هنا..."></textarea>
+        <div class="row">
+          <label class="btn outline file-label">ارفعي ملف HTML<input type="file" id="projectFile" accept=".html,.htm" hidden></label>
+          <button id="previewProjectBtn" class="btn outline">معاينة</button>
+          <button id="saveProjectBtn" class="btn gold">حفظ المشروع</button>
+        </div>
+        <iframe id="projectPreview" class="preview hidden" sandbox="allow-scripts" title="معاينة المشروع"></iframe>
+      </div>
+      <div id="projectsList"></div>
+    </section>
+
+    <!-- راسلني -->
+    <section id="section-message" class="page">
+      <header><h1>💌 راسلني</h1><p>أي رسالة تكتبيها هنا هتوصلني.</p></header>
+      <div class="card">
+        <textarea id="messageText" rows="5" placeholder="اكتبي رسالتك..."></textarea>
+        <div class="row">
+          <button id="saveMessageBtn" class="btn gold">إرسال الرسالة</button>
+        </div>
+        <p id="messageStatus" class="status"></p>
+      </div>
+      <div class="card"><h3>رسايلك اللي فاتت</h3><ul id="messagesList" class="list"></ul></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="section-settings" class="page">
+      <header><h1>⚙️ الإعدادات</h1><p>إعدادات النظام والرسائل.</p></header>
+      <div class="card">
+        <h3>بيانات استقبال الرسائل</h3>
+        <label>رقم واتساب اللي توصله الرسائل</label>
+        <input id="settingWhatsapp" placeholder="مثال: 2010xxxxxxxx">
+        <label>الإيميل اللي توصله الرسائل</label>
+        <input id="settingEmail" type="email" placeholder="example@mail.com">
+        <button id="saveSettingsBtn" class="btn gold">حفظ الإعدادات</button>
+        <p id="settingsStatus" class="status"></p>
+      </div>
+      <div class="card">
+        <h3>تغيير كلمة المرور</h3>
+        <input id="newPassword" type="password" placeholder="كلمة المرور الجديدة">
+        <button id="changePasswordBtn" class="btn outline">تغيير كلمة المرور</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

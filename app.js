@@ -1,0 +1,248 @@
+const KEY = "monoshaSystemV1";
+const $ = id => document.getElementById(id);
+
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+state = Object.assign({
+  passwordHash: "",
+  wirdDone: {},
+  tasks: [],
+  materials: [],
+  projects: [],
+  messages: [],
+  settings: { whatsapp: "", email: "" }
+}, state);
+
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function hash(text) {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = ((h << 5) - h + text.charCodeAt(i)) | 0;
+  return String(h);
+}
+function todayKey() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+function esc(text) {
+  return String(text || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+const wirdList = [
+  { title: "سورة الكهف", detail: "الآيات 1 - 10", url: "https://quran.com/18/1-10" },
+  { title: "سورة يس", detail: "الآيات 1 - 20", url: "https://quran.com/36/1-20" },
+  { title: "سورة الملك", detail: "السورة كاملة", url: "https://quran.com/67" },
+  { title: "سورة الرحمن", detail: "الآيات 1 - 30", url: "https://quran.com/55/1-30" },
+  { title: "سورة البقرة", detail: "الآيات 1 - 20", url: "https://quran.com/2/1-20" },
+  { title: "سورة آل عمران", detail: "الآيات 1 - 20", url: "https://quran.com/3/1-20" },
+  { title: "سورة الإخلاص والمعوذتين", detail: "ثلاث مرات", url: "https://quran.com/112" }
+];
+function todayWird() {
+  const d = new Date();
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return wirdList[day % wirdList.length];
+}
+
+function setupLogin() {
+  $("loginHint").textContent = state.passwordHash
+    ? "ادخلي كلمة المرور عشان يفتح نظامك."
+    : "أول مرة: اختاري كلمة مرور لنظامك واحفظيها كويس.";
+  $("loginBtn").onclick = () => {
+    const pass = $("passwordInput").value.trim();
+    if (pass.length < 4) { $("loginError").textContent = "كلمة المرور لازم تكون 4 حروف أو أرقام على الأقل."; return; }
+    if (!state.passwordHash) { state.passwordHash = hash(pass); save(); }
+    else if (state.passwordHash !== hash(pass)) { $("loginError").textContent = "كلمة المرور غلط، جربي تاني."; return; }
+    sessionStorage.setItem("monoshaLoggedIn", "1");
+    showAfterLogin();
+  };
+  $("passwordInput").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+}
+
+function showAfterLogin() {
+  $("loginScreen").classList.add("hidden");
+  const wird = todayWird();
+  $("lockWirdTitle").textContent = wird.title;
+  $("lockWirdDetail").textContent = wird.detail;
+  $("lockWirdLink").href = wird.url;
+  if (state.wirdDone[todayKey()]) openApp();
+  else $("wirdLock").classList.remove("hidden");
+}
+
+function markWirdDone() {
+  state.wirdDone[todayKey()] = todayWird().title + " - " + todayWird().detail;
+  save();
+  openApp();
+}
+
+function openApp() {
+  $("wirdLock").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  renderAll();
+}
+
+function renderAll() {
+  const wird = todayWird();
+  $("todayDate").textContent = new Date().toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  $("homeWird").textContent = wird.title + " - " + wird.detail;
+  $("homeWirdStatus").textContent = state.wirdDone[todayKey()] ? "خلصتي ورد النهارده ✓" : "لسه ما خلصتيش ورد النهارده";
+  $("wirdTitle").textContent = wird.title;
+  $("wirdDetail").textContent = wird.detail;
+  $("wirdLink").href = wird.url;
+  $("wirdStatus").textContent = state.wirdDone[todayKey()] ? "ورد النهارده اتقرأ ✓" : "";
+  $("statMaterials").textContent = state.materials.length;
+  $("statProjects").textContent = state.projects.length;
+  $("statMessages").textContent = state.messages.length;
+  $("settingWhatsapp").value = state.settings.whatsapp || "";
+  $("settingEmail").value = state.settings.email || "";
+  renderTasks(); renderWirdHistory(); renderMaterials(); renderProjects(); renderMessages();
+}
+
+function renderTasks() {
+  $("taskList").innerHTML = state.tasks.map((t, i) =>
+    `<li><span class="${t.done ? "done" : ""}">${esc(t.text)}</span>
+     <span><button class="small-btn" onclick="toggleTask(${i})">${t.done ? "رجوع" : "تم"}</button>
+     <button class="small-btn" onclick="deleteTask(${i})">حذف</button></span></li>`).join("") || "<li>مفيش حاجات مهمة لسه.</li>";
+}
+window.toggleTask = i => { state.tasks[i].done = !state.tasks[i].done; save(); renderTasks(); };
+window.deleteTask = i => { state.tasks.splice(i, 1); save(); renderTasks(); };
+
+function renderWirdHistory() {
+  const days = Object.keys(state.wirdDone).sort().reverse();
+  $("wirdHistory").innerHTML = days.map(d => `<li><span>${esc(d)}</span><span>${esc(state.wirdDone[d])} ✓</span></li>`).join("") || "<li>لسه مفيش سجل.</li>";
+}
+
+function summarize(text) {
+  const sentences = text.replace(/\s+/g, " ").split(/(?<=[.!؟?])\s+|\n+/).map(s => s.trim()).filter(s => s.length > 25);
+  if (!sentences.length) return text.slice(0, 500);
+  const freq = {};
+  text.split(/\s+/).forEach(w => { w = w.replace(/[^\p{L}\p{N}]/gu, ""); if (w.length > 3) freq[w] = (freq[w] || 0) + 1; });
+  return sentences
+    .map(s => ({ s, score: s.split(/\s+/).reduce((a, w) => a + (freq[w.replace(/[^\p{L}\p{N}]/gu, "")] || 0), 0) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, Math.min(6, sentences.length))
+    .map(x => "• " + x.s)
+    .join("\n");
+}
+
+function renderMaterials() {
+  $("materialsList").innerHTML = state.materials.map((m, i) =>
+    `<div class="card"><h3>${esc(m.title)}</h3><p class="summary">${esc(m.summary)}</p>
+     <button class="small-btn" onclick="deleteMaterial(${i})">حذف</button></div>`).join("");
+}
+window.deleteMaterial = i => { state.materials.splice(i, 1); save(); renderAll(); };
+
+function renderProjects() {
+  $("projectsList").innerHTML = state.projects.map((p, i) =>
+    `<div class="card"><h3>${esc(p.title)}</h3>
+     <div class="row"><button class="btn outline" onclick="openProject(${i})">تشغيل المشروع</button>
+     <button class="small-btn" onclick="deleteProject(${i})">حذف</button></div>
+     <iframe id="projectFrame${i}" class="preview hidden" sandbox="allow-scripts" title="${esc(p.title)}"></iframe></div>`).join("");
+}
+window.openProject = i => {
+  const frame = $("projectFrame" + i);
+  frame.srcdoc = state.projects[i].code;
+  frame.classList.remove("hidden");
+};
+window.deleteProject = i => { state.projects.splice(i, 1); save(); renderAll(); };
+
+function renderMessages() {
+  $("messagesList").innerHTML = state.messages.slice().reverse().map(m =>
+    `<li><span>${esc(m.text)}</span><span>${esc(m.date)}</span></li>`).join("") || "<li>لسه مفيش رسائل.</li>";
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("section-" + btn.dataset.section).classList.add("active");
+  };
+});
+
+$("lockDoneBtn").onclick = markWirdDone;
+$("wirdDoneBtn").onclick = () => { markWirdDone(); };
+$("logoutBtn").onclick = () => { sessionStorage.removeItem("monoshaLoggedIn"); location.reload(); };
+
+$("addTaskBtn").onclick = () => {
+  const text = $("taskInput").value.trim();
+  if (!text) return;
+  state.tasks.push({ text, done: false });
+  $("taskInput").value = "";
+  save(); renderTasks();
+};
+
+$("materialFile").onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!$("materialTitle").value) $("materialTitle").value = file.name.replace(/\.[^.]+$/, "");
+  file.text().then(t => $("materialText").value = t);
+};
+
+$("summarizeBtn").onclick = () => {
+  const title = $("materialTitle").value.trim() || "مادة بدون اسم";
+  const text = $("materialText").value.trim();
+  if (!text) { alert("حطي نص المادة الأول."); return; }
+  state.materials.unshift({ title, text, summary: summarize(text), date: todayKey() });
+  $("materialTitle").value = ""; $("materialText").value = "";
+  save(); renderAll();
+};
+
+$("projectFile").onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!$("projectTitle").value) $("projectTitle").value = file.name.replace(/\.[^.]+$/, "");
+  file.text().then(t => $("projectCode").value = t);
+};
+
+$("previewProjectBtn").onclick = () => {
+  const frame = $("projectPreview");
+  frame.srcdoc = $("projectCode").value;
+  frame.classList.remove("hidden");
+};
+
+$("saveProjectBtn").onclick = () => {
+  const title = $("projectTitle").value.trim() || "مشروع HTML";
+  const code = $("projectCode").value.trim();
+  if (!code) { alert("حطي كود HTML الأول."); return; }
+  state.projects.unshift({ title, code, date: todayKey() });
+  $("projectTitle").value = ""; $("projectCode").value = "";
+  $("projectPreview").classList.add("hidden");
+  save(); renderAll();
+};
+
+$("saveMessageBtn").onclick = () => {
+  const text = $("messageText").value.trim();
+  if (!text) return;
+  state.messages.push({ text, date: new Date().toLocaleString("ar-EG") });
+  save(); renderAll();
+  $("messageText").value = "";
+  const wa = (state.settings.whatsapp || "").replace(/\D/g, "");
+  const email = state.settings.email || "";
+  if (wa) {
+    $("messageStatus").textContent = "اتحفظت الرسالة، وهيتفتح واتساب عشان توصلي على طول ✓";
+    window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(text), "_blank");
+  } else if (email) {
+    $("messageStatus").textContent = "اتحفظت الرسالة، وهيتفتح الإيميل عشان توصلي على طول ✓";
+    location.href = "mailto:" + email + "?subject=" + encodeURIComponent("رسالة من نظام منوشة") + "&body=" + encodeURIComponent(text);
+  } else {
+    $("messageStatus").textContent = "اتحفظت الرسالة في النظام ✓";
+  }
+};
+
+$("saveSettingsBtn").onclick = () => {
+  state.settings.whatsapp = $("settingWhatsapp").value.trim();
+  state.settings.email = $("settingEmail").value.trim();
+  save();
+  $("settingsStatus").textContent = "اتحفظت الإعدادات ✓";
+};
+
+$("changePasswordBtn").onclick = () => {
+  const pass = $("newPassword").value.trim();
+  if (pass.length < 4) { alert("كلمة المرور لازم تكون 4 على الأقل."); return; }
+  state.passwordHash = hash(pass);
+  save();
+  $("newPassword").value = "";
+  alert("اتغيرت كلمة المرور ✓");
+};
+
+setupLogin();
+if (sessionStorage.getItem("monoshaLoggedIn")) showAfterLogin();
