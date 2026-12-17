@@ -245,6 +245,9 @@ function renderMessages() {
     `<li><span>${esc(m.text)}</span><span>${esc(m.date)}</span><button class="small-btn" onclick="deleteMessage(${i})">مسح</button></li>`).reverse().join("") || "<li>لسه مفيش رسائل.</li>";
 }
 
+document.querySelectorAll("[data-go]").forEach(card => {
+  card.onclick = () => document.querySelector(`[data-section="${card.dataset.go}"]`).click();
+});
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
