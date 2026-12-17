@@ -222,13 +222,15 @@ function renderChat() {
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
 }
 function renderInbox() {
-  $("inboxList").innerHTML = (state.inbox || []).slice().reverse().map(m =>
-    `<div class="chat-msg bot" style="max-width:100%;margin-bottom:10px">${esc(m.text)}<div class="status">${esc(m.date || "")}</div></div>`).join("") || "<p>لسه مفيش رسائل.</p>";
+  $("inboxList").innerHTML = (state.inbox || []).map((m, i) =>
+    `<div class="chat-msg bot" style="max-width:100%;margin-bottom:10px">${esc(m.text)}<div class="status">${esc(m.date || "")}</div><button class="small-btn" onclick="deleteInbox(${i})">مسح</button></div>`).reverse().join("") || "<p>لسه مفيش رسائل.</p>";
 }
+window.deleteInbox = i => { state.inbox.splice(i, 1); save(); renderAll(); };
+window.deleteMessage = i => { state.messages.splice(i, 1); save(); renderAll(); };
 function renderMessages() {
   renderInbox();
-  $("messagesList").innerHTML = state.messages.slice().reverse().map(m =>
-    `<li><span>${esc(m.text)}</span><span>${esc(m.date)}</span></li>`).join("") || "<li>لسه مفيش رسائل.</li>";
+  $("messagesList").innerHTML = state.messages.map((m, i) =>
+    `<li><span>${esc(m.text)}</span><span>${esc(m.date)}</span><button class="small-btn" onclick="deleteMessage(${i})">مسح</button></li>`).reverse().join("") || "<li>لسه مفيش رسائل.</li>";
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
