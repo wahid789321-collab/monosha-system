@@ -9,7 +9,7 @@ service cloud.firestore {
         && request.resource.data.text.size() <= 2000
         && request.resource.data.read == false;
       allow read, update, delete: if request.auth != null
-        && request.auth.token.email == 'ADMIN_EMAIL_HERE';
+        && request.auth.token.email == 'ahmedwahid7893@gmail.com';
     }
   }
 }
