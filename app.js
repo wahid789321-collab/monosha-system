@@ -197,10 +197,20 @@ function summarize(text) {
 
 function renderMaterials() {
   $("materialsList").innerHTML = state.materials.map((m, i) =>
-    `<div class="card"><h3>${esc(m.title)}</h3>${m.image ? `<img class="material-img" src="${m.image}" alt="">` : ""}<p class="summary">${esc(m.summary)}</p>
-     <button class="small-btn" onclick="deleteMaterial(${i})">حذف</button></div>`).join("");
+    `<div class="card"><h3>${esc(m.title)}</h3>${m.image ? `<img class="material-img" src="${m.image}" alt="">` : ""}
+     <div class="row"><button class="btn gold" onclick="toggleSummary(${i})">عرض الملخص 👁️</button>
+     <button class="btn outline" onclick="downloadSummary(${i})">نزّليه PDF 📥</button>
+     <button class="small-btn" onclick="deleteMaterial(${i})">حذف</button></div>
+     <p class="summary hidden" id="summary${i}">${esc(m.summary)}</p></div>`).join("");
 }
 window.deleteMaterial = i => { state.materials.splice(i, 1); save(); renderAll(); };
+window.toggleSummary = i => $("summary" + i).classList.toggle("hidden");
+window.downloadSummary = i => {
+  const m = state.materials[i];
+  const win = window.open("", "_blank");
+  win.document.write(`<html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>${esc(m.title)}</title><style>body{font-family:sans-serif;padding:40px;line-height:2;color:#2e1065}h1{color:#7c3aed}</style></head><body><h1>${esc(m.title)}</h1><p>${esc(m.summary).replace(/\n/g, "<br>")}</p><script>window.print()<\/script></body></html>`);
+  win.document.close();
+};
 
 async function renderProjects() {
   try {
