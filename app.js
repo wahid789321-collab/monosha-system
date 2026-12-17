@@ -441,6 +441,7 @@ async function sendChat() {
   chatAttachment = null; $("attachPreview").textContent = "";
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
 }
+$("attachToggleBtn").onclick = () => $("attachMenu").classList.toggle("hidden");
 $("chatSendBtn").onclick = sendChat;
 $("clearChatBtn").onclick = () => { state.chat = []; save(); $("chatBox").innerHTML = '<div class="chat-msg bot">أهلًا منوشة ✨ أنا مساعدك الذكي، اسأليني أي حاجة.</div>'; };
 $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
