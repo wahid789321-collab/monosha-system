@@ -397,7 +397,7 @@ $("recordBtn").onclick = async () => {
       stream.getTracks().forEach(t => t.stop());
       $("recordBtn").textContent = "🎙️";
       const blob = new Blob(recordChunks, { type: recorder.mimeType || "audio/webm" });
-      chatAttachment = { mimeType: blob.type.split(";")[0], data: await fileToBase64(blob), label: "🎙️ ريكورد صوتي" };
+      chatAttachment = { mimeType: blob.type.split(";")[0], data: await fileToBase64(blob), label: "🎙️ ريكورد صوتي", audioUrl: URL.createObjectURL(blob) };
       $("attachPreview").textContent = chatAttachment.label + " جاهز للإرسال ✓";
     };
     recorder.start();
@@ -410,7 +410,13 @@ async function sendChat() {
   if (!text && !chatAttachment) return;
   if (!text) text = chatAttachment && chatAttachment.mimeType && chatAttachment.mimeType.startsWith("audio") ? "اسمع الريكورد ورد عليا" : "اشرح اللي في المرفق ده";
   $("chatInput").value = "";
-  addChatMsg(text, "user");
+  const userMsg = addChatMsg(text, "user");
+  if (chatAttachment && chatAttachment.audioUrl) {
+    const audio = document.createElement("audio");
+    audio.controls = true; audio.src = chatAttachment.audioUrl;
+    audio.style.width = "100%"; audio.style.marginTop = "8px";
+    userMsg.appendChild(audio);
+  }
   state.chat = state.chat || []; state.chat.push({ role: "user", text }); save();
   if (!window.AI_ENDPOINT) {
     addChatMsg("أنا لسه بجهز وهرتبط قريب إن شاء الله ✨", "bot");
