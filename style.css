@@ -96,3 +96,22 @@ label{color:var(--muted);font-weight:700}
   .content{padding-top:96px!important;padding-bottom:24px!important}
 }
 @media(max-width:820px){.main{padding:96px 14px 24px!important}.brand{display:none}}
+/* Floating glass dock like design 2 */
+.app{flex-direction:column!important}
+.sidebar{position:fixed!important;top:14px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%);width:min(920px,94vw)!important;height:auto!important;z-index:60;padding:10px 12px!important;border-radius:28px;background:rgba(250,245,255,.82)!important;border:1px solid rgba(192,132,252,.55)!important;box-shadow:0 22px 50px rgba(147,51,234,.28),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(20px)}
+.brand{display:none!important}
+.sidebar nav{flex-direction:row!important;overflow-x:auto;gap:6px;scrollbar-width:none}
+.sidebar nav::-webkit-scrollbar{display:none}
+.nav-btn{display:flex!important;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:76px;padding:10px 8px!important;border-radius:20px!important;text-align:center!important;color:#3b0764!important;font-size:.92rem;background:transparent!important}
+.nav-icon{font-size:1.55rem;line-height:1}
+.nav-btn:hover{background:rgba(216,180,254,.35)!important;transform:translateY(-2px)!important}
+.nav-btn.active{background:linear-gradient(145deg,#7c3aed,#c084fc 55%,#f472b6)!important;color:#fff!important;box-shadow:0 14px 30px rgba(192,38,211,.42)!important}
+#logoutBtn{position:fixed;top:118px;inset-inline-end:16px;width:auto!important;padding:9px 16px;font-size:.85rem;background:rgba(250,245,255,.85);color:#6d28d9;border:1px solid rgba(192,132,252,.5);z-index:59}
+.main{padding-top:132px!important;width:100%}
+@media(max-width:820px){
+  .sidebar{top:10px!important;border-radius:24px;padding:8px!important}
+  .nav-btn{min-width:62px;padding:8px 4px!important;font-size:.78rem}
+  .nav-icon{font-size:1.3rem}
+  .main{padding-top:112px!important}
+  #logoutBtn{top:104px}
+}
