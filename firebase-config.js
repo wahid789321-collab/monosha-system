@@ -1,5 +1,5 @@
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBvoobmEafz_7Ata03o8t5enszzXo5rAmM",
+  apiKey: "AIzaSyBvoobmEAfz_7Ata03o8t5enszzXo5rAmM",
   authDomain: "monosha-system.firebaseapp.com",
   projectId: "monosha-system",
   storageBucket: "monosha-system.firebasestorage.app",
