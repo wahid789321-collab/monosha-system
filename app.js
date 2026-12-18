@@ -223,6 +223,7 @@ async function renderProjects() {
     if (lawExisting) lawExisting.code = lawCode;
     else state.projects.unshift({ title: "لو تعرفي يا منوشة 💭❤️", code: lawCode, date: "18 / 12 / 2026" });
     save();
+    $("statProjects").textContent = state.projects.length;
   } catch (e) {}
   $("projectsList").innerHTML = state.projects.map((p, i) =>
     `<div class="card"><h3>${esc(p.title)}</h3>
