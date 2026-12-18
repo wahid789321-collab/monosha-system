@@ -168,3 +168,5 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 .hero-text{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid rgba(192,132,252,.5);border-radius:24px;padding:20px 24px;box-shadow:0 18px 40px rgba(147,51,234,.2)}
 .hero-title{color:#2e1065!important;text-shadow:none!important}
 .hero-text p{color:#4c1d95!important}
+.nav-btn{white-space:normal!important;line-height:1.25}
+.nav-btn span:last-child{display:block;max-width:92px}
