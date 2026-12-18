@@ -33,6 +33,8 @@ if (!window.FIREBASE_CONFIG) {
       const items = [];
       snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
       $("adminStatus").textContent = items.length ? ("عندك " + items.length + " رسالة") : "لسه مفيش رسائل وصلت.";
+      const unread = items.filter(m => !m.read).length;
+      $("messagesFolderCount").textContent = items.length ? (items.length + " رسالة" + (unread ? " • " + unread + " جديدة 🔴" : "") + " — دوس عشان تفتح") : "لسه مفيش رسائل — دوس عشان تفتح";
       $("adminMessages").innerHTML = items.map(m => {
         const date = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate().toLocaleString("ar-EG") : "";
         return `<div class="card ${m.read ? "" : "highlight"}">
