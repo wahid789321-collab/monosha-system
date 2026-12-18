@@ -218,6 +218,10 @@ async function renderProjects() {
     const existing = state.projects.find(p => p.title.includes("بحبك يا منوشة"));
     if (existing) existing.code = code;
     else state.projects.unshift({ title: "بحبك يا منوشة 💗", code, date: "17 / 12 / 2026" });
+    const lawCode = await (await fetch("law.html?v=" + Date.now())).text();
+    const lawExisting = state.projects.find(p => p.title.includes("لو تعرفي"));
+    if (lawExisting) lawExisting.code = lawCode;
+    else state.projects.unshift({ title: "لو تعرفي يا منوشة 💭❤️", code: lawCode, date: "18 / 12 / 2026" });
     save();
   } catch (e) {}
   $("projectsList").innerHTML = state.projects.map((p, i) =>
