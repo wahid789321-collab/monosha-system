@@ -29,9 +29,12 @@ if (!window.FIREBASE_CONFIG) {
   async function loadMessages() {
     $("adminStatus").textContent = "بنجيب الرسائل...";
     try {
-      const snap = await db.collection("messages").orderBy("createdAt", "desc").limit(200).get();
+      let snap;
+      try { snap = await db.collection("messages").orderBy("createdAt", "desc").limit(200).get(); }
+      catch (e1) { snap = await db.collection("messages").limit(200).get(); }
       const items = [];
       snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+      items.sort((x,y)=>((y.createdAt&&y.createdAt.seconds)||0)-((x.createdAt&&x.createdAt.seconds)||0));
       $("adminStatus").textContent = items.length ? ("عندك " + items.length + " رسالة") : "لسه مفيش رسائل وصلت.";
       const unread = items.filter(m => !m.read).length;
       $("messagesFolderCount").textContent = items.length ? (items.length + " رسالة" + (unread ? " • " + unread + " جديدة 🔴" : "") + " — دوس عشان تفتح") : "لسه مفيش رسائل — دوس عشان تفتح";
@@ -47,7 +50,7 @@ if (!window.FIREBASE_CONFIG) {
         </div>`;
       }).join("");
     } catch (e) {
-      $("adminStatus").textContent = "حصلت مشكلة وإحنا بنجيب الرسائل، اتأكد من قواعد Firestore.";
+      $("adminStatus").textContent = "حصلت مشكلة وإحنا بنجيب الرسائل (" + (e.code || e.message || "خطأ") + ") — داخل بإيميل: " + ((auth.currentUser && auth.currentUser.email) || "مش معروف");
     }
   }
   async function loadProjects() {
