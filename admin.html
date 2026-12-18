@@ -29,6 +29,11 @@
       <button id="refreshBtn" class="btn gold">تحديث الرسائل</button>
       <button id="adminLogoutBtn" class="btn outline">تسجيل الخروج</button>
     </div>
+    <div class="card highlight" id="messagesFolder" style="cursor:pointer" onclick="document.getElementById('adminMessages').classList.toggle('hidden')">
+      <h3>📁 رسائل من منوشة 💌</h3>
+      <p class="status" id="messagesFolderCount">دوس عشان تفتح الفولدر</p>
+    </div>
+    <div id="adminMessages" class="hidden"></div>
     <div class="card highlight">
       <h3>💌 ابعت رسالة لمنوشة</h3>
       <textarea id="adminMessageText" rows="4" placeholder="اكتب رسالتك ليها..."></textarea>
@@ -46,11 +51,6 @@
       <p id="adminProjectStatus" class="status"></p>
       <div id="adminProjects"></div>
     </div>
-    <div class="card highlight" id="messagesFolder" style="cursor:pointer" onclick="document.getElementById('adminMessages').classList.toggle('hidden')">
-      <h3>📁 رسائل من منوشة 💌</h3>
-      <p class="status" id="messagesFolderCount">دوس عشان تفتح الفولدر</p>
-    </div>
-    <div id="adminMessages" class="hidden"></div>
   </main>
 </div>
 
