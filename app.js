@@ -162,7 +162,7 @@ function renderAll() {
   $("wirdStatus").textContent = state.wirdDone[todayKey()] ? "ورد النهارده اتقرأ ✓" : "";
   $("statMaterials").textContent = state.materials.length;
   $("statProjects").textContent = state.projects.length;
-  $("statMessages").textContent = state.messages.length + state.inbox.length;
+  $("statMessages").textContent = state.inbox.length;
   $("settingWhatsapp").value = state.settings.whatsapp || "";
   $("settingEmail").value = state.settings.email || "";
   renderTasks(); renderWirdHistory(); renderMaterials(); renderProjects(); renderMessages(); renderChat();
