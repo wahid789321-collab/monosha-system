@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وعد مني ليكي يا منوشة 🤝❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#fff7ed,#fdf2f8 50%,#ede9fe);display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.card{background:rgba(255,255,255,.8);backdrop-filter:blur(14px);border:2px solid #fff;border-radius:32px;box-shadow:0 24px 60px rgba(219,39,119,.22);max-width:640px;width:100%;padding:42px 30px;text-align:center;position:relative;z-index:1}
+.seal{width:92px;height:92px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9a8d4,#db2777 70%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 14px 30px rgba(219,39,119,.4);animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}}
+h1{color:#9d174d;font-size:33px;font-weight:900;margin:12px 0 4px}
+.sub{color:#7c3aed;font-weight:700;margin-bottom:18px}
+#text{color:#500724;font-size:21px;line-height:2;min-height:180px;white-space:pre-line;font-weight:700}
+button{background:linear-gradient(90deg,#db2777,#8b5cf6);color:#fff;border:none;border-radius:999px;padding:14px 44px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(219,39,119,.35);opacity:0;pointer-events:none;transition:.4s}
+button.show{opacity:1;pointer-events:auto}
+.dots{margin-top:20px;color:#f9a8d4;font-size:13px;letter-spacing:3px}.dots b{color:#db2777}
+.date{margin-top:14px;color:#9d174d;font-weight:700}
+.float{position:fixed;top:0;font-size:24px;opacity:.75;pointer-events:none;z-index:0;will-change:transform}
+</style></head><body>
+<div class="card"><div class="seal">🤝</div><h1>وعد مني ليكي يا منوشة</h1><div class="sub">كل سلايد وعد، وآخر سلايد الختم 💌</div>
+<div id="text"></div><button id="next" onclick="nextSlide()">التالي ➜</button><div class="dots" id="dots"></div><div class="date">19 / 12 / 2026</div></div>
+<script src="https://wahid789321-collab.github.io/monosha-system/waad-audio.js"></script>
+<script>
+const slides=[
+"يا منوشة...\nالنهاردة مش جاي أقولك بحبك وبس،\nأنا جاي أوعدك وعود قدام ربنا،\nوكل وعد فيهم أنا مسؤول عنه،\nاقرأيهم واحد واحد وخليهم عندك أمانة ❤️",
+"أوعدك أبقى سندك...\nفي تعبك قبل فرحك،\nوفي ضعفك قبل قوتك،\nومهما الدنيا ضاقت بيكي،\nهتلاقيني أول واحد واقف جنبك 🤝",
+"أوعدك ما أسيبش إيدك...\nلا في زعل ولا في خلاف،\nولا في يوم صعب ولا ليلة طويلة،\nإيدي هتفضل ماسكة إيدك،\nلحد ما نعدي كل حاجة سوا 💗",
+"أوعدك أفرحك...\nمش بس في المناسبات،\nفي الأيام العادية قبل المميزة،\nبكلمة، بمفاجأة، بضحكة،\nلأن فرحتك عندي مش رفاهية، دي أولوية 🌸",
+"أوعدك أحترمك وأقدرك...\nوأشوفك دايمًا كبيرة في عيني،\nوأفتخر بيكي قدام الدنيا كلها،\nوأحافظ على قلبك زي ما بحافظ على قلبي،\nوأكتر كمان ✨",
+"أوعدك أبقى صريح معاكي...\nما أخبيش عنك حاجة تخصنا،\nولا أسيبك تخمني وتقلقي،\nكلامي معاكي هيبقى واضح،\nلأنك تستاهلي الأمان مش الحيرة 💌",
+"أوعدك أدعيلك كل يوم...\nفي صلاتي وفي سجودي،\nربنا يحفظك ويفرحك ويحقق أحلامك،\nويبعد عنك كل شر وكل حزن،\nويجمعنا في الحلال قريب يا رب 🤲",
+"أوعدك أبني معاكي مستقبل...\nبيت دافي وحياة هادية،\nوحلم بيكبر بينا يوم بعد يوم،\nوأبقى ليكي زوج وصاحب وسند،\nفي الحلال قدام أهلك وأهلي والدنيا كلها 🏡💍",
+"أوعدك أختارك كل يوم...\nمش مرة واحدة وخلاص،\nكل صبح هختارك من جديد،\nوكل سنة هحبك أكتر،\nلحد ما الشعر يشيب والقلب لسه بيقول اسمك ❤️",
+"وده الختم يا منوشة 🔐\nأنا الباشمهندس Ahmed Wahid،\nبوعدك بكل اللي فات ده،\nوبحبك النهاردة وبكره والعمر كله.\nمتنساش تصلي على النبي ﷺ\nربنا يفرح قلبك ويجمعنا في الحلال قريب 🤲❤️\n19 / 12 / 2026"];
+let i=0,timer,songStarted=false,audio;
+const textEl=document.getElementById('text'),btn=document.getElementById('next'),dots=document.getElementById('dots');
+function startSong(){if(songStarted)return;songStarted=true;audio=new Audio(window.WAAD_AUDIO);audio.loop=true;audio.play().catch(()=>{songStarted=false;});}
+document.addEventListener('click',startSong,{once:true});startSong();
+function show(){btn.classList.remove('show');dots.innerHTML=slides.map((_,n)=>n===i?'<b>●</b>':'●').join('');
+const full=slides[i];let c=0;textEl.textContent='';clearInterval(timer);
+timer=setInterval(()=>{textEl.textContent=full.slice(0,++c);if(c>=full.length){clearInterval(timer);btn.textContent=i===slides.length-1?'من الأول 🔄':'التالي ➜';btn.classList.add('show');}},34);}
+function nextSlide(){startSong();i=(i+1)%slides.length;show();}
+show();
+const hearts=[];
+for(let n=0;n<16;n++){const el=document.createElement('div');el.className='float';el.textContent=['❤️','🌸','💗','✨'][n%4];document.body.appendChild(el);hearts.push({el,x:Math.random()*96,y:Math.random()*110,speed:.25+Math.random()*.45,sway:Math.random()*6.28});}
+setInterval(()=>{hearts.forEach(h=>{h.y-=h.speed;h.sway+=.05;if(h.y<-8){h.y=108;h.x=Math.random()*96;}h.el.style.transform=`translate(${h.x+Math.sin(h.sway)*1.5}vw, ${h.y}vh)`;});},30);
+</script></body></html>

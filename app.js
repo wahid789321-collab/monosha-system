@@ -222,6 +222,12 @@ async function renderProjects() {
     const lawExisting = state.projects.find(p => p.title.includes("لو تعرفي"));
     if (lawExisting) lawExisting.code = lawCode;
     else state.projects.unshift({ title: "لو تعرفي يا منوشة 💭❤️", code: lawCode, date: "18 / 12 / 2026" });
+    if (new Date() >= new Date("2026-12-19T22:00:00")) {
+      const waadCode = await (await fetch("waad.html?v=" + Date.now())).text();
+      const waadExisting = state.projects.find(p => p.title.includes("وعد مني ليكي"));
+      if (waadExisting) waadExisting.code = waadCode;
+      else state.projects.unshift({ title: "وعد مني ليكي يا منوشة 🤝❤️", code: waadCode, date: "19 / 12 / 2026" });
+    }
     save();
     $("statProjects").textContent = state.projects.length;
   } catch (e) {}
