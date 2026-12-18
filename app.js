@@ -258,8 +258,6 @@ window.deleteInbox = i => { state.inbox.splice(i, 1); save(); renderAll(); };
 window.deleteMessage = i => { state.messages.splice(i, 1); save(); renderAll(); };
 function renderMessages() {
   renderInbox();
-  $("messagesList").innerHTML = state.messages.map((m, i) =>
-    `<li><span>${esc(m.text)}</span><span>${esc(m.date)}</span><button class="small-btn" onclick="deleteMessage(${i})">مسح</button></li>`).reverse().join("") || "<li>لسه مفيش رسائل.</li>";
 }
 
 document.querySelectorAll("[data-go]").forEach(card => {
