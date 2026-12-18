@@ -35,7 +35,7 @@ const slides=[
 let i=0,timer,songStarted=false,audio;
 const textEl=document.getElementById('text'),btn=document.getElementById('next'),dots=document.getElementById('dots');
 function startSong(){if(songStarted)return;songStarted=true;audio=new Audio(window.WAAD_AUDIO);audio.loop=true;audio.play().catch(()=>{songStarted=false;});}
-document.addEventListener('click',startSong);document.addEventListener('touchend',startSong);startSong();
+document.addEventListener('click',startSong);document.addEventListener('touchend',startSong);startSong();let tries=0;const retry=setInterval(()=>{if(songStarted||++tries>20)clearInterval(retry);else startSong();},500);
 function show(){btn.classList.remove('show');dots.innerHTML=slides.map((_,n)=>n===i?'<b>●</b>':'●').join('');
 const full=slides[i];let c=0;textEl.textContent='';clearInterval(timer);
 timer=setInterval(()=>{textEl.textContent=full.slice(0,++c);if(c>=full.length){clearInterval(timer);btn.textContent=i===slides.length-1?'من الأول 🔄':'التالي ➜';btn.classList.add('show');}},34);}
