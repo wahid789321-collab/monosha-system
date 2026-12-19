@@ -9,9 +9,10 @@ export default {
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: cors });
 
     if (new URL(request.url).pathname === "/notify") {
-      const r = await fetch("https://ntfy.sh/", {
+      const r = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_TOKEN + "/sendMessage", {
         method: "POST",
-        body: JSON.stringify({ topic: "monosha-5c5e9a671e204bbe", title: "رسالة جديدة من منوشة 💌", message: "منوشة بعتت لك رسالة على السيستم، افتح الأدمن وشوفها 💗", priority: 5, tags: ["love_letter"] })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: "💌 منوشة بعتت لك رسالة على السيستم يا باشمهندس، افتح الأدمن وشوفها 💗" })
       });
       return Response.json({ ok: r.ok, status: r.status }, { headers: cors });
     }
