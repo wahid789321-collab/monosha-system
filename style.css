@@ -225,3 +225,6 @@ body::before{content:"🌚❤️✨🪷📚💌⭐🌸🎀🦋🌙💗"!importan
 .envelope *,.message *,.note *,.material *,.folder *,.task *,.chat-bubble *,.bubble *,.item *{color:#fff!important}
 section div,section p,section span,section h2,section h3,section label{color:#fff}
 .btn{color:#fff!important}
+
+.envelope-body{background:#0f172a!important;color:#fff!important}
+.envelope small{color:#f9a8d4!important}
