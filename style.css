@@ -248,3 +248,10 @@ section div,section p,section span,section h2,section h3,section label{color:#ff
 #taskList li *,.type-card *,.upload-card *{color:#fff!important}
 .small-btn{background:#312e81!important;color:#fff!important}
 .envelope-body{background:#0f172a!important;color:#fff!important}
+
+#app div,#app li,#app section{background-color:transparent}
+#app .card,#app .envelope,#app li,#app .type-card{background:#1b2440!important}
+#app *{color:#fff!important}
+#app .sidebar *{color:#1e1b4b!important}
+#app .sidebar .active,#app .sidebar .active *{color:#fff!important}
+#app input,#app textarea,#app select{background:#0f172a!important;color:#fff!important}
