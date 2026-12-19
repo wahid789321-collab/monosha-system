@@ -165,6 +165,11 @@ function nextReminder() {
   modal.classList.remove("hidden"); modal.style.display = "flex";
 }
 if ($("reminderOkBtn")) $("reminderOkBtn").onclick = () => { reminderQueue.shift(); nextReminder(); };
+if ($("reminderLaterBtn")) $("reminderLaterBtn").onclick = () => {
+  const cur = reminderQueue.shift();
+  nextReminder();
+  if (cur) setTimeout(() => { reminderQueue.unshift(cur); nextReminder(); }, 30 * 60 * 1000);
+};
 if ($("reminderOffBtn")) $("reminderOffBtn").onclick = () => {
   const cur = reminderQueue.shift();
   if (cur) { state.tasks[cur.i].remindOff = true; save(); }
