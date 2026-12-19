@@ -206,3 +206,10 @@ body::before{content:"🌚 ❤️ ✨ 🪷 📚 💌 ⭐ 🌸 🎀 🦋";positio
 .login-card p,.login-card label{color:#581c87!important;font-weight:700}
 #loginError{color:#dc2626!important;font-weight:900}
 .login-card input{color:#111827!important;background:#eef2ff!important}
+
+.grid .card,.card{background:#1b2440!important;background-image:none!important}
+.grid .card *,.card *{color:#fff!important}
+#homeWird{color:#f5d0fe!important;font-weight:800}
+#homeWirdStatus{color:#6ee7b7!important;font-weight:900}
+input,textarea,select{background:#0f172a!important;color:#fff!important}
+input::placeholder,textarea::placeholder{color:#cbd5e1!important}
