@@ -159,12 +159,13 @@ function showTaskReminder() {
 }
 function nextReminder() {
   const modal = $("reminderModal");
+  if (!modal) return;
   if (!reminderQueue.length) { modal.classList.add("hidden"); modal.style.display = "none"; return; }
   $("reminderText").textContent = reminderQueue[0].t.text;
   modal.classList.remove("hidden"); modal.style.display = "flex";
 }
-$("reminderOkBtn").onclick = () => { reminderQueue.shift(); nextReminder(); };
-$("reminderOffBtn").onclick = () => {
+if ($("reminderOkBtn")) $("reminderOkBtn").onclick = () => { reminderQueue.shift(); nextReminder(); };
+if ($("reminderOffBtn")) $("reminderOffBtn").onclick = () => {
   const cur = reminderQueue.shift();
   if (cur) { state.tasks[cur.i].remindOff = true; save(); }
   nextReminder();
