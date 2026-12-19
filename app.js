@@ -150,7 +150,25 @@ function openApp() {
   $("wirdLock").classList.add("hidden");
   $("app").classList.remove("hidden");
   renderAll();
+  showTaskReminder();
 }
+let reminderQueue = [];
+function showTaskReminder() {
+  reminderQueue = state.tasks.map((t, i) => ({ t, i })).filter(x => !x.t.done && !x.t.remindOff);
+  nextReminder();
+}
+function nextReminder() {
+  const modal = $("reminderModal");
+  if (!reminderQueue.length) { modal.classList.add("hidden"); modal.style.display = "none"; return; }
+  $("reminderText").textContent = reminderQueue[0].t.text;
+  modal.classList.remove("hidden"); modal.style.display = "flex";
+}
+$("reminderOkBtn").onclick = () => { reminderQueue.shift(); nextReminder(); };
+$("reminderOffBtn").onclick = () => {
+  const cur = reminderQueue.shift();
+  if (cur) { state.tasks[cur.i].remindOff = true; save(); }
+  nextReminder();
+};
 
 function renderAll() {
   const wird = todayWird();
