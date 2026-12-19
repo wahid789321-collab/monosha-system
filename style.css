@@ -177,3 +177,6 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 .countdown div{background:#fff;color:#5b21b6;border-radius:16px;padding:10px 8px;min-width:64px;font-weight:700}
 .countdown b{display:block;font-size:1.7rem;line-height:1.1}
 .countdown-card p{margin:12px 0 0}
+
+.countdown-card{margin-top:86px}
+@media(max-width:820px){.countdown-card{margin-top:78px}}
