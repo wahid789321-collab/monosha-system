@@ -9,10 +9,12 @@ export default {
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: cors });
 
     if (new URL(request.url).pathname === "/notify") {
+      const body = await request.json().catch(() => ({}));
+      const msg = String(body.text || "").slice(0, 3000);
       const r = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_TOKEN + "/sendMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: "💌 منوشة بعتت لك رسالة على السيستم يا باشمهندس، افتح الأدمن وشوفها 💗" })
+        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: "💌 منوشة بعتت لك رسالة يا باشمهندس:\n\n" + (msg || "افتح الأدمن وشوفها 💗") })
       });
       return Response.json({ ok: r.ok, status: r.status }, { headers: cors });
     }

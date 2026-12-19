@@ -422,7 +422,7 @@ $("saveMessageBtn").onclick = async () => {
         createdAt: firebase.firestore.FieldValue.serverTimestamp(),
         read: false
       });
-      fetch("https://monosha-ai.wahid789321.workers.dev/notify", { method: "POST" }).catch(() => {});
+      fetch("https://monosha-ai.wahid789321.workers.dev/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).catch(() => {});
       $("messageStatus").textContent = "وصلت رسالتك ✓";
       return;
     } catch (e) {
