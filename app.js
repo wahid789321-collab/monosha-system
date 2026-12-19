@@ -246,13 +246,13 @@ async function renderProjects() {
     const lawExisting = state.projects.find(p => p.title.includes("لو تعرفي"));
     if (lawExisting) lawExisting.code = lawCode;
     else state.projects.unshift({ title: "لو تعرفي يا منوشة 💭❤️", code: lawCode, date: "18 / 12 / 2026" });
-    if (new Date() >= new Date("2026-12-19T22:00:00")) {
+    if (new Date() >= new Date("2026-12-19T00:00:00")) {
       const waadCode = await (await fetch("waad.html?v=" + Date.now())).text();
       const waadExisting = state.projects.find(p => p.title.includes("وعد مني ليكي"));
       if (waadExisting) waadExisting.code = waadCode;
       else state.projects.unshift({ title: "وعد مني ليكي يا منوشة 🤝❤️", code: waadCode, date: "19 / 12 / 2026" });
     }
-    if (new Date() >= new Date("2026-12-19T22:00:00") && !state.settings.happy20261219) {
+    if (new Date() >= new Date("2026-12-19T00:00:00") && !state.settings.happy20261219) {
       state.inbox.push({ text: "يا نعمة ربنا عليّا يا منوشة 🌸🤍\nوجودك في أيامي عامل زي الشمس بعد ليلة طويلة، بيصحي في قلبي فرحة ما كنتش أعرفها قبلك ☀️🥹\nامبارح كنت طول اليوم بره مع أمي، وبرغم إني كنت بعيد عنك بالمكان، كنتِ حاضرة في بالي في كل لحظة، وكل ما أفتكرك أبتسم وأحس إن تعب اليوم بيهون 💗✨\nكل ما الدنيا تتقل عليّا، أفتكر إنك معايا فأهدى وأقوى، وكأن ربنا باعت لي طمأنينة على هيئة إنسانة 🌹😍\nأنا ممتن لكل لحظة جمعتنا، ولكل ضحكة منك شالت عني تعب، ولكل كلمة منك حسيت بعدها إن الدنيا لسه بخير 🤍🌸\nوبرغم انشغالي وخروجي طول اليوم، وعدي ليكي ثابت ما بيتغيرش: كل يوم مشروع جديد وكل يوم هابي مسج تفرحك، لأني عاوزك تحسي بوجودي جنبك حتى وأنا مشغول 🎁💕\nانتِ الحكاية اللي عاوز أكملها لآخر العمر، والبيت اللي قلبي اختاره، والونس اللي ما بيملش منه أبدًا 🏡❤️\nربنا يديمك ليّا نعمة وفرحة وسند، ويكتب لنا أيام حلوة كتير جاية، ويجمعنا على خير في الحلال قريب يا رب 💍🤲\nمتنساش تصلي على النبي ﷺ ✨\nربنا يحفظك من كل شر، ويفتح لك أبواب الخير، ويخلي قلبك دايمًا مطمن وفرحان يا أغلى الناس 🌙💕", date: "19 / 12 / 2026 - 10:00 مساءً" });
       state.settings.happy20261219 = true;
     }
