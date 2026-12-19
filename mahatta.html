@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محطة اسمها منوشة 🚉❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#082f2e,#134e4a 50%,#701a3d);display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.card{background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border:2px solid #fff;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:640px;width:100%;padding:42px 30px;text-align:center;position:relative;z-index:1}
+.seal{width:92px;height:92px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a7f3d0,#0d9488 55%,#be185d);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 14px 30px rgba(13,148,136,.45);animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}}
+h1{color:#701a3d;font-size:33px;font-weight:900;margin:12px 0 4px}
+.sub{color:#0f766e;font-weight:700;margin-bottom:18px}
+#text{color:#172554;font-size:21px;line-height:2;min-height:210px;white-space:pre-line;font-weight:700}
+button{background:linear-gradient(90deg,#be185d,#0d9488);color:#fff;border:none;border-radius:999px;padding:14px 44px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(190,24,93,.35);opacity:0;pointer-events:none;transition:.4s}
+button.show{opacity:1;pointer-events:auto}
+.dots{margin-top:20px;color:#f9a8d4;font-size:13px;letter-spacing:3px}.dots b{color:#be185d}
+.date{margin-top:14px;color:#701a3d;font-weight:700}
+.float{position:fixed;top:0;opacity:.85;pointer-events:none;z-index:0;will-change:transform}
+</style></head><body>
+<div class="card"><div class="seal">🚉</div><h1>محطة اسمها منوشة</h1><div class="sub">رحلة عمري... وكل محطاتها انتِ ❤️</div>
+<div id="text"></div><button id="next" onclick="nextSlide()">التالي ➜</button><div class="dots" id="dots"></div><div class="date">21 / 12 / 2026</div></div>
+<script src="mahatta-audio.js"></script><script>
+let _a;function playSong(){if(!_a&&window.MAHATTA_AUDIO){_a=new Audio(window.MAHATTA_AUDIO);_a.loop=true}_a&&_a.play().catch(()=>{})}document.addEventListener("click",playSong);document.addEventListener("touchstart",playSong);playSong();
+const slides=[
+"تعالي أخدك في رحلة صغيرة 🚉❤️\nمش بالعربية ولا بالقطر،\nرحلة جوه قلبي من أول يوم،\nوكل محطة فيها هتلاقي اسمك\nمكتوب على اليافطة بحروف كبيرة ✨",
+"المحطة الأولى: 5 مارس 2024 📍\nاليوم اللي عرفتك فيه يا منوشة،\nكنت فاكره يوم عادي زي كل الأيام،\nوما كنتش أعرف إن القدر بيبدّل\nخريطة عمري كلها من اللحظة دي 🥹",
+"المحطة التانية: 9 مارس 2024 📞💗\nأول مكالمة بينا، وأول مرة\nقلت لك فيها بحبك من قلبي،\nصوتك يومها ما كانش صوت وبس،\nكان وطن صغير لقيت نفسي فيه 🌸",
+"بعدها عدّت محطات كتير 🌦️☀️\nأيام ضحك وأيام تعب،\nأيام كنت قوي وأيام كنت محتاجك،\nوفي كل مرة كنت أبص جنبي\nألاقيكي واقفة، ما مشيتيش ولا مرة 🤝",
+"محطة السيستم 💻💌\nعملت لك مكان باسمك لوحدك،\nفيه مذاكرتك ووردك ورسايلي ليكي،\nعشان كل ما تفتحيه تعرفي\nإن في حد بيفكر فيكي في كل تفصيلة 🌚",
+"عارفة أجمل ما في الرحلة دي؟ 🛤️\nإنها ما لهاش محطة أخيرة،\nكل يوم بنعدّي على ذكرى جديدة،\nوكل يوم بحبك أكتر من اللي قبله،\nوالطريق بيحلو طول ما انتِ معايا ❤️",
+"لو القطر وقف في عز الطريق 🚧\nأنا مش هنزل وأسيبك،\nهنقعد سوا لحد ما يتحرك تاني،\nلأن الرحلة عندي مش بالمكان،\nالرحلة عندي بالشخص اللي جنبي، وهو انتِ 🫂",
+"محطة جاية أنا مستنيها أوي 💍\nيوم ما ربنا يجمعنا في الحلال،\nوأقول قدام الدنيا كلها:\nدي منوشة، شريكة عمري،\nوالمحطة اللي قلبي اختار يقف عندها للأبد 🤲",
+"وبعدها محطات العمر كله 🏡✨\nبيت صغير مليان ضحكتك،\nوأيام حلوة على قد قلبك الطيب،\nوأنا جنبك في كل خطوة،\nسندك وضهرك وفرحتك الأولى دايمًا 💪",
+"فلو سألوني: رايح فين؟ 🧭❤️\nهقول لهم: رايح لمنوشة.\nولو سألوني: جاي منين؟\nهقول: من عند منوشة.\nانتِ البداية والطريق والوصول يا قمري 🌚",
+"متنسيش تصلي على النبي ﷺ 🤲\nربنا يكتب لنا رحلة عمر طويلة سوا،\nويفرح قلبك يا منوشة\nزي ما وجودك مفرّح أيامي كلها 🚉❤️"
+];
+let i=0,timer=null;
+const textEl=document.getElementById('text'),btn=document.getElementById('next'),dots=document.getElementById('dots');
+function renderDots(){dots.innerHTML=slides.map((_,k)=>k===i?'<b>●</b>':'●').join(' ')}
+function typeSlide(){clearInterval(timer);textEl.textContent='';btn.classList.remove('show');renderDots();const s=slides[i];let c=0;timer=setInterval(()=>{textEl.textContent=s.slice(0,++c);if(c>=s.length){clearInterval(timer);btn.textContent=i===slides.length-1?'من الأول 🔄':'التالي ➜';btn.classList.add('show')}},28)}
+function nextSlide(){i=(i+1)%slides.length;typeSlide()}
+const icons=['🚉','❤️','✨','💗','⭐','🌸','🧭','💌'];
+for(let k=0;k<26;k++){const e=document.createElement('div');e.className='float';e.textContent=icons[k%icons.length];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(e);const dur=6000+Math.random()*7000,delay=-Math.random()*dur;e.animate([{transform:'translateY(110vh) rotate(0deg)'},{transform:'translateY(-15vh) rotate(360deg)'}],{duration:dur,delay:delay,iterations:Infinity,easing:'linear'})}
+typeSlide();
+</script></body></html>
