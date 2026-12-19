@@ -200,3 +200,9 @@ body{background:#0b1020!important;color:#f8fafc}
 #homeWirdStatus{color:#6ee7b7!important}
 body::before{content:"🌚 ❤️ ✨ 🪷 📚 💌 ⭐ 🌸 🎀 🦋";position:fixed;inset:0;font-size:34px;letter-spacing:90px;line-height:150px;opacity:.14;pointer-events:none;z-index:0;word-break:break-all}
 #app{position:relative;z-index:1}
+
+.login-card{background:#fff!important;color:#1e1b4b!important}
+.login-card h1,.login-card h2{color:#4c1d95!important}
+.login-card p,.login-card label{color:#581c87!important;font-weight:700}
+#loginError{color:#dc2626!important;font-weight:900}
+.login-card input{color:#111827!important;background:#eef2ff!important}
