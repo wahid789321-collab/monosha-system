@@ -218,3 +218,10 @@ body::before{content:"🌚❤️✨🪷📚💌⭐🌸🎀🦋🌙💗"!importan
 .countdown-card::after{content:"🌚 ✨ ❤️ ✨ 🌚";display:block;font-size:26px;margin-top:10px;letter-spacing:14px}
 .card h3::after{content:" ✨"}
 .hero::after{content:"🦋 🌸 ✨ 💗 🌙";display:block;text-align:center;font-size:28px;padding:10px;letter-spacing:16px}
+
+/* global dark contrast */
+.page,.section{background:transparent!important}
+.envelope,.message,.note,.material,.folder,.task,.chat-bubble,.bubble,.item,.list-item{background:#1b2440!important;background-image:none!important;color:#fff!important;border-color:#ffffff22!important}
+.envelope *,.message *,.note *,.material *,.folder *,.task *,.chat-bubble *,.bubble *,.item *{color:#fff!important}
+section div,section p,section span,section h2,section h3,section label{color:#fff}
+.btn{color:#fff!important}
