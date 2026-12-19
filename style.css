@@ -180,3 +180,5 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 
 .countdown-card{margin-top:86px}
 @media(max-width:820px){.countdown-card{margin-top:78px}}
+#taskList li{color:#2e1065!important;background:#f5f3ff!important}
+#taskList li span{color:#2e1065!important}
