@@ -154,7 +154,7 @@ function openApp() {
 }
 let reminderQueue = [];
 function showTaskReminder() {
-  reminderQueue = state.tasks.map((t, i) => ({ t, i })).filter(x => !x.t.done && !x.t.remindOff);
+  reminderQueue = state.tasks.map((t, i) => ({ t, i })).filter(x => !x.t.done && !x.t.remindOff && x.t.remindSeenDay !== todayKey());
   nextReminder();
 }
 function nextReminder() {
@@ -164,7 +164,7 @@ function nextReminder() {
   $("reminderText").textContent = reminderQueue[0].t.text;
   modal.classList.remove("hidden"); modal.style.display = "flex";
 }
-if ($("reminderOkBtn")) $("reminderOkBtn").onclick = () => { reminderQueue.shift(); nextReminder(); };
+if ($("reminderOkBtn")) $("reminderOkBtn").onclick = () => { const cur = reminderQueue.shift(); if (cur) { state.tasks[cur.i].remindSeenDay = todayKey(); save(); } nextReminder(); };
 if ($("reminderLaterBtn")) $("reminderLaterBtn").onclick = () => {
   const cur = reminderQueue.shift();
   nextReminder();
