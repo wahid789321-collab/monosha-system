@@ -189,3 +189,14 @@ body{background:#0b1020!important;color:#f8fafc}
 .card h3,.card span,.card p{color:#e2e8f0!important}
 .hero-title{color:#fff!important;text-shadow:none!important}
 .hero-text p{color:#e9d5ff!important}
+
+/* contrast + illustrations */
+.hero{background:linear-gradient(135deg,#1e1b4b,#581c87)!important}
+.hero-text{background:transparent!important;position:relative!important;padding:24px!important}
+.hero-title,.hero-title span{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff}
+.hero-text p,#todayDate{color:#f5d0fe!important;font-weight:700}
+.card{background:#1b2440!important}
+.card *{color:#f8fafc!important}
+#homeWirdStatus{color:#6ee7b7!important}
+body::before{content:"🌚 ❤️ ✨ 🪷 📚 💌 ⭐ 🌸 🎀 🦋";position:fixed;inset:0;font-size:34px;letter-spacing:90px;line-height:150px;opacity:.14;pointer-events:none;z-index:0;word-break:break-all}
+#app{position:relative;z-index:1}
