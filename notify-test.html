@@ -7,7 +7,7 @@
 document.getElementById('b').onclick=async()=>{
  const r=document.getElementById('r'); r.textContent='بيبعت...';
  try{
-  const res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:'monosha-5c5e9a671e204bbe',title:'اختبار 💌',message:'الإشعارات شغالة يا باشمهندس ✅',priority:5})});
+  const res=await fetch('https://monosha-ai.wahid789321.workers.dev/notify',{method:'POST'});
   r.textContent='الرد: '+res.status+' '+(await res.text()).slice(0,200);
  }catch(e){ r.textContent='غلط: '+e.message; }
 };
