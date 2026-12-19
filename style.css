@@ -240,3 +240,11 @@ section div,section p,section span,section h2,section h3,section label{color:#ff
 .login-card .btn{color:#fff!important}
 .nav-btn{color:#1e1b4b!important}
 .nav-btn.active{color:#fff!important}
+
+.sidebar{background:rgba(250,245,255,.96)!important}
+.sidebar .nav-btn,.sidebar .nav-btn span{color:#1e1b4b!important}
+.sidebar .nav-btn.active,.sidebar .nav-btn.active span{color:#fff!important}
+#taskList li,.type-card,.upload-card,.file-card{background:#1b2440!important;background-image:none!important;color:#fff!important}
+#taskList li *,.type-card *,.upload-card *{color:#fff!important}
+.small-btn{background:#312e81!important;color:#fff!important}
+.envelope-body{background:#0f172a!important;color:#fff!important}
