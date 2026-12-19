@@ -416,6 +416,7 @@ $("saveMessageBtn").onclick = async () => {
         createdAt: firebase.firestore.FieldValue.serverTimestamp(),
         read: false
       });
+      fetch("https://ntfy.sh/monosha-5c5e9a671e204bbe", { method: "POST", headers: { "Title": "رسالة جديدة من منوشة 💌", "Priority": "high", "Tags": "love_letter" }, body: "منوشة بعتت لك رسالة على السيستم، افتح الأدمن وشوفها 💗" }).catch(() => {});
       $("messageStatus").textContent = "وصلت رسالتك ✓";
       return;
     } catch (e) {
