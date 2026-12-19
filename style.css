@@ -213,3 +213,8 @@ body::before{content:"🌚 ❤️ ✨ 🪷 📚 💌 ⭐ 🌸 🎀 🦋";positio
 #homeWirdStatus{color:#6ee7b7!important;font-weight:900}
 input,textarea,select{background:#0f172a!important;color:#fff!important}
 input::placeholder,textarea::placeholder{color:#cbd5e1!important}
+
+body::before{content:"🌚❤️✨🪷📚💌⭐🌸🎀🦋🌙💗"!important;opacity:.22!important;font-size:42px!important;letter-spacing:55px!important;line-height:110px!important}
+.countdown-card::after{content:"🌚 ✨ ❤️ ✨ 🌚";display:block;font-size:26px;margin-top:10px;letter-spacing:14px}
+.card h3::after{content:" ✨"}
+.hero::after{content:"🦋 🌸 ✨ 💗 🌙";display:block;text-align:center;font-size:28px;padding:10px;letter-spacing:16px}
