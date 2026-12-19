@@ -170,3 +170,10 @@ input,textarea,select{background:rgba(255,255,255,.9)!important;color:#2e1065!im
 .hero-text p{color:#4c1d95!important}
 .nav-btn{white-space:normal!important;line-height:1.25}
 .nav-btn span:last-child{display:block;max-width:92px}
+
+.countdown-card{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border-radius:28px;padding:22px 14px;margin-bottom:18px;text-align:center;box-shadow:0 20px 45px rgba(236,72,153,.35)}
+.countdown-card h2{margin:0 0 12px;font-size:2rem}
+.countdown{display:flex;gap:8px;justify-content:center;direction:rtl}
+.countdown div{background:#fff;color:#5b21b6;border-radius:16px;padding:10px 8px;min-width:64px;font-weight:700}
+.countdown b{display:block;font-size:1.7rem;line-height:1.1}
+.countdown-card p{margin:12px 0 0}

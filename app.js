@@ -579,3 +579,5 @@ $("attachToggleBtn").onclick = () => $("attachMenu").classList.toggle("hidden");
 $("chatSendBtn").onclick = sendChat;
 $("clearChatBtn").onclick = () => { state.chat = []; save(); $("chatBox").innerHTML = '<div class="chat-msg bot">أهلًا منوشة ✨ أنا مساعدك الذكي، اسأليني أي حاجة.</div>'; };
 $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+
+(function(){function tick(){var el=document.getElementById("bigCountdown");if(!el)return;var d=new Date("2027-01-01T00:00:00")-new Date();if(d<0)d=0;var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;el.innerHTML="<div><b>"+days+"</b>يوم</div><div><b>"+h+"</b>ساعة</div><div><b>"+m+"</b>دقيقة</div><div><b>"+sec+"</b>ثانية</div>"}tick();setInterval(tick,1000)})();
