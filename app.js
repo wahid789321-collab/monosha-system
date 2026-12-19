@@ -422,7 +422,7 @@ $("saveMessageBtn").onclick = async () => {
         createdAt: firebase.firestore.FieldValue.serverTimestamp(),
         read: false
       });
-      fetch("https://ntfy.sh/monosha-5c5e9a671e204bbe", { method: "POST", headers: { "Title": "رسالة جديدة من منوشة 💌", "Priority": "high", "Tags": "love_letter" }, body: "منوشة بعتت لك رسالة على السيستم، افتح الأدمن وشوفها 💗" }).catch(() => {});
+      fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({ topic: "monosha-5c5e9a671e204bbe", title: "رسالة جديدة من منوشة 💌", message: "منوشة بعتت لك رسالة على السيستم، افتح الأدمن وشوفها 💗", priority: 5, tags: ["love_letter"] }) }).catch(() => {});
       $("messageStatus").textContent = "وصلت رسالتك ✓";
       return;
     } catch (e) {
