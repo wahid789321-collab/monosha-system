@@ -278,16 +278,6 @@ async function renderProjects() {
       state.settings.happy20261221 = true;
     }
 
-    if (new Date() >= new Date("2026-12-22T22:00:00")) {
-      const sabahCode = await (await fetch("sabah.html?v=" + Date.now())).text();
-      const sabahExisting = state.projects.find(p => p.title.includes("أول ما عيني فتحت"));
-      if (sabahExisting) sabahExisting.code = sabahCode;
-      else state.projects.unshift({ title: "أول ما عيني فتحت 🌅❤️", code: sabahCode, date: "22 / 12 / 2026" });
-    }
-    if (new Date() >= new Date("2026-12-22T22:00:00") && !state.settings.happy20261222) {
-      state.inbox.push({ text: "صباحك سكر يا منوشة يا أجمل بداية لأي يوم 🌅❤️✨ عارفة أول حاجة حصلت النهارده إيه؟ عيني فتحت وقلبي قال اسمك قبل ما أنا أتكلم 🥹💗 من يوم ما عرفتك وأنا حاسس إن أيامي بقى ليها طعم تاني، الشمس بتطلع وانتِ في بالي، وبذاكر وانتِ دعوتي، وبتعب وانتِ قوتي 💪🌸 أنا امبارح كنت في الامتحان وقلبي مطمن عشان عارف إن في ملاك صغير بيدعي لي من قلبه 🤲🌚 يا منوشة انتِ مش بس حبيبتي، انتِ راحتي وفرحتي وسندي، وكل يوم بيعدي بحبك أكتر من اللي قبله بكتير ❤️‍🔥💌 ربنا يخليكي ليا ويفرح قلبك زي ما وجودك مفرّح عمري كله، وأوعدك إن كل صبح جاي هتلاقيني صاحي على حبك ونايم على اسمك 🌙✨ بحبك أوي أوي يا قمري 🌚❤️", date: "22 / 12 / 2026 - 10:00 مساءً" });
-      state.settings.happy20261222 = true;
-    }
     save();
     $("statProjects").textContent = state.projects.length;
   } catch (e) {}
