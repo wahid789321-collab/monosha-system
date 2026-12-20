@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لو قلبي بيتكلم 💗🌚</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#7c2d12,#db2777 55%,#f59e0b);display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.card{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:2px solid #fff;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:640px;width:100%;padding:42px 30px;text-align:center;position:relative;z-index:1}
+.seal{width:92px;height:92px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 55%,#db2777);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 14px 30px rgba(219,39,119,.45);animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}}
+h1{color:#9d174d;font-size:33px;font-weight:900;margin:12px 0 4px}
+.sub{color:#b45309;font-weight:700;margin-bottom:18px}
+#text{color:#431407;font-size:21px;line-height:2;min-height:210px;white-space:pre-line;font-weight:700}
+button{background:linear-gradient(90deg,#db2777,#f59e0b);color:#fff;border:none;border-radius:999px;padding:14px 44px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(219,39,119,.35);opacity:0;pointer-events:none;transition:.4s}
+button.show{opacity:1;pointer-events:auto}
+.dots{margin-top:20px;color:#fbcfe8;font-size:13px;letter-spacing:3px}.dots b{color:#db2777}
+.date{margin-top:14px;color:#9d174d;font-weight:700}
+.float{position:fixed;top:0;opacity:.85;pointer-events:none;z-index:0;will-change:transform}
+</style></head><body>
+<div class="card"><div class="seal">💗</div><h1>لو قلبي بيتكلم</h1><div class="sub">كان قال اسمك في كل نبضة يا منوشة ❤️</div>
+<div id="text"></div><button id="next" onclick="nextSlide()">التالي ➜</button><div class="dots" id="dots"></div><div class="date">22 / 12 / 2026</div></div>
+<script src="qalbi-audio.js"></script><script>
+let _a;function playSong(){if(!_a&&window.QALBI_AUDIO){_a=new Audio(window.QALBI_AUDIO);_a.loop=true}_a&&_a.play().catch(()=>{})}document.addEventListener("click",playSong);document.addEventListener("touchstart",playSong);playSong();
+const slides=[
+"لو قلبي بيتكلم يا منوشة 💗🌚
+كان قال اسمك في كل نبضة،
+وكان حكى عنك قبل ما أنا أنطق،
+لأنك مش فكرة بتعدي في بالي،
+انتِ النبض نفسه اللي عايش بيه ✨",
+"عارفة إمتى عرفت إني بحبك بجد؟ 🥹❤️
+لما بقيت أفرح لفرحك أكتر من فرحي،
+وأزعل لزعلك كأنه زعلي أنا،
+ولما بقيت دعوتي الأولى في كل صلاة
+هي إن ربنا يحفظك ليا 🤲",
+"انتِ مش بس أجمل بنت شفتها 🌸😍
+انتِ أطيب قلب عرفته،
+وأحن روح لمست روحي،
+وجودك في حياتي نعمة
+أنا بحمد ربنا عليها كل يوم 💗",
+"لو الدنيا كلها وقفت ضدي 🌍💪
+أنا عارف إنك في ضهري،
+ولو تعبت ولقيت الطريق طويل،
+ضحكتك بتهوّن عليّا كل حاجة،
+انتِ قوتي وسندي وأماني 🫂",
+"أنا مش بوعدك بدنيا وردية 🌹✨
+بس بوعدك بقلب ما يخونش،
+وإيد ما تسيبش إيدك أبدًا،
+وحب بيكبر كل يوم،
+لحد ما ربنا يجمعنا في الحلال 💍",
+"كل ليلة قبل ما أنام 🌙💌
+بفتكر كلامك وضحكتك،
+وبنام وقلبي مطمن،
+لأن أجمل حاجة حصلت لي
+هي إنك دخلتي حياتي يا قمري 🌚",
+"لو سألوني: إيه أغلى حاجة عندك؟ 💎❤️
+هقول من غير تفكير: منوشة.
+ولو سألوني: نفسك في إيه؟
+هقول: أعيش العمر كله جنبها،
+وأشوفها بتضحك كل يوم 😍",
+"انتِ الحلم اللي ما كنتش أعرف إني بحلمه ✨🥹
+والدعوة اللي ربنا استجابها،
+والعوض الجميل عن كل تعب،
+ربنا كتبك ليا نعمة،
+وأنا هحافظ عليكي بعمري كله 🤲",
+"يا ملاكي الصغير 🌚💗
+بحبك حب ما يتوصفش بكلام،
+حب بيبان في خوفي عليكي،
+وفي فرحتي بيكي،
+وفي كل مشروع بعمله باسمك 💌",
+"أوعدك يا منوشة 💍❤️
+إن قلبي ده ما يعرفش غيرك،
+وإن عمري الجاي كله ليكي،
+لحد آخر نبضة فيا،
+انتِ حبيبتي وشريكة عمري للأبد ♾️",
+"متنسيش تصلي على النبي ﷺ 🤲
+ربنا يخليكي ليا يا منوشة،
+ويجمعنا في الحلال قريب،
+ويفرح قلبك زي ما وجودك
+مفرّح قلبي كل يوم 💗🌚"
+];
+let i=0,timer=null;
+const textEl=document.getElementById('text'),btn=document.getElementById('next'),dots=document.getElementById('dots');
+function renderDots(){dots.innerHTML=slides.map((_,k)=>k===i?'<b>●</b>':'●').join(' ')}
+function typeSlide(){clearInterval(timer);textEl.textContent='';btn.classList.remove('show');renderDots();const s=slides[i];let c=0;timer=setInterval(()=>{textEl.textContent=s.slice(0,++c);if(c>=s.length){clearInterval(timer);btn.textContent=i===slides.length-1?'من الأول 🔄':'التالي ➜';btn.classList.add('show')}},28)}
+function nextSlide(){i=(i+1)%slides.length;typeSlide()}
+const icons=['💗','❤️','✨','💗','⭐','🌸','☀️','💌'];
+for(let k=0;k<26;k++){const e=document.createElement('div');e.className='float';e.textContent=icons[k%icons.length];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(e);const dur=6000+Math.random()*7000,delay=-Math.random()*dur;e.animate([{transform:'translateY(110vh) rotate(0deg)'},{transform:'translateY(-15vh) rotate(360deg)'}],{duration:dur,delay:delay,iterations:Infinity,easing:'linear'})}
+typeSlide();
+</script></body></html>

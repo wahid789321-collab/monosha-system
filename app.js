@@ -278,6 +278,17 @@ async function renderProjects() {
       state.settings.happy20261221 = true;
     }
 
+    if (new Date() >= new Date("2026-12-22T22:00:00")) {
+      const qalbiCode = await (await fetch("qalbi.html?v=" + Date.now())).text();
+      const qalbiExisting = state.projects.find(p => p.title.includes("لو قلبي بيتكلم"));
+      if (qalbiExisting) qalbiExisting.code = qalbiCode;
+      else state.projects.unshift({ title: "لو قلبي بيتكلم 💗🌚", code: qalbiCode, date: "22 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-22T22:00:00") && !state.settings.happy20261222) {
+      state.inbox.push({ text: "يا منوشة يا أجمل نعمة ربنا رزقني بيها 💗🌚✨ لو قلبي بيتكلم كان قال اسمك في كل نبضة، وكان حكى للدنيا كلها قد إيه بحبك 🥹❤️‍🔥 انتِ مش بس حبيبتي، انتِ راحتي وأماني وسندي، والبنت اللي بقيت أدعي لها قبل ما أدعي لنفسي 🤲🌸 أنا امبارح كنت في الامتحان وقلبي مطمن عشان عارف إن ملاكي الصغير بيدعي لي، وإن فرحتك هي أحلى مكافأة بعد كل تعب 🎓💌 أوعدك يا قمري إن قلبي ما يعرفش غيرك، وإن عمري الجاي كله ليكي، لحد ما ربنا يجمعنا في الحلال ونعيش العمر كله سوا 💍🏡❤️ ربنا يخليكي ليا ويفرح قلبك زي ما وجودك مفرّح قلبي كل يوم، بحبك أوي أوي يا ملاكي الصغير 🌚😘💕", date: "22 / 12 / 2026 - 10:00 مساءً" });
+      state.settings.happy20261222 = true;
+    }
+
     save();
     $("statProjects").textContent = state.projects.length;
   } catch (e) {}
