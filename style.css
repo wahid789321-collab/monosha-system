@@ -206,3 +206,16 @@ input::placeholder,textarea::placeholder{color:#6d28d9!important;opacity:1!impor
 .gallery-grid img{width:100%;height:210px;object-fit:cover;border-radius:20px;border:3px solid #fff;box-shadow:0 12px 28px rgba(109,18,57,.28);cursor:pointer;display:block}
 .photo-lightbox{position:fixed;inset:0;background:rgba(20,4,14,.92);z-index:999;display:flex;align-items:center;justify-content:center;padding:18px}
 .photo-lightbox img{max-width:100%;max-height:92vh;border-radius:24px;border:4px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+
+/* Design 5: polaroid scrapbook gallery */
+#galleryCard{background:linear-gradient(160deg,#fff7f9,#ffe4ee);border:2px dashed #f9a8c9}
+#galleryCard h3{color:#9d174d}
+.gallery-grid{gap:18px 14px}
+.polaroid{position:relative;margin:0;background:#fff;padding:10px 10px 8px;border-radius:8px;box-shadow:0 16px 34px rgba(157,23,77,.25);transform:rotate(-2.5deg)}
+.polaroid:nth-child(even){transform:rotate(2.5deg)}
+.polaroid:nth-child(3n){transform:rotate(-1deg)}
+.polaroid img{height:190px;border:none;border-radius:4px;box-shadow:none}
+.polaroid figcaption{text-align:center;color:#9d174d;font-weight:900;padding:8px 2px 4px;font-size:.95rem}
+.polaroid-pin{position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);font-size:1.5rem;z-index:2;filter:drop-shadow(0 4px 6px rgba(157,23,77,.4))}
+.hero-photo-wrap{background:linear-gradient(160deg,#fff7f9,#ffe4ee);border:2px dashed #f9a8c9}
+.hero-photo-wrap span{color:#9d174d}

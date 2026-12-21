@@ -206,7 +206,7 @@ function renderGallery() {
   const photos = ((state.settings && state.settings.galleryPhotos) || []).filter(x => typeof x === "string" && x.startsWith("data:image/"));
   if (!photos.length) { card.classList.add("hidden"); grid.innerHTML = ""; return; }
   card.classList.remove("hidden");
-  grid.innerHTML = photos.map((src, i) => `<img src="${src}" alt="منوشة" onclick="openPhoto(${i})">`).join("");
+  grid.innerHTML = photos.map((src, i) => `<figure class="polaroid"><span class="polaroid-pin">💗</span><img src="${src}" alt="منوشة" onclick="openPhoto(${i})"><figcaption>ملاكي الصغير 🌚❤️</figcaption></figure>`).join("");
   window._galleryPhotos = photos;
 }
 window.openPhoto = i => {
