@@ -23,7 +23,7 @@ if (!window.FIREBASE_CONFIG) {
   auth.onAuthStateChanged(user => {
     $("adminLogin").classList.toggle("hidden", !!user);
     $("adminApp").classList.toggle("hidden", !user);
-    if (user) { loadMessages(); loadProjects(); }
+    if (user) { loadMessages(); loadProjects(); loadHeroPhoto(); }
   });
 
   async function loadMessages() {
@@ -50,6 +50,17 @@ if (!window.FIREBASE_CONFIG) {
         </div>`;
       }).join("");
     } catch (e) {
+      // بديل: رسائلها محفوظة كمان في users/monosha، فنجيبها من هناك لو قراءة messages اترفضت.
+      try {
+        const doc = await db.collection("users").doc("monosha").get();
+        const saved = ((doc.exists && doc.data().messages) || []).slice().reverse();
+        if (saved.length) {
+          $("adminStatus").textContent = "عندك " + saved.length + " رسالة";
+          $("messagesFolderCount").textContent = saved.length + " رسالة — دوس عشان تفتح";
+          $("adminMessages").innerHTML = saved.map(m => `<div class="card"><p>${esc(m.text)}</p><p class="status">${esc(m.date || "")}</p></div>`).join("");
+          return;
+        }
+      } catch (e2) {}
       $("adminStatus").textContent = "حصلت مشكلة وإحنا بنجيب الرسائل (" + (e.code || e.message || "خطأ") + ") — داخل بإيميل: " + ((auth.currentUser && auth.currentUser.email) || "مش معروف");
     }
   }
@@ -98,6 +109,51 @@ if (!window.FIREBASE_CONFIG) {
       $("adminMessageText").value = "";
       $("adminSendStatus").textContent = "وصلت رسالتك لمنوشة ✓";
     } catch(e) { $("adminSendStatus").textContent = "حصلت مشكلة، جرب تاني."; }
+  };
+
+  let heroPhotoData = "";
+  async function loadHeroPhoto() {
+    try {
+      const doc = await db.collection("users").doc("monosha").get();
+      const src = (doc.exists && doc.data().settings && doc.data().settings.heroPhoto) || "";
+      if (src) { const img = $("adminHeroPhotoPreview"); img.src = src; img.style.display = "block"; $("adminHeroPhotoStatus").textContent = "في صورة محطوطة في الواجهة دلوقتي ✓"; }
+    } catch(e) {}
+  }
+  $("adminHeroPhotoFile").onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => {
+      const max = 700, scale = Math.min(1, max / Math.max(im.width, im.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(im.width * scale); canvas.height = Math.round(im.height * scale);
+      canvas.getContext("2d").drawImage(im, 0, 0, canvas.width, canvas.height);
+      heroPhotoData = canvas.toDataURL("image/jpeg", 0.82);
+      const img = $("adminHeroPhotoPreview"); img.src = heroPhotoData; img.style.display = "block";
+      $("adminHeroPhotoStatus").textContent = "الصورة جاهزة، دوس «حط الصورة في الواجهة» ✓";
+      URL.revokeObjectURL(url);
+    };
+    im.src = url;
+  };
+  $("adminHeroPhotoBtn").onclick = async () => {
+    if (!heroPhotoData) { $("adminHeroPhotoStatus").textContent = "اختار الصورة الأول."; return; }
+    try {
+      const ref = db.collection("users").doc("monosha");
+      const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+      const settings = Object.assign({}, data.settings || {}, { heroPhoto: heroPhotoData });
+      await ref.set({ settings }, { merge: true });
+      $("adminHeroPhotoStatus").textContent = "اتحطت الصورة في الواجهة وهتظهر عند منوشة ✓";
+    } catch(e) { $("adminHeroPhotoStatus").textContent = "حصلت مشكلة، جرب تاني."; }
+  };
+  $("adminHeroPhotoDeleteBtn").onclick = async () => {
+    try {
+      const ref = db.collection("users").doc("monosha");
+      const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+      const settings = Object.assign({}, data.settings || {}, { heroPhoto: "" });
+      await ref.set({ settings }, { merge: true });
+      heroPhotoData = ""; $("adminHeroPhotoPreview").style.display = "none";
+      $("adminHeroPhotoStatus").textContent = "اتشالت الصورة من الواجهة ✓";
+    } catch(e) { $("adminHeroPhotoStatus").textContent = "حصلت مشكلة، جرب تاني."; }
   };
   window.markRead = async id => { await db.collection("messages").doc(id).update({ read: true }); loadMessages(); };
   window.deleteMessage = async id => { if (confirm("متأكد إنك عاوز تحذف الرسالة دي؟")) { await db.collection("messages").doc(id).delete(); loadMessages(); } };

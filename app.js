@@ -189,9 +189,17 @@ function renderAll() {
   $("statMessages").textContent = state.inbox.length;
   $("settingWhatsapp").value = state.settings.whatsapp || "";
   $("settingEmail").value = state.settings.email || "";
+  renderHeroPhoto();
   renderTasks(); renderWirdHistory(); renderMaterials(); renderProjects(); renderMessages(); renderChat();
 }
 
+function renderHeroPhoto() {
+  const wrap = $("heroPhotoWrap"), img = $("heroPhoto");
+  if (!wrap || !img) return;
+  const src = (state.settings && state.settings.heroPhoto) || "";
+  if (src.startsWith("data:image/")) { img.src = src; wrap.classList.remove("hidden"); }
+  else { img.removeAttribute("src"); wrap.classList.add("hidden"); }
+}
 function renderTasks() {
   $("taskList").innerHTML = state.tasks.map((t, i) =>
     `<li><span class="${t.done ? "done" : ""}">${esc(t.text)}</span>
