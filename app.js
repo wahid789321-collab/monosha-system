@@ -333,7 +333,16 @@ async function renderProjects() {
       state.settings.happySorry20261221 = true;
     }
 
+    if (new Date() >= new Date("2026-12-21T00:00:00")) {
+      const laughCode = await (await fetch("laugh.html?v=" + Date.now())).text();
+      const laughExisting = state.projects.find(p => p.title.includes("ضحكتك عندي بالدنيا"));
+      if (laughExisting) laughExisting.code = laughCode;
+      else state.projects.unshift({ title: "ضحكتك عندي بالدنيا 😍🌸", code: laughCode, date: "21 / 12 / 2026" });
+    }
+
     save();
+    renderMessages();
+    $("statMessages").textContent = state.inbox.length;
     $("statProjects").textContent = state.projects.length;
   } catch (e) {}
   $("projectsList").innerHTML = state.projects.map((p, i) =>
