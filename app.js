@@ -189,7 +189,7 @@ function renderAll() {
   $("statMessages").textContent = state.inbox.length;
   $("settingWhatsapp").value = state.settings.whatsapp || "";
   $("settingEmail").value = state.settings.email || "";
-  renderHeroPhoto();
+  renderHeroPhoto(); renderGallery();
   renderTasks(); renderWirdHistory(); renderMaterials(); renderProjects(); renderMessages(); renderChat();
 }
 
@@ -200,6 +200,20 @@ function renderHeroPhoto() {
   if (src.startsWith("data:image/")) { img.src = src; wrap.classList.remove("hidden"); }
   else { img.removeAttribute("src"); wrap.classList.add("hidden"); }
 }
+function renderGallery() {
+  const card = $("galleryCard"), grid = $("galleryGrid");
+  if (!card || !grid) return;
+  const photos = ((state.settings && state.settings.galleryPhotos) || []).filter(x => typeof x === "string" && x.startsWith("data:image/"));
+  if (!photos.length) { card.classList.add("hidden"); grid.innerHTML = ""; return; }
+  card.classList.remove("hidden");
+  grid.innerHTML = photos.map((src, i) => `<img src="${src}" alt="منوشة" onclick="openPhoto(${i})">`).join("");
+  window._galleryPhotos = photos;
+}
+window.openPhoto = i => {
+  const box = $("photoLightbox"), img = $("photoLightboxImg");
+  if (!box || !img || !window._galleryPhotos) return;
+  img.src = window._galleryPhotos[i]; box.classList.remove("hidden");
+};
 function renderTasks() {
   $("taskList").innerHTML = state.tasks.map((t, i) =>
     `<li><span class="${t.done ? "done" : ""}">${esc(t.text)}</span>

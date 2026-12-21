@@ -23,7 +23,7 @@ if (!window.FIREBASE_CONFIG) {
   auth.onAuthStateChanged(user => {
     $("adminLogin").classList.toggle("hidden", !!user);
     $("adminApp").classList.toggle("hidden", !user);
-    if (user) { loadMessages(); loadProjects(); loadHeroPhoto(); }
+    if (user) { loadMessages(); loadProjects(); loadHeroPhoto(); loadGalleryStatus(); }
   });
 
   async function loadMessages() {
@@ -154,6 +154,58 @@ if (!window.FIREBASE_CONFIG) {
       heroPhotoData = ""; $("adminHeroPhotoPreview").style.display = "none";
       $("adminHeroPhotoStatus").textContent = "اتشالت الصورة من الواجهة ✓";
     } catch(e) { $("adminHeroPhotoStatus").textContent = "حصلت مشكلة، جرب تاني."; }
+  };
+
+  let galleryData = [];
+  function compressPhoto(file) {
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(file);
+      const im = new Image();
+      im.onload = () => {
+        const max = 760, scale = Math.min(1, max / Math.max(im.width, im.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(im.width * scale); canvas.height = Math.round(im.height * scale);
+        canvas.getContext("2d").drawImage(im, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL("image/jpeg", 0.74));
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); resolve(""); };
+      im.src = url;
+    });
+  }
+  async function loadGalleryStatus() {
+    try {
+      const doc = await db.collection("users").doc("monosha").get();
+      const photos = (doc.exists && doc.data().settings && doc.data().settings.galleryPhotos) || [];
+      if (photos.length) $("adminGalleryStatus").textContent = "في " + photos.length + " صورة محطوطة في الواجهة دلوقتي ✓";
+    } catch(e) {}
+  }
+  $("adminGalleryFiles").onchange = async e => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    $("adminGalleryStatus").textContent = "بنجهز " + files.length + " صورة...";
+    galleryData = (await Promise.all(files.map(compressPhoto))).filter(Boolean);
+    $("adminGalleryStatus").textContent = galleryData.length + " صورة جاهزة، دوس «حط الصور كلها» ✓";
+  };
+  $("adminGalleryBtn").onclick = async () => {
+    if (!galleryData.length) { $("adminGalleryStatus").textContent = "اختار الصور الأول."; return; }
+    try {
+      const ref = db.collection("users").doc("monosha");
+      const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+      const settings = Object.assign({}, data.settings || {}, { galleryPhotos: galleryData });
+      await ref.set({ settings }, { merge: true });
+      $("adminGalleryStatus").textContent = "اتحطت " + galleryData.length + " صورة وهتظهر عند منوشة في الرئيسية ✓";
+    } catch(e) { $("adminGalleryStatus").textContent = "حصلت مشكلة، جرب تاني."; }
+  };
+  $("adminGalleryDeleteBtn").onclick = async () => {
+    try {
+      const ref = db.collection("users").doc("monosha");
+      const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+      const settings = Object.assign({}, data.settings || {}, { galleryPhotos: [] });
+      await ref.set({ settings }, { merge: true });
+      galleryData = [];
+      $("adminGalleryStatus").textContent = "اتشالت الصور كلها ✓";
+    } catch(e) { $("adminGalleryStatus").textContent = "حصلت مشكلة، جرب تاني."; }
   };
   window.markRead = async id => { await db.collection("messages").doc(id).update({ read: true }); loadMessages(); };
   window.deleteMessage = async id => { if (confirm("متأكد إنك عاوز تحذف الرسالة دي؟")) { await db.collection("messages").doc(id).delete(); loadMessages(); } };
