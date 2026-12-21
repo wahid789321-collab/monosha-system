@@ -322,6 +322,17 @@ async function renderProjects() {
       state.settings.happy20261223 = true;
     }
 
+    if (new Date() >= new Date("2026-12-21T00:00:00")) {
+      const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
+      const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
+      if (sorryExisting) sorryExisting.code = sorryCode;
+      else state.projects.unshift({ title: "متزعليش مني يا ملاكي 🥺💗", code: sorryCode, date: "21 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-21T00:00:00") && !state.settings.happySorry20261221) {
+      state.inbox.push({ text: "يا ملاكي الصغير 🥺💗🌚✨\nأنا عارف إنك زعلانة مني أوي، وحقك عليّا من قلبي قبل أي كلام 🙏🤍 زعلك مش بسيط عندي، ده أتقل حاجة على قلبي، وآخر حاجة في الدنيا أتمناها إني أكون سبب ضيقك أو دمعة في عينيكي 🥹🌸\nانتِ ما تستاهليش غير الضحكة والفرحة والدلع، لأنك أجمل نعمة ربنا رزقني بيها، وفرحة عمري وراحة قلبي وأماني كله 💕✨ أنا آسف على كل لحظة ضايقتك، ووعد مني أخلي بالي من قلبك أكتر، وأسمعك وأحتويكي، لأن رضاكي عندي أهم من أي حاجة تانية 💎❤️\nاضحكي بقى يا قمري 🌚😍 ضحكة واحدة منك تنهي الزعل كله وترجع لقلبي روحه. بحبك أوي أوي يا منوشة، النهاردة وبكره وكل العمر، وربنا يخليكي ليا ويفرح قلبك ويجمعنا في الحلال قريب 🤲💍🏡❤️\nمتنسيش تصلي على النبي ﷺ 🤲✨", date: "21 / 12 / 2026" });
+      state.settings.happySorry20261221 = true;
+    }
+
     save();
     $("statProjects").textContent = state.projects.length;
   } catch (e) {}
