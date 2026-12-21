@@ -267,24 +267,24 @@ async function renderProjects() {
       state.settings.happy20261220 = true;
     }
 
-    if (new Date() >= new Date("2026-12-21T22:00:00")) {
+    if (new Date() >= new Date("2026-12-21T16:00:00")) {
       const mahattaCode = await (await fetch("mahatta.html?v=" + Date.now())).text();
       const mahattaExisting = state.projects.find(p => p.title.includes("محطة اسمها منوشة"));
       if (mahattaExisting) mahattaExisting.code = mahattaCode;
       else state.projects.unshift({ title: "محطة اسمها منوشة 🚉❤️", code: mahattaCode, date: "21 / 12 / 2026" });
     }
-    if (new Date() >= new Date("2026-12-21T22:00:00") && !state.settings.happy20261221) {
+    if (new Date() >= new Date("2026-12-21T16:00:00") && !state.settings.happy20261221) {
       state.inbox.push({ text: "يا محطة عمري الحلوة يا منوشة 🚉❤️✨\nالنهاردة خلص أول امتحان عندي، وطول ما أنا قاعد في اللجنة كانت دعوتك معايا ووشك في بالي، فحسيت إني مش لوحدي ولا لحظة 🥹🤲💗\nعارفة؟ كل تعب بيهون لما أفتكر إن آخر اليوم في رسالة هتوصلك ومشروع هيتفتح باسمك، كأن فرحتك هي المكافأة اللي مستنياني بعد كل يوم صعب 🎁🌸😍\nانتِ مش بس حبيبتي، انتِ الطريق اللي بمشيه وأنا مطمن، والمكان اللي برجع له مهما الدنيا لفت بيا 🧭❤️🫂\nربنا يخليكي ليا يا قمري، ويكتب لنا محطات كتير جاية مليانة فرح ونجاح وحلال يجمعنا قريب يا رب 💍🤲✨\nبحبك يا منوشة، في أول الرحلة وفي نصها ولحد آخر العمر 🚉❤️♾️\nمتنساش تصلي على النبي ﷺ 🤲\nربنا يفرح قلبك ويحقق لك كل اللي بتتمنيه يا أغلى محطة في عمري 🌚💕", date: "21 / 12 / 2026 - 10:00 مساءً" });
       state.settings.happy20261221 = true;
     }
 
-    if (new Date() >= new Date("2026-12-22T22:00:00")) {
+    if (new Date() >= new Date("2026-12-22T16:00:00")) {
       const qalbiCode = await (await fetch("qalbi.html?v=" + Date.now())).text();
       const qalbiExisting = state.projects.find(p => p.title.includes("لو قلبي بيتكلم"));
       if (qalbiExisting) qalbiExisting.code = qalbiCode;
       else state.projects.unshift({ title: "لو قلبي بيتكلم 💗🌚", code: qalbiCode, date: "22 / 12 / 2026" });
     }
-    if (new Date() >= new Date("2026-12-22T22:00:00") && !state.settings.happy20261222) {
+    if (new Date() >= new Date("2026-12-22T16:00:00") && !state.settings.happy20261222) {
       state.inbox.push({ text: "يا منوشة يا أجمل نعمة ربنا رزقني بيها 💗🌚✨ لو قلبي بيتكلم كان قال اسمك في كل نبضة، وكان حكى للدنيا كلها قد إيه بحبك 🥹❤️‍🔥 انتِ مش بس حبيبتي، انتِ راحتي وأماني وسندي، والبنت اللي بقيت أدعي لها قبل ما أدعي لنفسي 🤲🌸 أنا امبارح كنت في الامتحان وقلبي مطمن عشان عارف إن ملاكي الصغير بيدعي لي، وإن فرحتك هي أحلى مكافأة بعد كل تعب 🎓💌 أوعدك يا قمري إن قلبي ما يعرفش غيرك، وإن عمري الجاي كله ليكي، لحد ما ربنا يجمعنا في الحلال ونعيش العمر كله سوا 💍🏡❤️ ربنا يخليكي ليا ويفرح قلبك زي ما وجودك مفرّح قلبي كل يوم، بحبك أوي أوي يا ملاكي الصغير 🌚😘💕", date: "22 / 12 / 2026 - 10:00 مساءً" });
       state.settings.happy20261222 = true;
     }
