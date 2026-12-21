@@ -235,3 +235,6 @@ input::placeholder,textarea::placeholder{color:#6d28d9!important;opacity:1!impor
 .countdown-card h2{font-family:'Aref Ruqaa',serif;color:#881337;font-size:2.2rem}
 .countdown div{background:#fff1f5;color:#881337;border:1.5px solid #f9a8c9;box-shadow:0 8px 18px rgba(136,19,55,.12)}
 .countdown b{color:#881337}
+
+/* Design B caption exact place: lower-left of cover, stacked calligraphy */
+.hero-photo-wrap span{inset-inline-start:auto;inset-inline-end:20px;bottom:54px;width:46%;text-align:center;font-size:3rem;line-height:1.15}
