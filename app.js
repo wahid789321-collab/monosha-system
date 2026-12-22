@@ -340,6 +340,8 @@ async function renderProjects() {
       else state.projects.unshift({ title: "ضحكتك عندي بالدنيا 😍🌸", code: laughCode, date: "21 / 12 / 2026" });
     }
 
+    const dateKey = d => { const m = String(d||"").match(/(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/); return m ? (+m[3])*10000 + (+m[2])*100 + (+m[1]) : 0; };
+    state.projects.sort((a,b) => dateKey(b.date) - dateKey(a.date));
     save();
     renderMessages();
     $("statMessages").textContent = state.inbox.length;
