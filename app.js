@@ -322,6 +322,17 @@ async function renderProjects() {
       state.settings.happy20261223 = true;
     }
 
+    if (new Date() >= new Date("2026-12-24T16:00:00")) {
+      const omrCode = await (await fetch("omr.html?v=" + Date.now())).text();
+      const omrExisting = state.projects.find(p => p.title.includes("لو العمر بيتعاد"));
+      if (omrExisting) omrExisting.code = omrCode;
+      else state.projects.unshift({ title: "لو العمر بيتعاد 💗🌚", code: omrCode, date: "24 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-24T16:00:00") && !state.settings.happy20261224) {
+      state.inbox.push({ text: "يا اختيار قلبي اللي ما بيندمش عليه أبدًا يا منوشة 🌚💗✨\nعارفة لو العمر بيتعاد من الأول هعمل إيه؟ همشي نفس الطريق بتعبُه كله من غير ما أغيّر لحظة واحدة، بس عشان أوصل لك في آخره 🥹❤️ انتِ مش صدفة حلوة عدت في حياتي، انتِ القرار اللي قلبي بياخده كل يوم وهو مبسوط، في الصبح وانتِ أول دعوة، وفي التعب وانتِ السند، وفي آخر الليل وانتِ الطمأنينة اللي بنام عليها 🤲🌸\nالنهاردة كان عندي امتحان، بس كل ما كنت بفتكر إن ملاكي الصغير بيدعي لي كنت بحس إن قلبي بيهدى وبيكمل وهو واثق 🎓💪 بوعدك يا قمري أفضل أختارك في الفرح وفي الزعل وفي أصعب الأيام قبل أسهلها، لأنك مش مرحلة في عمري، انتِ العمر كله اللي جاي 💍♾️\nربنا يحفظك ليا ويفرح قلبك ويجمعنا في الحلال قريب، بحبك أوي أوي يا منوشة 🌚😘💕\nمتنسيش تصلي على النبي ﷺ 🤲✨", date: "24 / 12 / 2026 - 4:00 عصرًا" });
+      state.settings.happy20261224 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));

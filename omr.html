@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لو العمر بيتعاد 💗🌚</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#1e1b4b,#7e22ce 55%,#db2777);display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.card{background:rgba(255,255,255,.95);border:2px solid #fff;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:640px;width:100%;padding:42px 30px;text-align:center;position:relative;z-index:1}
+.seal{width:92px;height:92px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbcfe8,#db2777 55%,#7e22ce);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 14px 30px rgba(219,39,119,.45);animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}}
+h1{color:#701a75;font-size:33px;font-weight:900;margin:12px 0 4px}
+.sub{color:#a21caf;font-weight:700;margin-bottom:18px}
+#text{color:#3b0764;font-size:21px;line-height:2;min-height:210px;white-space:pre-line;font-weight:700}
+button{background:linear-gradient(90deg,#7e22ce,#db2777);color:#fff;border:none;border-radius:999px;padding:14px 44px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(126,34,206,.35);opacity:0;pointer-events:none;transition:.4s}
+button.show{opacity:1;pointer-events:auto}
+.dots{margin-top:20px;color:#e9d5ff;font-size:13px;letter-spacing:3px}.dots b{color:#db2777}
+.date{margin-top:14px;color:#701a75;font-weight:700}
+.float{position:fixed;top:0;opacity:.85;pointer-events:none;z-index:0;will-change:transform}
+</style></head><body>
+<div class="card"><div class="seal">♾️</div><h1>لو العمر بيتعاد</h1><div class="sub">هختارك في كل مرة يا منوشة ❤️</div>
+<div id="text"></div><button id="next" onclick="nextSlide()">التالي ➜</button><div class="dots" id="dots"></div><div class="date">24 / 12 / 2026</div></div>
+<script src="omr-audio.js"></script><script>
+let _a;function playSong(){if(!_a&&window.OMR_AUDIO){_a=new Audio(window.OMR_AUDIO);_a.loop=true}_a&&_a.play().catch(()=>{})}document.addEventListener("click",playSong);document.addEventListener("touchstart",playSong);playSong();
+const slides=["لو العمر بيتعاد من الأول يا منوشة 🌚💗\nوخيروني أعيش كل أيامي من جديد،\nمش هبدّل ولا لحظة واحدة منها،\nولا همسح تعب ولا وجع ولا انتظار،\nلأن كل الطرق اللي مشيتها،\nكانت بتقربني منك خطوة خطوة ✨", "عارفة ليه يا ملاكي الصغير؟ 🥹❤️\nلأن أجمل حاجة حصلت في عمري،\nما كانتش يوم نجاح ولا لحظة فرح عابرة،\nأجمل حاجة كانت يوم ما قلبك دخل حياتي،\nفبقى للدنيا طعم، وللتعب معنى،\nولبكره سبب يخليني أكمل 🌸", "انتِ مش صدفة حلوة عدت وخلاص 💌✨\nانتِ اختيار قلبي اللي بيجدده كل يوم،\nأختارك وأنا مبسوط، وأختارك وأنا تعبان،\nوأختارك في الزحمة وفي الهدوء،\nلأن قلبي من يوم ما عرفك،\nما بقاش يعرف يختار غيرك 🤍", "في أيام الامتحانات والمذاكرة 🎓💪\nلما الدنيا بتتقل على قلبي شوية،\nبفتكر دعوتك وضحكتك وكلامك،\nفأهدى وأكمل وأنا مطمن،\nلأن وجودك مش بس حب في حياتي،\nده سند حقيقي حاسس بيه في كل خطوة 🫂", "لو سألوني عن أغلى ما في عمري 🌹😍\nمش هقول شهادة ولا نجاح ولا فلوس،\nهقول اسمك وانتِ بتضحكي،\nوهقول اليوم اللي بقيتي فيه أقرب حد ليا،\nلأن بعض الناس بيعدوا في العمر،\nوانتِ العمر نفسه يا منوشة 💗", "أنا عارف إن الطريق لسه طويل 🛤️✨\nوفيه تعب ومسؤوليات وأحلام بتكبر،\nبس أنا مش خايف من بكره أبدًا،\nطول ما دعوتك سابقة خطواتي،\nوقلبك جنب قلبي مهما الدنيا لفت بينا،\nهنوصل بإذن الله للي بنحلم بيه 🌚", "بوعدك وعد راجل بيحب بجد 💍❤️\nأفضل أختارك في كل مرة وكل عمر،\nفي الفرح أختارك، وفي الزعل أختارك،\nوفي أصعب الأيام قبل أسهلها أختارك،\nلأنك مش مرحلة حلوة في حياتي،\nانتِ حياتي كلها اللي جاية ♾️", "يا قمري اللي منور أيامي 🌙💗\nضحكتك عندي بالدنيا وما فيها،\nوكلمة واحدة منك بتطمن قلبي،\nوصوتك بيرجع لي هدوئي مهما كنت مضغوط،\nربنا يديمك نعمة كبيرة في حياتي،\nويحفظك ليا من كل شر وسوء 🤲", "وكل ما أبص لقدام يا منوشة 🏡✨\nبشوف بيت صغير مليان ضحكتك،\nوبشوف عمر بيتبني على المودة والرحمة،\nوبشوف نفسي جنبك في كل تفصيلة،\nلحد ما الحلم اللي في قلوبنا،\nيبقى حقيقة في الحلال بإذن الله 💍", "فلو العمر بيتعاد ألف مرة 💌🌚\nهحبك ألف مرة من أول وجديد،\nوهختارك في كل مرة من غير تردد،\nوهفضل أقول إنك أجمل أقداري،\nوإن قلبي ما عرفش الراحة الحقيقية،\nغير لما وصل ليكي يا ملاكي الصغير 😘", "متنسيش تصلي على النبي ﷺ 🤲✨\nربنا يفرح قلبك يا منوشة،\nويحقق لك كل اللي بتتمنيه،\nويخليني دايمًا سبب في ضحكتك،\nويجمعنا في الحلال قريب،\nبحبك أوي أوي لآخر العمر 🌚💗"];
+let i=0,timer=null;
+const textEl=document.getElementById('text'),btn=document.getElementById('next'),dots=document.getElementById('dots');
+function renderDots(){dots.innerHTML=slides.map((_,k)=>k===i?'<b>●</b>':'●').join(' ')}
+function typeSlide(){clearInterval(timer);textEl.textContent='';btn.classList.remove('show');renderDots();const s=slides[i];let c=0;timer=setInterval(()=>{textEl.textContent=s.slice(0,++c);if(c>=s.length){clearInterval(timer);btn.textContent=i===slides.length-1?'من الأول 🔄':'التالي ➜';btn.classList.add('show')}},28)}
+function nextSlide(){i=(i+1)%slides.length;typeSlide()}
+const icons=['💗','❤️','✨','♾️','⭐','🌸','🌙','💌'];
+for(let k=0;k<26;k++){const e=document.createElement('div');e.className='float';e.textContent=icons[k%icons.length];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(e);const dur=6000+Math.random()*7000,delay=-Math.random()*dur;e.animate([{transform:'translateY(110vh) rotate(0deg)'},{transform:'translateY(-15vh) rotate(360deg)'}],{duration:dur,delay:delay,iterations:Infinity,easing:'linear'})}
+typeSlide();
+</script></body></html>
