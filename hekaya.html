@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حكاية تبدأ بيكي 💌🌚</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{min-height:100vh;background:linear-gradient(155deg,#111827,#581c87 52%,#be185d);display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.card{background:rgba(255,251,235,.96);border:2px solid #fff;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:640px;width:100%;padding:42px 30px;text-align:center;position:relative;z-index:1}
+.seal{width:92px;height:92px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 48%,#be185d);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 14px 30px rgba(190,24,93,.42);animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}}
+h1{color:#581c87;font-size:34px;font-weight:900;margin:12px 0 4px}
+.sub{color:#be185d;font-weight:700;margin-bottom:18px}
+#text{color:#312e81;font-size:21px;line-height:2;min-height:252px;white-space:pre-line;font-weight:700}
+button{background:linear-gradient(90deg,#7e22ce,#db2777);color:#fff;border:none;border-radius:999px;padding:14px 44px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(126,34,206,.35);opacity:0;pointer-events:none;transition:.4s}
+button.show{opacity:1;pointer-events:auto}
+.dots{margin-top:20px;color:#ddd6fe;font-size:13px;letter-spacing:3px}.dots b{color:#db2777}
+.date{margin-top:14px;color:#581c87;font-weight:700}
+.float{position:fixed;top:0;opacity:.85;pointer-events:none;z-index:0;will-change:transform}
+</style></head><body>
+<div class="card"><div class="seal">💌</div><h1>حكاية تبدأ بيكي</h1><div class="sub">وكل يوم فيها أحلى من اللي قبله يا منوشة ❤️</div>
+<div id="text"></div><button id="next" onclick="nextSlide()">التالي ➜</button><div class="dots" id="dots"></div><div class="date">25 / 12 / 2026</div></div>
+<script src="hekaya-audio.js"></script><script>
+let _a;function playSong(){if(!_a&&window.HEKAYA_AUDIO){_a=new Audio(window.HEKAYA_AUDIO);_a.loop=true}_a&&_a.play().catch(()=>{})}document.addEventListener("click",playSong);document.addEventListener("touchstart",playSong);playSong();
+const slides=["لو حياتي كتاب مفتوح يا منوشة 📖💗\nفأجمل صفحة فيه بدأت يوم ما عرفتك،\nمن قبلها كانت الأيام شبه بعضها،\nومن بعدها بقى لكل يوم حكاية،\nوكل حكاية تبدأ باسمك،\nوتخلص وأنا بحبك أكتر 🌚✨","عارفة إيه أجمل ما في حكايتنا؟ 🥹❤️\nإنها مش محتاجة مناسبة كبيرة عشان تفرحني،\nكلمة منك، ضحكة منك، دعوة من قلبك،\nحاجات صغيرة في عين الناس،\nلكن عندي تساوي الدنيا،\nلأنها جاية منك انتِ 🌸","انتِ البطلة اللي قلبي ما زهقش منها 💌😍\nكل يوم بكتشف فيكي حاجة جديدة،\nحنية تخطف قلبي، وطيبة تطمني،\nوضحكة تنسيني تعب اليوم كله،\nوكأن ربنا كاتب لي أجمل حكاية،\nوجعل بطلتها منوشة 🤍","في أيام ببقى مضغوط وتعبان 🎓💪\nوبحس إن الدنيا طالبة مني كتير،\nبس أول ما أفتكر إنك في حياتي،\nقلبي يهدى ويقوى ويكمل،\nلأن وجودك مش مجرد حب،\nوجودك طاقة وسند وأمان 🫂","أنا مش بحبك عشان يوم حلو عدى 🌹✨\nأنا بحبك عشان كل يوم معاكي له معنى،\nبحبك في كلامك وسكوتك،\nوفي فرحك وزعلك،\nوفي كل نسخة منك،\nلأن قلبي شايفك كاملة زي ما انتِ 💗","لو الدنيا كتبت لي ألف حكاية 🛤️🌙\nوخيرتني أختار واحدة أعيشها،\nهختار الحكاية اللي انتِ فيها،\nحتى لو فيها تعب وانتظار،\nلأن أي طريق آخره قلبك،\nيبقى طريق يستاهل أمشيه كله 🥹","بوعدك يا ملاكي الصغير 🌚😘\nأفضل أكتب معاكي كل يوم صفحة جديدة،\nصفحة فيها حب واهتمام وخوف عليكي،\nوصفحة فيها ضحك وفرحة ونجاح،\nلحد ما حكايتنا تبقى بيت وحياة،\nفي الحلال بإذن الله 💍🏡","ضحكتك عندي مش صوت وخلاص 😍🎵\nضحكتك دي علامة إن الدنيا لسه بخير،\nوإن قلبي لقى سببه عشان يفرح،\nربنا ما يحرمني من ضحكتك أبدًا،\nولا من صوتك ولا من وجودك،\nيا أجمل نعمة في أيامي 🤲❤️","وكل ما أبص لقدام يا قمري 🌙✨\nبشوفنا بنكبر سوا خطوة خطوة،\nبنحقق أحلامنا ونعدي تعبنا،\nونفتكر الأيام دي ونبتسم،\nلأننا عرفنا قيمة بعض،\nوتمسكنا ببعض من قلبنا 💕","حكايتي معاكي ما لهاش نهاية ♾️💌\nكل ما تخلص صفحة تبدأ صفحة أحلى،\nوكل ما يعدي يوم يزيد حبي ليكي،\nهفضل أختارك وأحافظ عليكي،\nوأدعي ربنا يجمعنا قريب،\nلأنك أجمل ما كتبه القدر لقلبي 🌚💗","متنسيش تصلي على النبي ﷺ 🤲✨\nربنا يحفظك ليا يا منوشة،\nويفرح قلبك ويبعد عنك كل زعل،\nويكتب لنا عمر طويل سوا،\nفيه حب ورضا وطمأنينة،\nبحبك أوي أوي لآخر الحكاية 🌚❤️"];
+let i=0,timer=null;
+const textEl=document.getElementById('text'),btn=document.getElementById('next'),dots=document.getElementById('dots');
+function renderDots(){dots.innerHTML=slides.map((_,k)=>k===i?'<b>●</b>':'●').join(' ')}
+function typeSlide(){clearInterval(timer);textEl.textContent='';btn.classList.remove('show');renderDots();const s=slides[i];let c=0;timer=setInterval(()=>{textEl.textContent=s.slice(0,++c);if(c>=s.length){clearInterval(timer);btn.textContent=i===slides.length-1?'من الأول 🔄':'التالي ➜';btn.classList.add('show')}},28)}
+function nextSlide(){i=(i+1)%slides.length;typeSlide()}
+const icons=['💌','❤️','✨','📖','⭐','🌸','🌙','💗'];
+for(let k=0;k<26;k++){const e=document.createElement('div');e.className='float';e.textContent=icons[k%icons.length];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(e);const dur=6000+Math.random()*7000,delay=-Math.random()*dur;e.animate([{transform:'translateY(110vh) rotate(0deg)'},{transform:'translateY(-15vh) rotate(360deg)'}],{duration:dur,delay:delay,iterations:Infinity,easing:'linear'})}
+typeSlide();
+</script></body></html>

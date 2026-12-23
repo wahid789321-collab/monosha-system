@@ -333,6 +333,17 @@ async function renderProjects() {
       state.settings.happy20261224 = true;
     }
 
+    if (new Date() >= new Date("2026-12-25T16:00:00")) {
+      const hekayaCode = await (await fetch("hekaya.html?v=" + Date.now())).text();
+      const hekayaExisting = state.projects.find(p => p.title.includes("حكاية تبدأ بيكي"));
+      if (hekayaExisting) hekayaExisting.code = hekayaCode;
+      else state.projects.unshift({ title: "حكاية تبدأ بيكي 💌🌚", code: hekayaCode, date: "25 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-25T16:00:00") && !state.settings.happy20261225) {
+      state.inbox.push({ text: "يا منوشة يا أجمل حكاية بدأت في حياتي 📖💗🌚✨ عارفة؟ أنا كل يوم بصحى وأنا حاسس إن وجودك في أيامي مش حاجة عادية، ده رزق كبير وفرحة ربنا بعتهالي في وقتها 🥹🤲❤️ ضحكتك بتغيّر مودي، وكلامك بيطمن قلبي، ودعوتك بتقويني وأنا ماشي في تعب الامتحانات والحياة 🎓💪🌸 أنا مش عاوز حكايتنا تبقى كلام حلو وخلاص، أنا عاوزها عمر كامل نبنيه سوا خطوة خطوة، في الفرح وفي التعب، في النجاح وفي أصعب الأيام، لحد ما ربنا يجمعنا في الحلال ونعيش كل اللي بنحلم بيه تحت سقف واحد 🏡💍🤍 ربنا يحفظك ليا يا ملاكي الصغير، ويفرح قلبك، ويبعد عنك كل زعل، ويخليني دايمًا سبب في ضحكتك 🌹😍✨ بحبك أوي أوي يا منوشة، النهاردة وبكره وكل يوم لحد آخر الحكاية ♾️💌🌚❤️ متنسيش تصلي على النبي ﷺ 🤲✨", date: "25 / 12 / 2026 - 4:00 عصرًا" });
+      state.settings.happy20261225 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
