@@ -15,14 +15,29 @@ state = Object.assign({
 }, state);
 
 const MONOSHA_EMAIL = "monosha@monosha-system.app";
+const TASKS_KEY = "monoshaTasksBackupV1";
 let cloudTimer = null;
+let lastSavedTasks = "";
 function cloudDb() {
   if (!window.FIREBASE_CONFIG || !window.firebase) return null;
   if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
   return firebase.firestore();
 }
+function saveTasksCloud() {
+  const tasksJson = JSON.stringify(state.tasks || []);
+  localStorage.setItem(TASKS_KEY, tasksJson);
+  if (tasksJson === lastSavedTasks) return;
+  const db = cloudDb();
+  if (!db || !firebase.auth().currentUser) return;
+  lastSavedTasks = tasksJson;
+  db.collection("users").doc("monoshaTasks").set({
+    tasks: state.tasks,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(() => { lastSavedTasks = ""; });
+}
 function save() {
   localStorage.setItem(KEY, JSON.stringify(state));
+  saveTasksCloud();
   const db = cloudDb();
   if (!db || !firebase.auth().currentUser) return;
   clearTimeout(cloudTimer);
@@ -44,12 +59,27 @@ async function loadCloud() {
   const db = cloudDb();
   if (!db) return;
   try {
-    const doc = await db.collection("users").doc("monosha").get();
+    const [doc, tasksDoc] = await Promise.all([
+      db.collection("users").doc("monosha").get(),
+      db.collection("users").doc("monoshaTasks").get()
+    ]);
     if (doc.exists) {
       const data = doc.data();
-      ["wirdDone", "tasks", "materials", "projects", "messages", "settings", "chat", "inbox"].forEach(k => {
+      ["wirdDone", "materials", "projects", "messages", "settings", "chat", "inbox"].forEach(k => {
         if (data[k] !== undefined) state[k] = data[k];
       });
+      if (tasksDoc.exists && Array.isArray(tasksDoc.data().tasks)) {
+        state.tasks = tasksDoc.data().tasks;
+        lastSavedTasks = JSON.stringify(state.tasks);
+        localStorage.setItem(TASKS_KEY, lastSavedTasks);
+      } else {
+        let backupTasks = null;
+        try { backupTasks = JSON.parse(localStorage.getItem(TASKS_KEY) || "null"); } catch (e) {}
+        if (Array.isArray(backupTasks)) state.tasks = backupTasks;
+        else if (Array.isArray(data.tasks)) state.tasks = data.tasks;
+        lastSavedTasks = "";
+        saveTasksCloud();
+      }
       localStorage.setItem(KEY, JSON.stringify(state));
     } else {
       save();
