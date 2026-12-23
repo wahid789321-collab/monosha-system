@@ -20,7 +20,13 @@ if (!window.FIREBASE_CONFIG) {
   $("adminLogoutBtn").onclick = () => auth.signOut();
   $("refreshBtn").onclick = loadMessages;
 
+  const ADMIN_EMAIL = "ahmedwahid7893@gmail.com";
   auth.onAuthStateChanged(user => {
+    if (user && user.email !== ADMIN_EMAIL) {
+      $("adminError").textContent = "انت داخل بحساب منوشة، سجل دخول بإيميل الأدمن عشان الرسائل تظهر.";
+      auth.signOut();
+      return;
+    }
     $("adminLogin").classList.toggle("hidden", !!user);
     $("adminApp").classList.toggle("hidden", !user);
     if (user) { loadMessages(); loadProjects(); loadHeroPhoto(); loadGalleryStatus(); }
@@ -28,41 +34,51 @@ if (!window.FIREBASE_CONFIG) {
 
   async function loadMessages() {
     $("adminStatus").textContent = "بنجيب الرسائل...";
+    const items = [];
+    const seen = new Set();
+    const addItem = item => {
+      const key = String(item.text || "").trim();
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      items.push(item);
+    };
+    let collectionError = null;
     try {
       let snap;
       try { snap = await db.collection("messages").orderBy("createdAt", "desc").limit(200).get(); }
       catch (e1) { snap = await db.collection("messages").limit(200).get(); }
-      const items = [];
-      snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
-      items.sort((x,y)=>((y.createdAt&&y.createdAt.seconds)||0)-((x.createdAt&&x.createdAt.seconds)||0));
-      $("adminStatus").textContent = items.length ? ("عندك " + items.length + " رسالة") : "لسه مفيش رسائل وصلت.";
-      const unread = items.filter(m => !m.read).length;
-      $("messagesFolderCount").textContent = items.length ? (items.length + " رسالة" + (unread ? " • " + unread + " جديدة 🔴" : "") + " — دوس عشان تفتح") : "لسه مفيش رسائل — دوس عشان تفتح";
-      $("adminMessages").innerHTML = items.map(m => {
-        const date = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate().toLocaleString("ar-EG") : "";
-        return `<div class="card ${m.read ? "" : "highlight"}">
-          <p>${esc(m.text)}</p>
-          <p class="status">${esc(date)} ${m.read ? "• اتقرأت" : "• جديدة"}</p>
-          <div class="row">
-            ${m.read ? "" : `<button class="small-btn" onclick="markRead('${m.id}')">تعليم كمقروءة</button>`}
-            <button class="small-btn" onclick="deleteMessage('${m.id}')">حذف</button>
-          </div>
-        </div>`;
-      }).join("");
-    } catch (e) {
-      // بديل: رسائلها محفوظة كمان في users/monosha، فنجيبها من هناك لو قراءة messages اترفضت.
-      try {
-        const doc = await db.collection("users").doc("monosha").get();
-        const saved = ((doc.exists && doc.data().messages) || []).slice().reverse();
-        if (saved.length) {
-          $("adminStatus").textContent = "عندك " + saved.length + " رسالة";
-          $("messagesFolderCount").textContent = saved.length + " رسالة — دوس عشان تفتح";
-          $("adminMessages").innerHTML = saved.map(m => `<div class="card"><p>${esc(m.text)}</p><p class="status">${esc(m.date || "")}</p></div>`).join("");
-          return;
-        }
-      } catch (e2) {}
-      $("adminStatus").textContent = "حصلت مشكلة وإحنا بنجيب الرسائل (" + (e.code || e.message || "خطأ") + ") — داخل بإيميل: " + ((auth.currentUser && auth.currentUser.email) || "مش معروف");
+      snap.forEach(doc => addItem({ id: doc.id, ...doc.data() }));
+    } catch (e) { collectionError = e; }
+    try {
+      const [messagesDoc, mainDoc] = await Promise.all([
+        db.collection("users").doc("monoshaMessages").get(),
+        db.collection("users").doc("monosha").get()
+      ]);
+      const saved = [
+        ...((messagesDoc.exists && messagesDoc.data().messages) || []),
+        ...((mainDoc.exists && mainDoc.data().messages) || [])
+      ];
+      saved.slice().reverse().forEach(m => addItem({ text: m.text, date: m.date || "", read: true, fallback: true }));
+    } catch (e) {}
+    items.sort((x,y)=>((y.createdAt&&y.createdAt.seconds)||0)-((x.createdAt&&x.createdAt.seconds)||0));
+    if (!items.length && collectionError) {
+      $("adminStatus").textContent = "حصلت مشكلة وإحنا بنجيب الرسائل (" + (collectionError.code || collectionError.message || "خطأ") + ") — داخل بإيميل: " + ((auth.currentUser && auth.currentUser.email) || "مش معروف");
+      return;
     }
+    $("adminStatus").textContent = items.length ? ("عندك " + items.length + " رسالة") : "لسه مفيش رسائل وصلت.";
+    const unread = items.filter(m => !m.read).length;
+    $("messagesFolderCount").textContent = items.length ? (items.length + " رسالة" + (unread ? " • " + unread + " جديدة 🔴" : "") + " — دوس عشان تفتح") : "لسه مفيش رسائل — دوس عشان تفتح";
+    $("adminMessages").innerHTML = items.map(m => {
+      const date = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate().toLocaleString("ar-EG") : (m.date || "");
+      return `<div class="card ${m.read ? "" : "highlight"}">
+        <p>${esc(m.text)}</p>
+        <p class="status">${esc(date)} ${m.read ? "• اتقرأت" : "• جديدة"}</p>
+        ${m.id ? `<div class="row">
+          ${m.read ? "" : `<button class="small-btn" onclick="markRead('${m.id}')">تعليم كمقروءة</button>`}
+          <button class="small-btn" onclick="deleteMessage('${m.id}')">حذف</button>
+        </div>` : ""}
+      </div>`;
+    }).join("");
   }
   async function loadProjects() {
     try {

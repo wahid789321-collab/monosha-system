@@ -18,6 +18,7 @@ const MONOSHA_EMAIL = "monosha@monosha-system.app";
 const TASKS_KEY = "monoshaTasksBackupV1";
 let cloudTimer = null;
 let lastSavedTasks = "";
+let lastSavedMessages = "";
 function cloudDb() {
   if (!window.FIREBASE_CONFIG || !window.firebase) return null;
   if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
@@ -35,9 +36,21 @@ function saveTasksCloud() {
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }).catch(() => { lastSavedTasks = ""; });
 }
+function saveMessagesCloud() {
+  const messagesJson = JSON.stringify(state.messages || []);
+  if (messagesJson === lastSavedMessages) return;
+  const db = cloudDb();
+  if (!db || !firebase.auth().currentUser) return;
+  lastSavedMessages = messagesJson;
+  db.collection("users").doc("monoshaMessages").set({
+    messages: state.messages,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(() => { lastSavedMessages = ""; });
+}
 function save() {
   localStorage.setItem(KEY, JSON.stringify(state));
   saveTasksCloud();
+  saveMessagesCloud();
   const db = cloudDb();
   if (!db || !firebase.auth().currentUser) return;
   clearTimeout(cloudTimer);
@@ -59,15 +72,24 @@ async function loadCloud() {
   const db = cloudDb();
   if (!db) return;
   try {
-    const [doc, tasksDoc] = await Promise.all([
+    const [doc, tasksDoc, messagesDoc] = await Promise.all([
       db.collection("users").doc("monosha").get(),
-      db.collection("users").doc("monoshaTasks").get()
+      db.collection("users").doc("monoshaTasks").get(),
+      db.collection("users").doc("monoshaMessages").get()
     ]);
     if (doc.exists) {
       const data = doc.data();
-      ["wirdDone", "materials", "projects", "messages", "settings", "chat", "inbox"].forEach(k => {
+      ["wirdDone", "materials", "projects", "settings", "chat", "inbox"].forEach(k => {
         if (data[k] !== undefined) state[k] = data[k];
       });
+      if (messagesDoc.exists && Array.isArray(messagesDoc.data().messages)) {
+        state.messages = messagesDoc.data().messages;
+        lastSavedMessages = JSON.stringify(state.messages);
+      } else {
+        if (Array.isArray(data.messages)) state.messages = data.messages;
+        lastSavedMessages = "";
+        saveMessagesCloud();
+      }
       if (tasksDoc.exists && Array.isArray(tasksDoc.data().tasks)) {
         state.tasks = tasksDoc.data().tasks;
         lastSavedTasks = JSON.stringify(state.tasks);
