@@ -16,8 +16,8 @@ button.show{opacity:1;pointer-events:auto}
 .dots{margin-top:20px;color:#f9a8d4;font-size:13px;letter-spacing:3px}.dots b{color:#9333ea}
 .date{margin-top:14px;color:#831843;font-weight:700}
 .float{position:fixed;top:0;opacity:.85;pointer-events:none;z-index:0;will-change:transform}
-</style></head><body>
-<div class="card"><div class="seal">🥺</div><h1>حقك عليا يا ملاكي</h1><div class="sub">والله ما كان قصدي أزعلك يا منوشة 💗</div>
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:10}.overlay button{opacity:1;pointer-events:auto;font-size:24px;padding:20px 54px}</style></head><body>
+<div class="overlay" id="startOverlay"><button onclick="startProject()">افتحي يا قمري 🌚❤️</button></div><div class="card"><div class="seal">🥺</div><h1>حقك عليا يا ملاكي</h1><div class="sub">والله ما كان قصدي أزعلك يا منوشة 💗</div>
 <div id="text"></div><button id="next" onclick="nextSlide()">التالي ➜</button><div class="dots" id="dots"></div><div class="date">26 / 12 / 2026</div></div>
 <script src="haqqak-audio.js"></script><script>
 let _a;function playSong(){if(!_a&&window.HAQQAK_AUDIO){_a=new Audio(window.HAQQAK_AUDIO);_a.loop=true}_a&&_a.play().catch(()=>{})}document.addEventListener("click",playSong);document.addEventListener("touchstart",playSong);
@@ -28,5 +28,5 @@ function type(){t.textContent='';b.classList.remove('show');dots();let s=slides[
 function nextSlide(){if(i<slides.length-1){i++;type()}else{b.textContent='بحبك أوي أوي يا ملاكي 🌚♾️'}}
 const em=['🥺','💗','✨','🌸','🤍','💌','🌚'];
 for(let k=0;k<26;k++){let e=document.createElement('div');e.className='float';e.textContent=em[k%em.length];e.style.left=Math.random()*96+'vw';e.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(e);e.animate([{transform:'translateY(105vh) rotate(0deg)'},{transform:'translateY(-12vh) rotate(340deg)'}],{duration:7000+Math.random()*7000,iterations:Infinity,delay:-Math.random()*9000})}
-type();
+function startProject(){document.getElementById("startOverlay").remove();playSong();type()}
 </script></body></html>
