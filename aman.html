@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أمان قلبي 🫂🌚</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#0f172a,#134e4a 55%,#9d174d);display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.card{background:rgba(255,253,245,.97);border:2px solid #fff;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:640px;width:100%;padding:42px 30px;text-align:center;position:relative;z-index:1}
+.seal{width:92px;height:92px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#99f6e4,#14b8a6 48%,#9d174d);display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 14px 30px rgba(20,184,166,.4);animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.09)}}
+h1{color:#134e4a;font-size:36px;font-weight:900;margin:12px 0 4px}
+.sub{color:#be185d;font-weight:700;margin-bottom:18px}
+#text{color:#1e3a3a;font-size:21px;line-height:2;min-height:252px;white-space:pre-line;font-weight:700}
+button{background:linear-gradient(90deg,#0d9488,#db2777);color:#fff;border:none;border-radius:999px;padding:14px 44px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(13,148,136,.35);opacity:0;pointer-events:none;transition:.4s}
+button.show{opacity:1;pointer-events:auto}
+.dots{margin-top:20px;color:#99f6e4;font-size:13px;letter-spacing:3px}.dots b{color:#db2777}
+.date{margin-top:14px;color:#134e4a;font-weight:700}
+.float{position:fixed;top:0;opacity:.85;pointer-events:none;z-index:0;will-change:transform}
+</style></head><body>
+<div class="card"><div class="seal">🫂</div><h1>أمان قلبي</h1><div class="sub">انتي الأمان اللي قلبي لقاه أخيرًا يا منوشة ❤️</div>
+<div id="text"></div><button id="next" onclick="nextSlide()">التالي ➜</button><div class="dots" id="dots"></div><div class="date">26 / 12 / 2026</div></div>
+<script src="aman-audio.js"></script><script>
+let _a;function playSong(){if(!_a&&window.AMAN_AUDIO){_a=new Audio(window.AMAN_AUDIO);_a.loop=true}_a&&_a.play().catch(()=>{})}document.addEventListener("click",playSong);document.addEventListener("touchstart",playSong);
+const slides=["امبارح قلتيلي كلمة فضلت صاحية في قلبي طول الليل يا منوشة 🥹🫂\nقلتي إن أنا أمانك،\nوإنك لقيتي في حضني اللي بتدوري عليه طول عمرك،\nعارفة الكلمة دي عملت فيا إيه؟\nخلتني أحس إن تعبي كله له معنى،\nوإن وجودي في حياتك مش صدفة أبدًا 🌚❤️", "أنا مش عاوز أكون بس اللي بيحبك يا ملاكي الصغير 💗✨\nأنا عاوز أكون المكان اللي ترتاحي فيه،\nالكتف اللي تسندي عليه وانتي تعبانة،\nوالصوت اللي يطمنك لما الدنيا تضيق،\nوالإيد اللي عمرها ما تسيب إيدك،\nمهما الأيام صعبت علينا 🫂🤍", "لو في يوم صحيتي وقلبك تقيل من غير سبب 🥺🌸\nافتكري إن في حد بيحبك حب يخليه يسيب الدنيا كلها عشان ضحكتك،\nحد شايفك أجمل رزق جاله،\nوبيدعيلك في كل صلاة من غير ما تقولي،\nوبيتمنى يشوفك مبسوطة حتى لو هو تعبان 🤲💞", "عارفة ليه بحبك أوي كده؟ 🌚💌\nعشان معاكي أنا على طبيعتي،\nمش محتاج أبقى كامل ولا قوي طول الوقت،\nانتي بتحبيني وأنا فرحان وأنا مضغوط،\nوأنا ناجح وأنا بحاول،\nوده أصدق حب ممكن يعيشه بني آدم ❤️‍🩹✨", "وعدي ليكي النهارده مش كلام بيتقال وخلاص يا منوشة 🫶🌹\nوعدي إني أفضل أختارك كل يوم،\nفي الزحمة وفي الهدوء،\nفي الفرح وفي الزعل،\nوإني عمري ما أخليكي تحسي إنك لوحدك،\nطول ما قلبي بينبض باسمك 💓♾️", "أنا بحلم باليوم اللي ربنا يجمعنا فيه في الحلال 🏡💍\nيوم ما يبقى بيتنا صغير بس مليان دفا،\nضحكتك مالية المكان،\nوإيدك في إيدي واحنا بنبني عمرنا خطوة خطوة،\nمن غير خوف، من غير بعد،\nبس أنا وانتي وحكايتنا اللي بتكبر 🤍✨", "لحد ما اليوم ده ييجي يا أجمل منة في الدنيا 🥹🌚\nهفضل جنبك بالكلمة الحلوة والدعوة الصادقة،\nهفضل أفرح لفرحك وأزعل لزعلك،\nوهفضل أعملك كل يوم حاجة تقولك من غير صوت:\nأنا هنا، ومش همشي،\nوانتي أغلى ما عندي 💌❤️", "انتي مش بس حبيبتي يا منوشة 🫂💗\nانتي راحتي بعد تعب يوم طويل،\nوفرحتي اللي بتيجي من غير معاد،\nوالنور اللي بينور طريقي وأنا تايه،\nوكل ما الدنيا تتقل عليا،\nبفتكرك فألاقي قلبي هدي ورجع يبتسم 🌸✨", "ربنا يحفظك ليا يا ملاكي الصغير 🤲🤍\nويبعد عن قلبك كل وجع وكل دمعة،\nويكتبلك أيام شبه ضحكتك،\nنقية وحلوة ومليانة طمأنينة،\nويخليني دايمًا سبب في فرحتك،\nوسندك اللي ما يميلش أبدًا 🌹🫶", "لو سألوني إيه أجمل حاجة حصلتلي في حياتي 🌚💞\nهقول اسمك من غير ما أفكر،\nعشان انتي الحلم اللي اتحقق،\nوالدعوة اللي ربنا استجابها،\nوالأمان اللي قلبي كان بيدور عليه،\nولقاه أخيرًا عندك انتي بس 🥹❤️", "بحبك يا منوشة حب ما يعرفش نهاية ♾️💌\nالنهارده وبكره وكل يوم جاي،\nهفضل أقولها وأثبتها بفعلي قبل كلامي،\nلحد ما نكبر ونعجز سوا،\nوإيدينا في إيدين بعض زي ما حلمتي،\nيا أمان قلبي وروحي وكل دنيتي 🫂🌚❤️"];
+let i=0;const t=document.getElementById('text'),b=document.getElementById('next'),d=document.getElementById('dots');
+function dots(){d.innerHTML=slides.map((_,k)=>k===i?'<b>●</b>':'●').join(' ')}
+function type(){t.textContent='';b.classList.remove('show');dots();let s=slides[i],j=0;let iv=setInterval(()=>{t.textContent=s.slice(0,++j);if(j>=s.length){clearInterval(iv);b.textContent=i===slides.length-1?'بحبك يا منوشة 🫂❤️':'التالي ➜';b.classList.add('show')}},28)}
+function nextSlide(){if(i<slides.length-1){i++;type()}else{b.textContent='وانتي أمان قلبي كله 🌚♾️'}}
+const em=['🫂','💗','✨','🌸','🤍','💌','🌚'];
+for(let k=0;k<26;k++){let e=document.createElement('div');e.className='float';e.textContent=em[k%em.length];e.style.left=Math.random()*96+'vw';e.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(e);e.animate([{transform:'translateY(105vh) rotate(0deg)'},{transform:'translateY(-12vh) rotate(340deg)'}],{duration:7000+Math.random()*7000,iterations:Infinity,delay:-Math.random()*9000})}
+type();
+</script></body></html>

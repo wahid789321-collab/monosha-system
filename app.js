@@ -396,6 +396,18 @@ async function renderProjects() {
       state.settings.happy20261225 = true;
     }
 
+
+    if (new Date() >= new Date("2026-12-26T16:00:00")) {
+      const amanCode = await (await fetch("aman.html?v=" + Date.now())).text();
+      const amanExisting = state.projects.find(p => p.title.includes("أمان قلبي"));
+      if (amanExisting) amanExisting.code = amanCode;
+      else state.projects.unshift({ title: "أمان قلبي 🫂", code: amanCode, date: "26 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-26T16:00:00") && !state.settings.happy20261226) {
+      state.inbox.push({ text: "يا منوشة يا أمان قلبي وروحي 🫂🌚❤️ كلامك امبارح فضل صاحي جوايا طول الليل، لما قلتيلي إني الراجل اللي بتتمنيه من وانتي صغيرة وإنك لقيتي أمانك عندي 🥹💗 عارفة؟ أنا من يومها وأنا حاسس بمسؤولية حلوة، إني أفضل دايمًا المكان اللي ترتاحي فيه، والسند اللي ما يميلش، والقلب اللي يختارك كل يوم من غير تردد 🫶✨ أنا مش عاوز من الدنيا غير ضحكتك تفضل منورة، وقلبك يفضل مطمن، وربنا يجمعنا في الحلال ونكبر ونعجز سوا وإيدينا في إيدين بعض زي ما حلمتي 🏡💍🤍 ربنا يحفظك ليا يا ملاكي الصغير، ويبعد عنك كل زعل وكل وجع، ويكتبلك أيام حلوة شبه قلبك النقي 🌸🤲 بحبك أوي أوي يا منة، النهاردة وبكره ولحد آخر العمر ♾️💌🫂 متنسيش تصلي على النبي ﷺ 🤲✨", date: "26 / 12 / 2026 - 4:00 عصرًا" });
+      state.settings.happy20261226 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
