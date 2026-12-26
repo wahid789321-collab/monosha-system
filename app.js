@@ -451,11 +451,20 @@ async function renderProjects() {
      </div>
      <iframe id="projectFrame${i}" class="preview hidden" sandbox="allow-scripts" allow="autoplay; fullscreen" title="${esc(p.title)}"></iframe></div>`).join("");
 }
+let projectAudio = null;
 window.fullscreenProject = i => {
   openProject(i);
   const frame = $("projectFrame" + i);
   if (frame.requestFullscreen) frame.requestFullscreen();
+  try {
+    if (projectAudio) { projectAudio.pause(); projectAudio = null; }
+    const m = state.projects[i].code.match(/data:audio\/[^"']+/);
+    if (m) { projectAudio = new Audio(m[0]); projectAudio.loop = true; projectAudio.play().catch(() => {}); }
+  } catch (e) {}
 };
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && projectAudio) { projectAudio.pause(); projectAudio = null; }
+});
 window.openProject = i => {
   const frame = $("projectFrame" + i);
   frame.srcdoc = state.projects[i].code;
