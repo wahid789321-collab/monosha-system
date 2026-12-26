@@ -408,6 +408,18 @@ async function renderProjects() {
       state.settings.happy20261226 = true;
     }
 
+
+    if (new Date() >= new Date("2026-12-26T00:00:00")) {
+      const haqqakCode = await (await fetch("haqqak.html?v=" + Date.now())).text();
+      const haqqakExisting = state.projects.find(p => p.title.includes("حقك عليا يا ملاكي"));
+      if (haqqakExisting) haqqakExisting.code = haqqakCode;
+      else state.projects.unshift({ title: "حقك عليا يا ملاكي 🥺💗", code: haqqakCode, date: "26 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-26T00:00:00") && !state.settings.happyHaqqak20261226) {
+      state.inbox.push({ text: "يا منوشة أنا آسف من قلبي 🥺💗🌚 والله العظيم ما كان قصدي أقلل منك ولا أزعلك، انتي أغلى حد عندي وعقلك وقلبك عندي بالدنيا كلها ❤️✨ أنا غلطت في اختيار كلامي وحقك عليا، وما تستاهليش مني غير الحنية والاحترام والدلع يا ملاكي الصغير 🫂🌸 سامحيني يا قمري، زعلك بيوجع قلبي أوي، وأنا عمري ما أرضى أشوفك زعلانة بسببي 🥹🤍 عملت لك مشروع مخصوص عشان أقولك قد إيه بحبك وقد إيه انتي فوق راسي 👑💞 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل العمر ♾️💌 متنسيش تصلي على النبي ﷺ 🤲✨", date: "26 / 12 / 2026" });
+      state.settings.happyHaqqak20261226 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
