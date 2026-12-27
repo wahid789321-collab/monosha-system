@@ -420,6 +420,18 @@ async function renderProjects() {
       state.settings.happyHaqqak20261226 = true;
     }
 
+
+    if (new Date() >= new Date("2026-12-27T16:00:00")) {
+      const kanzCode = await (await fetch("kanz.html?v=" + Date.now())).text();
+      const kanzExisting = state.projects.find(p => p.title.includes("كنز قلبي"));
+      if (kanzExisting) kanzExisting.code = kanzCode;
+      else state.projects.unshift({ title: "كنز قلبي 🗺️💎", code: kanzCode, date: "27 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-27T16:00:00") && !state.settings.happy20261227) {
+      state.inbox.push({ text: "يا كنز قلبي اللي لقيته بعد تعب الطريق كله يا منوشة 🗺️💎🌚❤️ عارفة؟ أنا كل يوم بكتشف إن وجودك في حياتي مش حاجة عادية، ده أغلى رزق ربنا كتبهولي 🥹🤲 ضحكتك بتفتح لي باب فرحة، وكلامك بيطمن قلبي، ودعوتك بتقويني وأنا ماشي في امتحاناتي وتعب أيامي 🎓💪💗 أنا مش عاوز من الدنيا كنوز ولا حاجة، أنا عاوزك انتي، عاوز أفضل أختارك كل يوم وأحافظ على قلبك وأكون سندك اللي ما يميلش 🫂🤍 وبحلم باليوم اللي ربنا يجمعنا فيه في الحلال، ونبني بيتنا الصغير الدافي ونكبر ونعجز سوا وإيدينا في إيدين بعض 🏡💍✨ ربنا يحفظك ليا يا ملاكي الصغير، ويفرح قلبك، ويبعد عنك كل زعل، ويخليني دايمًا سبب في ضحكتك 🌸😍 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل يوم لحد آخر العمر ♾️💌💎 متنسيش تصلي على النبي ﷺ 🤲✨", date: "27 / 12 / 2026 - 4:00 عصرًا" });
+      state.settings.happy20261227 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
