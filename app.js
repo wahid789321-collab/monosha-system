@@ -14,11 +14,16 @@ state = Object.assign({
   settings: { whatsapp: "", email: "" }
 }, state);
 
+try { const _ib = JSON.parse(localStorage.getItem("monoshaInboxBackupV1") || "[]"); if (Array.isArray(_ib)) { const _seen = new Set((state.inbox||[]).map(m=>(m.date||"")+"|"+(m.text||""))); _ib.forEach(m=>{ const k=(m.date||"")+"|"+(m.text||""); if(m&&m.text&&!_seen.has(k)){state.inbox.push(m);_seen.add(k);} }); } } catch(e) {}
+if (!state.settings) state.settings = {};
+if (!Array.isArray(state.inbox)) state.inbox = [];
 const MONOSHA_EMAIL = "monosha@monosha-system.app";
 const TASKS_KEY = "monoshaTasksBackupV1";
+const INBOX_KEY = "monoshaInboxBackupV1";
 let cloudTimer = null;
 let lastSavedTasks = "";
 let lastSavedMessages = "";
+let lastSavedInbox = "";
 function cloudDb() {
   if (!window.FIREBASE_CONFIG || !window.firebase) return null;
   if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
@@ -47,6 +52,25 @@ function saveMessagesCloud() {
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }).catch(() => { lastSavedMessages = ""; });
 }
+
+function mergeInbox(list) {
+  if (!Array.isArray(list)) return;
+  if (!Array.isArray(state.inbox)) state.inbox = [];
+  const seen = new Set(state.inbox.map(m => (m.date || "") + "|" + (m.text || "")));
+  list.forEach(m => { if (!m || !m.text) return; const key = (m.date || "") + "|" + m.text; if (!seen.has(key)) { state.inbox.push(m); seen.add(key); } });
+}
+function saveInboxCloud() {
+  const inboxJson = JSON.stringify(state.inbox || []);
+  try { localStorage.setItem(INBOX_KEY, inboxJson); } catch (e) {}
+  if (inboxJson === lastSavedInbox) return;
+  const db = cloudDb();
+  if (!db || !firebase.auth().currentUser) return;
+  lastSavedInbox = inboxJson;
+  db.collection("users").doc("monoshaInbox").set({
+    inbox: state.inbox,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(() => { lastSavedInbox = ""; });
+}
 const BUILTIN_PROJECTS = ["بحبك يا منوشة","لو تعرفي","وعد مني ليكي","ملاكي الصغير","محطة اسمها منوشة","لو قلبي بيتكلم","مكاني الصح","لو العمر بيتعاد","حكاية تبدأ بيكي","أمان قلبي","حقك عليا يا ملاكي","كنز قلبي","موجة على شط قلبك","متزعليش مني","ضحكتك عندي بالدنيا"];
 function persistableState() {
   const copy = Object.assign({}, state);
@@ -60,6 +84,7 @@ function save() {
   saveLocal();
   saveTasksCloud();
   saveMessagesCloud();
+  saveInboxCloud();
   const db = cloudDb();
   if (!db || !firebase.auth().currentUser) return;
   clearTimeout(cloudTimer);
@@ -72,7 +97,6 @@ function save() {
       projects: copy.projects,
       messages: copy.messages,
       chat: copy.chat,
-      inbox: copy.inbox,
       settings: copy.settings,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).catch(() => {});
@@ -82,11 +106,13 @@ async function loadCloud() {
   const db = cloudDb();
   if (!db) return;
   try {
-    const [doc, tasksDoc, messagesDoc] = await Promise.all([
+    const [doc, tasksDoc, messagesDoc, inboxDoc] = await Promise.all([
       db.collection("users").doc("monosha").get(),
       db.collection("users").doc("monoshaTasks").get(),
-      db.collection("users").doc("monoshaMessages").get()
+      db.collection("users").doc("monoshaMessages").get(),
+      db.collection("users").doc("monoshaInbox").get()
     ]);
+    if (inboxDoc.exists) mergeInbox(inboxDoc.data().inbox);
     if (doc.exists) {
       const data = doc.data();
       ["wirdDone", "materials", "projects", "chat"].forEach(k => {
@@ -97,10 +123,7 @@ async function loadCloud() {
         Object.keys(state.settings || {}).forEach(k => { if (k.startsWith("happy") && state.settings[k]) mergedSettings[k] = true; });
         state.settings = mergedSettings;
       }
-      if (Array.isArray(data.inbox)) {
-        const seen = new Set((state.inbox || []).map(m => (m.date || "") + "|" + (m.text || "")));
-        data.inbox.forEach(m => { const key = (m.date || "") + "|" + (m.text || ""); if (!seen.has(key)) { state.inbox.push(m); seen.add(key); } });
-      }
+      mergeInbox(data.inbox);
       if (messagesDoc.exists && Array.isArray(messagesDoc.data().messages)) {
         state.messages = messagesDoc.data().messages;
         lastSavedMessages = JSON.stringify(state.messages);
@@ -122,6 +145,8 @@ async function loadCloud() {
         saveTasksCloud();
       }
       saveLocal();
+      lastSavedInbox = "";
+      saveInboxCloud();
     } else {
       save();
     }
@@ -331,12 +356,11 @@ window.downloadSummary = i => {
 
 async function renderProjects() {
   try {
-    if (!state.settings.happyRepair20261227) {
-      const ensureHappy = (flag, text, date) => { if (!(state.inbox || []).some(m => m.text === text)) state.inbox.push({ text, date }); state.settings[flag] = true; };
-      ensureHappy("happy20261226", "يا منوشة يا أمان قلبي وروحي 🫂🌚❤️ كلامك امبارح فضل صاحي جوايا طول الليل، لما قلتيلي إني الراجل اللي بتتمنيه من وانتي صغيرة وإنك لقيتي أمانك عندي 🥹💗 عارفة؟ أنا من يومها وأنا حاسس بمسؤولية حلوة، إني أفضل دايمًا المكان اللي ترتاحي فيه، والسند اللي ما يميلش، والقلب اللي يختارك كل يوم من غير تردد 🫶✨ أنا مش عاوز من الدنيا غير ضحكتك تفضل منورة، وقلبك يفضل مطمن، وربنا يجمعنا في الحلال ونكبر ونعجز سوا وإيدينا في إيدين بعض زي ما حلمتي 🏡💍🤍 ربنا يحفظك ليا يا ملاكي الصغير، ويبعد عنك كل زعل وكل وجع، ويكتبلك أيام حلوة شبه قلبك النقي 🌸🤲 بحبك أوي أوي يا منة، النهاردة وبكره ولحد آخر العمر ♾️💌🫂 متنسيش تصلي على النبي ﷺ 🤲✨", "26 / 12 / 2026 - 4:00 عصرًا");
-      ensureHappy("happyHaqqak20261226", "يا منوشة أنا آسف من قلبي 🥺💗🌚 والله العظيم ما كان قصدي أقلل منك ولا أزعلك، انتي أغلى حد عندي وعقلك وقلبك عندي بالدنيا كلها ❤️✨ أنا غلطت في اختيار كلامي وحقك عليا، وما تستاهليش مني غير الحنية والاحترام والدلع يا ملاكي الصغير 🫂🌸 سامحيني يا قمري، زعلك بيوجع قلبي أوي، وأنا عمري ما أرضى أشوفك زعلانة بسببي 🥹🤍 عملت لك مشروع مخصوص عشان أقولك قد إيه بحبك وقد إيه انتي فوق راسي 👑💞 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل العمر ♾️💌 متنسيش تصلي على النبي ﷺ 🤲✨", "26 / 12 / 2026");
-      ensureHappy("happy20261227", "يا كنز قلبي اللي لقيته بعد تعب الطريق كله يا منوشة 🗺️💎🌚❤️ عارفة؟ أنا كل يوم بكتشف إن وجودك في حياتي مش حاجة عادية، ده أغلى رزق ربنا كتبهولي 🥹🤲 ضحكتك بتفتح لي باب فرحة، وكلامك بيطمن قلبي، ودعوتك بتقويني وأنا ماشي في امتحاناتي وتعب أيامي 🎓💪💗 أنا مش عاوز من الدنيا كنوز ولا حاجة، أنا عاوزك انتي، عاوز أفضل أختارك كل يوم وأحافظ على قلبك وأكون سندك اللي ما يميلش 🫂🤍 وبحلم باليوم اللي ربنا يجمعنا فيه في الحلال، ونبني بيتنا الصغير الدافي ونكبر ونعجز سوا وإيدينا في إيدين بعض 🏡💍✨ ربنا يحفظك ليا يا ملاكي الصغير، ويفرح قلبك، ويبعد عنك كل زعل، ويخليني دايمًا سبب في ضحكتك 🌸😍 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل يوم لحد آخر العمر ♾️💌💎 متنسيش تصلي على النبي ﷺ 🤲✨", "27 / 12 / 2026 - 4:00 عصرًا");
-      state.settings.happyRepair20261227 = true;
+    {
+      const ensureHappy = (flag, text, date, gate) => { if (new Date() >= new Date(gate) && !(state.inbox || []).some(m => m.text === text)) state.inbox.push({ text, date }); if (new Date() >= new Date(gate)) state.settings[flag] = true; };
+      ensureHappy("happy20261226", "يا منوشة يا أمان قلبي وروحي 🫂🌚❤️ كلامك امبارح فضل صاحي جوايا طول الليل، لما قلتيلي إني الراجل اللي بتتمنيه من وانتي صغيرة وإنك لقيتي أمانك عندي 🥹💗 عارفة؟ أنا من يومها وأنا حاسس بمسؤولية حلوة، إني أفضل دايمًا المكان اللي ترتاحي فيه، والسند اللي ما يميلش، والقلب اللي يختارك كل يوم من غير تردد 🫶✨ أنا مش عاوز من الدنيا غير ضحكتك تفضل منورة، وقلبك يفضل مطمن، وربنا يجمعنا في الحلال ونكبر ونعجز سوا وإيدينا في إيدين بعض زي ما حلمتي 🏡💍🤍 ربنا يحفظك ليا يا ملاكي الصغير، ويبعد عنك كل زعل وكل وجع، ويكتبلك أيام حلوة شبه قلبك النقي 🌸🤲 بحبك أوي أوي يا منة، النهاردة وبكره ولحد آخر العمر ♾️💌🫂 متنسيش تصلي على النبي ﷺ 🤲✨", "26 / 12 / 2026 - 4:00 عصرًا", "2026-12-26T16:00:00");
+      ensureHappy("happyHaqqak20261226", "يا منوشة أنا آسف من قلبي 🥺💗🌚 والله العظيم ما كان قصدي أقلل منك ولا أزعلك، انتي أغلى حد عندي وعقلك وقلبك عندي بالدنيا كلها ❤️✨ أنا غلطت في اختيار كلامي وحقك عليا، وما تستاهليش مني غير الحنية والاحترام والدلع يا ملاكي الصغير 🫂🌸 سامحيني يا قمري، زعلك بيوجع قلبي أوي، وأنا عمري ما أرضى أشوفك زعلانة بسببي 🥹🤍 عملت لك مشروع مخصوص عشان أقولك قد إيه بحبك وقد إيه انتي فوق راسي 👑💞 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل العمر ♾️💌 متنسيش تصلي على النبي ﷺ 🤲✨", "26 / 12 / 2026", "2026-12-26T00:00:00");
+      ensureHappy("happy20261227", "يا كنز قلبي اللي لقيته بعد تعب الطريق كله يا منوشة 🗺️💎🌚❤️ عارفة؟ أنا كل يوم بكتشف إن وجودك في حياتي مش حاجة عادية، ده أغلى رزق ربنا كتبهولي 🥹🤲 ضحكتك بتفتح لي باب فرحة، وكلامك بيطمن قلبي، ودعوتك بتقويني وأنا ماشي في امتحاناتي وتعب أيامي 🎓💪💗 أنا مش عاوز من الدنيا كنوز ولا حاجة، أنا عاوزك انتي، عاوز أفضل أختارك كل يوم وأحافظ على قلبك وأكون سندك اللي ما يميلش 🫂🤍 وبحلم باليوم اللي ربنا يجمعنا فيه في الحلال، ونبني بيتنا الصغير الدافي ونكبر ونعجز سوا وإيدينا في إيدين بعض 🏡💍✨ ربنا يحفظك ليا يا ملاكي الصغير، ويفرح قلبك، ويبعد عنك كل زعل، ويخليني دايمًا سبب في ضحكتك 🌸😍 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل يوم لحد آخر العمر ♾️💌💎 متنسيش تصلي على النبي ﷺ 🤲✨", "27 / 12 / 2026 - 4:00 عصرًا", "2026-12-27T11:11:00");
       renderMessages();
       save();
     }
@@ -466,7 +490,7 @@ async function renderProjects() {
       if (mawjaExisting) mawjaExisting.code = mawjaCode;
       else state.projects.unshift({ title: "موجة على شط قلبك 🌊💗", code: mawjaCode, date: "28 / 12 / 2026" });
     }
-    if (new Date() >= new Date("2026-12-28T16:00:00") && !state.settings.happy20261228) {
+    if (new Date() >= new Date("2026-12-28T16:00:00") && !(state.inbox || []).some(m => (m.text || "").startsWith("يا صباح الموج"))) {
       state.inbox.push({ text: "يا صباح الموج اللي بيجيب الفرحة على شط قلبي 🌊💗🌚✨ يا منوشة يا أجمل صدفة كتبها ربنا في عمري 🥹💌 النهارده أنا في امتحاني يا قمري 📚🤲 بس قلبي سايبلك الرسالة دي توصلك في معادها، عشان تعرفي إنك أول فكرة في يومي وآخر دعوة قبل ما أنام 🌙💞 أنا جهزتها من امبارح مخصوص، لأن وعدي ليكي ما يعرفش امتحانات ولا ظروف، وعدي ليكي يعرف بس إنه يوصلك كل يوم الساعة أربعة 🕓❤️ ادعيلي يا ملاكي الصغير دعوة من قلبك الحلو 🤲🌸 دعوتك بتطمني وبتقويني وبتخليني أحس إن ربنا معايا وإنك جنبي حتى لو بينا مسافة 🫂💗 انتي مش بس البنت اللي بحبها، انتي الشط اللي برجعله مهما موج الدنيا عليّ عليا 🌊🤍 وانتي الضحكة اللي بتصلح تعبي، والحنية اللي بتهدي خوفي، والنور اللي بيخلي أيامي ليها معنى ✨😍 ربنا يحفظك ليا من كل شر يا منوشة 🤲💗 ويبعد عنك الزعل والدموع، ويكتبلك سعادة كبيرة شبه نقاء قلبك، ويجعلني دايمًا سبب في فرحتك مش في وجعك أبدًا 🌹🥹 ويا رب يجمعنا في الحلال قريب، في بيت صغير دافي مليان ضحكتك وحكاياتنا 🏡💍 ونفتكر أيام الامتحانات والمشاريع والرسايل دي ونضحك ونقول الحمد لله إن الصبر كان آخره انتي 🤍♾️ بحبك يا موجة قلبي وشط عمري كله 🌊💌 بحبك النهارده وبكره وكل يوم ربنا يكتبهولي، لحد ما نكبر ونعجز سوا وإيدك ما تسيبش إيدي أبدًا 🌚♾️❤️ استنيني بعد الامتحان يا قمري، هرجعلك وأحكيلك كل حاجة، لأن يومي ما بيكملش غير بيكي يا ملاكي الصغير 🫶🌸💗", date: "28 / 12 / 2026 - 4:00 عصرًا" });
       state.settings.happy20261228 = true;
     }
