@@ -47,23 +47,33 @@ function saveMessagesCloud() {
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }).catch(() => { lastSavedMessages = ""; });
 }
+const BUILTIN_PROJECTS = ["بحبك يا منوشة","لو تعرفي","وعد مني ليكي","ملاكي الصغير","محطة اسمها منوشة","لو قلبي بيتكلم","مكاني الصح","لو العمر بيتعاد","حكاية تبدأ بيكي","أمان قلبي","حقك عليا يا ملاكي","كنز قلبي","موجة على شط قلبك","متزعليش مني","ضحكتك عندي بالدنيا"];
+function persistableState() {
+  const copy = Object.assign({}, state);
+  copy.projects = (state.projects || []).map(pr => BUILTIN_PROJECTS.some(t => (pr.title || "").includes(t)) ? { title: pr.title, date: pr.date, code: "" } : pr);
+  return copy;
+}
+function saveLocal() {
+  try { localStorage.setItem(KEY, JSON.stringify(persistableState())); } catch (e) {}
+}
 function save() {
-  localStorage.setItem(KEY, JSON.stringify(state));
+  saveLocal();
   saveTasksCloud();
   saveMessagesCloud();
   const db = cloudDb();
   if (!db || !firebase.auth().currentUser) return;
   clearTimeout(cloudTimer);
   cloudTimer = setTimeout(() => {
+    const copy = persistableState();
     db.collection("users").doc("monosha").set({
-      wirdDone: state.wirdDone,
-      tasks: state.tasks,
-      materials: state.materials,
-      projects: state.projects,
-      messages: state.messages,
-      chat: state.chat,
-      inbox: state.inbox,
-      settings: state.settings,
+      wirdDone: copy.wirdDone,
+      tasks: copy.tasks,
+      materials: copy.materials,
+      projects: copy.projects,
+      messages: copy.messages,
+      chat: copy.chat,
+      inbox: copy.inbox,
+      settings: copy.settings,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).catch(() => {});
   }, 800);
@@ -79,9 +89,18 @@ async function loadCloud() {
     ]);
     if (doc.exists) {
       const data = doc.data();
-      ["wirdDone", "materials", "projects", "settings", "chat", "inbox"].forEach(k => {
+      ["wirdDone", "materials", "projects", "chat"].forEach(k => {
         if (data[k] !== undefined) state[k] = data[k];
       });
+      if (data.settings) {
+        const mergedSettings = Object.assign({}, state.settings, data.settings);
+        Object.keys(state.settings || {}).forEach(k => { if (k.startsWith("happy") && state.settings[k]) mergedSettings[k] = true; });
+        state.settings = mergedSettings;
+      }
+      if (Array.isArray(data.inbox)) {
+        const seen = new Set((state.inbox || []).map(m => (m.date || "") + "|" + (m.text || "")));
+        data.inbox.forEach(m => { const key = (m.date || "") + "|" + (m.text || ""); if (!seen.has(key)) { state.inbox.push(m); seen.add(key); } });
+      }
       if (messagesDoc.exists && Array.isArray(messagesDoc.data().messages)) {
         state.messages = messagesDoc.data().messages;
         lastSavedMessages = JSON.stringify(state.messages);
@@ -102,7 +121,7 @@ async function loadCloud() {
         lastSavedTasks = "";
         saveTasksCloud();
       }
-      localStorage.setItem(KEY, JSON.stringify(state));
+      saveLocal();
     } else {
       save();
     }
@@ -312,6 +331,15 @@ window.downloadSummary = i => {
 
 async function renderProjects() {
   try {
+    if (!state.settings.happyRepair20261227) {
+      const ensureHappy = (flag, text, date) => { if (!(state.inbox || []).some(m => m.text === text)) state.inbox.push({ text, date }); state.settings[flag] = true; };
+      ensureHappy("happy20261226", "يا منوشة يا أمان قلبي وروحي 🫂🌚❤️ كلامك امبارح فضل صاحي جوايا طول الليل، لما قلتيلي إني الراجل اللي بتتمنيه من وانتي صغيرة وإنك لقيتي أمانك عندي 🥹💗 عارفة؟ أنا من يومها وأنا حاسس بمسؤولية حلوة، إني أفضل دايمًا المكان اللي ترتاحي فيه، والسند اللي ما يميلش، والقلب اللي يختارك كل يوم من غير تردد 🫶✨ أنا مش عاوز من الدنيا غير ضحكتك تفضل منورة، وقلبك يفضل مطمن، وربنا يجمعنا في الحلال ونكبر ونعجز سوا وإيدينا في إيدين بعض زي ما حلمتي 🏡💍🤍 ربنا يحفظك ليا يا ملاكي الصغير، ويبعد عنك كل زعل وكل وجع، ويكتبلك أيام حلوة شبه قلبك النقي 🌸🤲 بحبك أوي أوي يا منة، النهاردة وبكره ولحد آخر العمر ♾️💌🫂 متنسيش تصلي على النبي ﷺ 🤲✨", "26 / 12 / 2026 - 4:00 عصرًا");
+      ensureHappy("happyHaqqak20261226", "يا منوشة أنا آسف من قلبي 🥺💗🌚 والله العظيم ما كان قصدي أقلل منك ولا أزعلك، انتي أغلى حد عندي وعقلك وقلبك عندي بالدنيا كلها ❤️✨ أنا غلطت في اختيار كلامي وحقك عليا، وما تستاهليش مني غير الحنية والاحترام والدلع يا ملاكي الصغير 🫂🌸 سامحيني يا قمري، زعلك بيوجع قلبي أوي، وأنا عمري ما أرضى أشوفك زعلانة بسببي 🥹🤍 عملت لك مشروع مخصوص عشان أقولك قد إيه بحبك وقد إيه انتي فوق راسي 👑💞 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل العمر ♾️💌 متنسيش تصلي على النبي ﷺ 🤲✨", "26 / 12 / 2026");
+      ensureHappy("happy20261227", "يا كنز قلبي اللي لقيته بعد تعب الطريق كله يا منوشة 🗺️💎🌚❤️ عارفة؟ أنا كل يوم بكتشف إن وجودك في حياتي مش حاجة عادية، ده أغلى رزق ربنا كتبهولي 🥹🤲 ضحكتك بتفتح لي باب فرحة، وكلامك بيطمن قلبي، ودعوتك بتقويني وأنا ماشي في امتحاناتي وتعب أيامي 🎓💪💗 أنا مش عاوز من الدنيا كنوز ولا حاجة، أنا عاوزك انتي، عاوز أفضل أختارك كل يوم وأحافظ على قلبك وأكون سندك اللي ما يميلش 🫂🤍 وبحلم باليوم اللي ربنا يجمعنا فيه في الحلال، ونبني بيتنا الصغير الدافي ونكبر ونعجز سوا وإيدينا في إيدين بعض 🏡💍✨ ربنا يحفظك ليا يا ملاكي الصغير، ويفرح قلبك، ويبعد عنك كل زعل، ويخليني دايمًا سبب في ضحكتك 🌸😍 بحبك أوي أوي يا منوشة، النهاردة وبكره وكل يوم لحد آخر العمر ♾️💌💎 متنسيش تصلي على النبي ﷺ 🤲✨", "27 / 12 / 2026 - 4:00 عصرًا");
+      state.settings.happyRepair20261227 = true;
+      renderMessages();
+      save();
+    }
     const code = await (await fetch("love.html?v=" + Date.now())).text();
     const existing = state.projects.find(p => p.title.includes("بحبك يا منوشة"));
     if (existing) existing.code = code;
@@ -463,8 +491,8 @@ async function renderProjects() {
 
     const dateKey = d => { const m = String(d||"").match(/(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/); return m ? (+m[3])*10000 + (+m[2])*100 + (+m[1]) : 0; };
     state.projects.sort((a,b) => dateKey(b.date) - dateKey(a.date));
-    save();
     renderMessages();
+    save();
     $("statMessages").textContent = state.inbox.length;
     $("statProjects").textContent = state.projects.length;
   } catch (e) {}
