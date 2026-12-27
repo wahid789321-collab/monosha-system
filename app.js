@@ -552,10 +552,22 @@ function renderChat() {
   $("chatBox").innerHTML = state.chat.map(m => `<div class="chat-msg ${m.role}">${esc(m.text)}</div>`).join("");
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
 }
+function inboxTime(m) {
+  const d = String((m && m.date) || "");
+  const dm = d.match(/(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/);
+  if (!dm) { const t = Date.parse(d); return isNaN(t) ? 0 : t; }
+  const tm = d.match(/(\d+)\s*:\s*(\d+)/);
+  let hh = tm ? +tm[1] : 23, mm = tm ? +tm[2] : 59;
+  if (/مساء|عصر/.test(d) && hh < 12) hh += 12;
+  if (/صباح/.test(d) && hh === 12) hh = 0;
+  return new Date(+dm[3], +dm[2] - 1, +dm[1], hh, mm).getTime();
+}
 function renderInbox() {
-  $("inboxList").innerHTML = (state.inbox || []).map((m, i) =>
+  const entries = (state.inbox || []).map((m, i) => ({ m, i }));
+  entries.sort((a, b) => (inboxTime(b.m) - inboxTime(a.m)) || (b.i - a.i));
+  $("inboxList").innerHTML = entries.map(({ m, i }) =>
     `<div class="envelope" onclick="toggleInbox(${i})"><div class="envelope-icon">💌</div><strong>رسالة من الباشمهندس</strong><small>دوسي عشان تفتحيها 💗</small><div class="status">${esc(m.date || "")}</div>
-     <div class="envelope-body hidden" id="inbox${i}">${esc(m.text)}<br><button class="small-btn" onclick="event.stopPropagation();deleteInbox(${i})">مسح</button></div></div>`).reverse().join("") || "<p>لسه مفيش رسائل.</p>";
+     <div class="envelope-body hidden" id="inbox${i}">${esc(m.text)}<br><button class="small-btn" onclick="event.stopPropagation();deleteInbox(${i})">مسح</button></div></div>`).join("") || "<p>لسه مفيش رسائل.</p>";
 }
 window.toggleInbox = i => $("inbox" + i).classList.toggle("hidden");
 window.deleteInbox = i => { state.inbox.splice(i, 1); save(); renderAll(); };
