@@ -575,6 +575,7 @@ function inboxTime(m) {
   const ymd = +dm[1] > 31 ? [+dm[1], +dm[2], +dm[3]] : [+dm[3], +dm[2], +dm[1]]; return new Date(ymd[0], ymd[1] - 1, ymd[2], hh, mm).getTime();
 }
 function renderInbox() {
+  (state.inbox || []).forEach(m => { const t = inboxTime(m); if (t > 0) { m.ts = t; const dt = new Date(t); const hh12 = dt.getHours() % 12 || 12; m.date = `${dt.getDate()} / ${dt.getMonth() + 1} / ${dt.getFullYear()} - ${hh12}:${String(dt.getMinutes()).padStart(2, "0")} ${dt.getHours() >= 12 ? "مساءً" : "صباحًا"}`; } });
   const entries = (state.inbox || []).map((m, i) => ({ m, i }));
   entries.sort((a, b) => (((b.m.ts || inboxTime(b.m))) - ((a.m.ts || inboxTime(a.m)))) || (b.i - a.i));
   $("inboxList").innerHTML = entries.map(({ m, i }) =>
