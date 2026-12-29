@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكالمة من أحمد الرقمي 📞🌚</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Cairo,sans-serif}body{background:#020617;color:#fff;overflow:hidden}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.screen.on{display:flex}#count{background:radial-gradient(circle,#831843,#020617 72%)}#num{font-size:min(42vw,260px);font-weight:900;text-shadow:0 0 60px #ec4899;line-height:1}
+.skip{margin-top:24px;background:#ffffff18;border:1px solid #fff6;color:#fff;border-radius:999px;padding:10px 24px;cursor:pointer}
+canvas#fw{position:fixed;inset:0;z-index:30;pointer-events:none}
+#ring,#call{background:radial-gradient(circle at 50% 25%,#312e81,#020617 72%)}
+.avatar{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#db2777 65%,#581c87);display:flex;align-items:center;justify-content:center;font-size:92px;border:4px solid #fde68a;box-shadow:0 0 60px #db277788;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+h1{font-size:38px;margin-top:22px}.sub{opacity:.88;font-size:20px;line-height:1.9}
+.callbtns{display:flex;gap:54px;margin-top:44px}.cb{width:82px;height:82px;border-radius:50%;border:0;font-size:38px;cursor:pointer;color:#fff}
+.answer{background:#16a34a;animation:shake .7s infinite}.decline{background:#dc2626}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+.wave{display:flex;gap:5px;align-items:center;height:90px;margin:14px}.wave i{width:8px;border-radius:99px;background:#67e8f9;height:22px}
+.wave.talking i{animation:w .55s infinite alternate}@keyframes w{from{height:18px}to{height:82px}}
+#speech{background:#0009;border:1px solid #f9a8d4;border-radius:22px;padding:18px;width:min(560px,94vw);font-size:21px;line-height:1.9;min-height:105px}
+.row{display:flex;gap:8px;width:min(560px,94vw);margin-top:14px}.row input{flex:1;border:1px solid #fff4;background:#ffffff14;color:#fff;border-radius:999px;padding:14px 18px;font-size:17px}
+.row button{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(90deg,#d97706,#db2777);color:#fff;font-weight:900;cursor:pointer}
+</style></head><body>
+<section id="count" class="screen on"><h2>المفاجأة الكبيرة 🌚❤️</h2><div id="num">20</div><h2>استعدي يا قمري...</h2><button class="skip" onclick="finish()">تخطي للتجربة</button></section>
+<canvas id="fw"></canvas>
+<section id="ring" class="screen"><div class="avatar">🌚</div><h1>أحمد وحيد</h1><div class="sub">مكالمة فيديو واردة من المستقبل 📞✨</div>
+<div class="callbtns"><button class="cb decline" onclick="decline()">📵</button><button class="cb answer" onclick="answer()">📞</button></div></section>
+<section id="call" class="screen"><div class="avatar" id="face">🌚</div><h1>أحمد الرقمي</h1>
+<div class="wave" id="wave"></div><div id="speech"></div>
+<div class="row"><input id="inp" placeholder="اسأليه أي حاجة يا قمري..."><button onclick="ask()">اسألي</button><button onclick="listen()">🎙️</button></div>
+<button class="skip" onclick="endCall()">إنهاء المكالمة</button></section>
+<script>
+let n=20,done=false,iv=setInterval(()=>{n--;num.textContent=n;if(n<=0)finish()},1000);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function finish(){if(done)return;done=true;clearInterval(iv);fireworks();setTimeout(()=>show('ring'),2400)}
+function fireworks(){let c=fw,x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let ps=[];
+ for(let b=0;b<16;b++){let cx=Math.random()*c.width,cy=Math.random()*c.height*.55+60,col=`hsl(${Math.random()*360},100%,65%)`;
+  for(let i=0;i<80;i++){let a=Math.random()*6.28,v=2+Math.random()*6;ps.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:75,col})}}
+ let t=setInterval(()=>{x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,c.width,c.height);ps=ps.filter(p=>p.l>0);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l--;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,3,0,6.28);x.fill()});
+  if(!ps.length){clearInterval(t);x.clearRect(0,0,c.width,c.height)}},30)}
+for(let i=0;i<26;i++){let b=document.createElement('i');b.style.animationDelay=(i*.05)+'s';wave.appendChild(b)}
+function decline(){alert('لا يا قمري، ردي عليا 🌚💗')}
+function answer(){show('call');speak('كل سنة وانتي طيبة يا ملاكي الصغير. أنا أحمد، بس جايلك من المستقبل عشان أقولك إن 2027 هتبقى سنتنا بإذن الله. اسأليني أي حاجة يا قمري.')}
+function speak(t){speech.textContent=t;wave.classList.add('talking');face.textContent='😍';
+ try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';u.rate=.95;let vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ar'));
+  if(vs.length)u.voice=vs[0];u.onend=stopTalk;speechSynthesis.cancel();speechSynthesis.speak(u);
+  setTimeout(stopTalk,Math.max(3500,t.length*95))}catch(e){setTimeout(stopTalk,3500)}}
+function stopTalk(){wave.classList.remove('talking');face.textContent='🌚'}
+function reply(q){q=q.toLowerCase();
+ if(q.includes('بحبك'))return 'وأنا بحبك أكتر يا ملاكي الصغير، النهاردة وبكره وكل سنة جاية.';
+ if(q.includes('زعلان')||q.includes('زعل'))return 'ما تزعليش يا قمري، زعلك بيوجع قلبي. حقك عليا، اضحكي بقى.';
+ if(q.includes('امتحان')||q.includes('مذاكر'))return 'ركزي يا بطلة، أنا واثق فيكي وهتعدي كل حاجة بتفوق بإذن الله.';
+ if(q.includes('وحشتني'))return 'وانتي وحشتيني أكتر، عشان كده جيتلك من المستقبل مخصوص.';
+ if(q.includes('مين'))return 'أنا أحمد وحيد، بس نسخة رقمية عملتها مخصوص عشان أكلمك في أي وقت.';
+ return 'سمعتك يا قمري. في النسخة الحقيقية هرد عليكي بالذكاء الاصطناعي بصوتي وطريقتي، وافتكر كل كلامنا.'}
+function ask(){let v=inp.value.trim();if(!v)return;inp.value='';speak(reply(v))}
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){speak('اكتبي سؤالك يا قمري، المتصفح ده مش بيسمع صوت.');return}
+ let r=new SR();r.lang='ar-EG';speech.textContent='بيسمعك... 🎙️';
+ r.onresult=e=>speak(reply(e.results[0][0].transcript));r.onerror=()=>speak('ما سمعتكيش كويس يا قمري، قولي تاني.');r.start()}
+function endCall(){speechSynthesis&&speechSynthesis.cancel();show('ring')}
+</script></body></html>
