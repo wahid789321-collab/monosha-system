@@ -117,11 +117,18 @@ if (!window.FIREBASE_CONFIG) {
     const text = $("adminMessageText").value.trim();
     if (!text) return;
     try {
+      const now = new Date();
+      const hh12 = now.getHours() % 12 || 12;
+      const date = `${now.getDate()} / ${now.getMonth() + 1} / ${now.getFullYear()} - ${hh12}:${String(now.getMinutes()).padStart(2, "0")} ${now.getHours() >= 12 ? "مساءً" : "صباحًا"}`;
       const ref = db.collection("users").doc("monosha");
-      const doc = await ref.get(); const data = doc.exists ? doc.data() : {};
+      const inboxRef = db.collection("users").doc("monoshaInbox");
+      const [doc, inboxDoc] = await Promise.all([ref.get(), inboxRef.get()]);
+      const data = doc.exists ? doc.data() : {};
       const inbox = data.inbox || [];
-      inbox.push({ text, date: new Date().toLocaleString("ar-EG") });
-      await ref.set({ inbox }, { merge: true });
+      if (!inbox.some(m => m.text === text)) inbox.push({ text, date });
+      const cloudInbox = (inboxDoc.exists && inboxDoc.data().inbox) || [];
+      if (!cloudInbox.some(m => m.text === text)) cloudInbox.push({ text, date });
+      await Promise.all([ref.set({ inbox }, { merge: true }), inboxRef.set({ inbox: cloudInbox }, { merge: true })]);
       $("adminMessageText").value = "";
       $("adminSendStatus").textContent = "وصلت رسالتك لمنوشة ✓";
     } catch(e) { $("adminSendStatus").textContent = "حصلت مشكلة، جرب تاني."; }
