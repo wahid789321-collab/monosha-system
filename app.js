@@ -565,7 +565,7 @@ function renderChat() {
   $("chatBox").scrollTop = $("chatBox").scrollHeight;
 }
 function inboxTime(m) {
-  const d = String((m && m.date) || "").replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c));
+  const d = String((m && m.date) || "").replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[\u200e\u200f\u061c]/g, "");
   const dm = d.match(/(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/);
   if (!dm) { const t = Date.parse(d); return isNaN(t) ? 0 : t; }
   const tm = d.match(/(\d+)\s*:\s*(\d+)/);
