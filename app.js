@@ -578,7 +578,7 @@ function renderInbox() {
   const entries = (state.inbox || []).map((m, i) => ({ m, i }));
   entries.sort((a, b) => (inboxTime(b.m) - inboxTime(a.m)) || (b.i - a.i));
   $("inboxList").innerHTML = entries.map(({ m, i }) =>
-    `<div class="envelope" onclick="toggleInbox(${i})"><div class="envelope-icon">💌</div><strong>رسالة من الباشمهندس</strong><small>دوسي عشان تفتحيها 💗</small><div class="status">${esc(m.date || "")}</div>
+    `<div class="envelope" onclick="toggleInbox(${i})"><div class="envelope-icon">💌</div><strong>رسالة من الباشمهندس</strong><small>دوسي عشان تفتحيها 💗</small><div class="status">${esc(String(m.date || "").replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)))}</div>
      <div class="envelope-body hidden" id="inbox${i}">${esc(m.text)}<br><button class="small-btn" onclick="event.stopPropagation();deleteInbox(${i})">مسح</button></div></div>`).join("") || "<p>لسه مفيش رسائل.</p>";
 }
 window.toggleInbox = i => $("inbox" + i).classList.toggle("hidden");
