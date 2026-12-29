@@ -572,7 +572,7 @@ function inboxTime(m) {
   let hh = tm ? +tm[1] : 23, mm = tm ? +tm[2] : 59;
   if (/مساء|عصر|\sم(\s|$)/.test(d) && hh < 12) hh += 12;
   if (/صباح|\sص(\s|$)/.test(d) && hh === 12) hh = 0;
-  return new Date(+dm[3], +dm[2] - 1, +dm[1], hh, mm).getTime();
+  const ymd = +dm[1] > 31 ? [+dm[1], +dm[2], +dm[3]] : [+dm[3], +dm[2], +dm[1]]; return new Date(ymd[0], ymd[1] - 1, ymd[2], hh, mm).getTime();
 }
 function renderInbox() {
   const entries = (state.inbox || []).map((m, i) => ({ m, i }));
