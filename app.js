@@ -706,7 +706,7 @@ $("summarizeBtn").onclick = () => {
 $("saveMessageBtn").onclick = async () => {
   const text = $("messageText").value.trim();
   if (!text) return;
-  state.messages.push({ text, date: new Date().toLocaleString("ar-EG") });
+  state.messages.push({ text, date: (()=>{const n=new Date();const h=n.getHours()%12||12;return `${n.getDate()} / ${n.getMonth()+1} / ${n.getFullYear()} - ${h}:${String(n.getMinutes()).padStart(2,"0")} ${n.getHours()>=12?"مساءً":"صباحًا"}`;})() });
   save(); renderAll();
   $("messageText").value = "";
   if (window.FIREBASE_CONFIG && window.firebase) {

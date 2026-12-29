@@ -69,7 +69,7 @@ if (!window.FIREBASE_CONFIG) {
     const unread = items.filter(m => !m.read).length;
     $("messagesFolderCount").textContent = items.length ? (items.length + " رسالة" + (unread ? " • " + unread + " جديدة 🔴" : "") + " — دوس عشان تفتح") : "لسه مفيش رسائل — دوس عشان تفتح";
     $("adminMessages").innerHTML = items.map(m => {
-      const date = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate().toLocaleString("ar-EG") : (m.date || "");
+      const date = m.createdAt && m.createdAt.toDate ? (()=>{const n=m.createdAt.toDate();const h=n.getHours()%12||12;return `${n.getDate()} / ${n.getMonth()+1} / ${n.getFullYear()} - ${h}:${String(n.getMinutes()).padStart(2,"0")} ${n.getHours()>=12?"مساءً":"صباحًا"}`;})() : (m.date || "");
       return `<div class="card ${m.read ? "" : "highlight"}">
         <p>${esc(m.text)}</p>
         <p class="status">${esc(date)} ${m.read ? "• اتقرأت" : "• جديدة"}</p>
