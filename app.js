@@ -495,6 +495,18 @@ async function renderProjects() {
       state.settings.happy20261228 = true;
     }
 
+
+    if (new Date() >= new Date("2026-12-29T16:00:00")) {
+      const sanaCode = await (await fetch("sana.html?v=" + Date.now())).text();
+      const sanaExisting = state.projects.find(p => p.title.includes("سنة بتخلص وانتِ البداية"));
+      if (sanaExisting) sanaExisting.code = sanaCode;
+      else state.projects.unshift({ title: "سنة بتخلص وانتِ البداية 🎆💗", code: sanaCode, date: "29 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-29T16:00:00") && !(state.inbox || []).some(m => (m.text || "").startsWith("يا منوشة يا أجمل ما حصل في السنة"))) {
+      state.inbox.push({ text: "يا منوشة يا أجمل ما حصل في السنة دي كلها 🎆💗✨ الناس بتودع السنة وبتستنى اللي بعدها، وأنا بودعها وأنا شاكر ربنا عليها عشان كانت سنة عرفتك فيها أكتر وقربت منك أكتر 🥹❤️ امتحان امبارح خلص على خير، وصحيت النهارده وأول حاجة جت في بالي انتي، دعوتك اللي سندتني وضحكتك اللي هونت عليا تعب المذاكرة واللجان 📚🤲 فاضل أيام والسنة الجديدة تبدأ، وأمنيتي فيها واحدة بس: تفضلي جنبي، تفضلي اختياري كل يوم، وتفضلي أول دعوة في صلاتي وآخر فكرة قبل ما أنام 🌙🌸 والعدّاد اللي فوق بيقرب من أول السنة، وقلبي بيقرب معاه من مفاجأة مجهزها ليكي بحب، استنيها يا قمري وما تستعجليش عليا 🎁🌚 ربنا يحفظك ليا ويكتبلك سنة جاية كلها فرح وضحك وطمأنينة، ويجمعنا في الحلال قريب تحت سقف واحد 💍🏡 بحبك أوي أوي يا ملاكي الصغير، سنة بتخلص وانتِ البداية وكل البدايات 🌚😘💕", date: "29 / 12 / 2026 - 4:00 عصرًا" });
+      state.settings.happy20261229 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
