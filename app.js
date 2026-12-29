@@ -570,8 +570,8 @@ function inboxTime(m) {
   if (!dm) { const t = Date.parse(d); return isNaN(t) ? 0 : t; }
   const tm = d.match(/(\d+)\s*:\s*(\d+)/);
   let hh = tm ? +tm[1] : 23, mm = tm ? +tm[2] : 59;
-  if (/مساء|عصر/.test(d) && hh < 12) hh += 12;
-  if (/صباح/.test(d) && hh === 12) hh = 0;
+  if (/مساء|عصر|\sم(\s|$)/.test(d) && hh < 12) hh += 12;
+  if (/صباح|\sص(\s|$)/.test(d) && hh === 12) hh = 0;
   return new Date(+dm[3], +dm[2] - 1, +dm[1], hh, mm).getTime();
 }
 function renderInbox() {
