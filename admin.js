@@ -125,9 +125,9 @@ if (!window.FIREBASE_CONFIG) {
       const [doc, inboxDoc] = await Promise.all([ref.get(), inboxRef.get()]);
       const data = doc.exists ? doc.data() : {};
       const inbox = data.inbox || [];
-      if (!inbox.some(m => m.text === text)) inbox.push({ text, date });
+      if (!inbox.some(m => m.text === text)) inbox.push({ text, date, ts: Date.now() });
       const cloudInbox = (inboxDoc.exists && inboxDoc.data().inbox) || [];
-      if (!cloudInbox.some(m => m.text === text)) cloudInbox.push({ text, date });
+      if (!cloudInbox.some(m => m.text === text)) cloudInbox.push({ text, date, ts: Date.now() });
       await Promise.all([ref.set({ inbox }, { merge: true }), inboxRef.set({ inbox: cloudInbox }, { merge: true })]);
       $("adminMessageText").value = "";
       $("adminSendStatus").textContent = "وصلت رسالتك لمنوشة ✓";
