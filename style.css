@@ -238,3 +238,14 @@ input::placeholder,textarea::placeholder{color:#6d28d9!important;opacity:1!impor
 
 /* Design B caption exact place: lower-left of cover, stacked calligraphy */
 .hero-photo-wrap span{inset-inline-start:auto;inset-inline-end:20px;bottom:54px;width:46%;text-align:center;font-size:3rem;line-height:1.15}
+
+/* Winter theme 2026-12-30: snow + icy countdown, no layout changes */
+#winterSnow{position:fixed;inset:0;pointer-events:none;z-index:60}
+.countdown-card{background:linear-gradient(160deg,rgba(240,249,255,.97),rgba(224,242,254,.97));color:#075985;border:2px solid #bae6fd;box-shadow:0 20px 44px rgba(2,132,199,.28);cursor:pointer}
+.countdown-card h2{color:#075985}
+.countdown div{background:#f0f9ff;color:#0369a1;border:1.5px solid #7dd3fc;box-shadow:0 8px 18px rgba(2,132,199,.16)}
+.countdown b{color:#075985}
+#newyearHint{margin:12px 0 0;font-weight:800;color:#0284c7}
+#newyearOverlay{position:fixed;inset:0;z-index:200;background:#020617}
+#newyearOverlay iframe{width:100%;height:100%;border:0}
+#newyearClose{position:fixed;top:14px;inset-inline-start:14px;z-index:201;background:rgba(2,6,23,.75);color:#fff;border:1.5px solid #7dd3fc;border-radius:999px;padding:10px 20px;font-weight:900;cursor:pointer}

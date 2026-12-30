@@ -878,4 +878,50 @@ $("chatSendBtn").onclick = sendChat;
 $("clearChatBtn").onclick = () => { state.chat = []; save(); $("chatBox").innerHTML = '<div class="chat-msg bot">أهلًا منوشة ✨ أنا مساعدك الذكي، اسأليني أي حاجة.</div>'; };
 $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
 
-(function(){function tick(){var el=document.getElementById("bigCountdown");if(!el)return;var d=new Date("2027-01-01T00:00:00")-new Date();if(d<0)d=0;var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;el.innerHTML="<div><b>"+days+"</b>يوم</div><div><b>"+h+"</b>ساعة</div><div><b>"+m+"</b>دقيقة</div><div><b>"+sec+"</b>ثانية</div>"}tick();setInterval(tick,1000)})();
+(function(){
+  var TARGET=new Date("2027-01-01T00:00:00").getTime();
+  function remaining(){return TARGET-Date.now();}
+  function openSurprise(){
+    if(document.getElementById("newyearOverlay"))return;
+    var ov=document.createElement("div");ov.id="newyearOverlay";
+    ov.innerHTML='<button id="newyearClose">إغلاق ✕</button><iframe src="newyear-preview.html?v=winter1" allow="autoplay" title="مفاجأة رأس السنة"></iframe>';
+    document.body.appendChild(ov);
+    document.getElementById("newyearClose").onclick=function(){ov.remove();};
+  }
+  function tick(){
+    var el=document.getElementById("bigCountdown");if(!el)return;
+    var d=remaining();if(d<0)d=0;
+    var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+    el.innerHTML="<div><b>"+days+"</b>يوم</div><div><b>"+h+"</b>ساعة</div><div><b>"+m+"</b>دقيقة</div><div><b>"+sec+"</b>ثانية</div>";
+    var hint=document.getElementById("newyearHint");
+    if(hint)hint.textContent=remaining()>0?"❄️ دوسي هنا تعرفي فاضل قد إيه على المفاجأة":"🎆 المفاجأة فتحت، دوسي هنا تدخليها يا ملاكي";
+    if(remaining()<=0&&!localStorage.getItem("newyearSurpriseOpened2027")){
+      localStorage.setItem("newyearSurpriseOpened2027","1");openSurprise();
+    }
+  }
+  var card=document.getElementById("countdownCard");
+  if(card){
+    var onTap=function(){
+      if(remaining()<=0){openSurprise();return;}
+      var d=remaining(),days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+      var hint=document.getElementById("newyearHint");
+      if(hint)hint.textContent="❄️ فاضل "+days+" يوم و"+h+" ساعة و"+m+" دقيقة و"+sec+" ثانية على المفاجأة يا ملاكي 🌚";
+    };
+    card.addEventListener("click",onTap);
+    card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();onTap();}});
+  }
+  tick();setInterval(tick,1000);
+  // light winter snow, pointer-events none
+  var cv=document.createElement("canvas");cv.id="winterSnow";document.body.appendChild(cv);
+  var ctx=cv.getContext("2d"),flakes=[];
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+  resize();addEventListener("resize",resize);
+  for(var i=0;i<90;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.35+Math.random()*.9,ph:Math.random()*6.28});
+  (function snow(t){
+    ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle="rgba(255,255,255,.9)";
+    for(var j=0;j<flakes.length;j++){var f=flakes[j];f.y+=f.s;f.x+=Math.sin(t/900+f.ph)*.35;
+      if(f.y>cv.height+4){f.y=-4;f.x=Math.random()*cv.width;}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();}
+    requestAnimationFrame(snow);
+  })(0);
+})();
