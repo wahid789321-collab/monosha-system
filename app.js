@@ -507,6 +507,18 @@ async function renderProjects() {
       state.settings.happy20261229 = true;
     }
 
+
+    if (new Date() >= new Date("2026-12-30T16:00:00")) {
+      const bakhtCode = await (await fetch("bakht.html?v=" + Date.now())).text();
+      const bakhtExisting = state.projects.find(p => p.title.includes("يا بخت عمري بيكي"));
+      if (bakhtExisting) bakhtExisting.code = bakhtCode;
+      else state.projects.unshift({ title: "يا بخت عمري بيكي 💗", code: bakhtCode, date: "30 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-30T16:00:00") && !(state.inbox || []).some(m => (m.text || "").startsWith("يا منوشة يا بخت عمري كله بيكي"))) {
+      state.inbox.push({ text: "يا منوشة يا بخت عمري كله بيكي 🌚💗✨ قريت كلامك امبارح وقلبي ما عرفش يرد بكلمة واحدة، فعملتلك مشروع النهاردة رد عليكي سلايد سلايد 🥹❤️ انتِ قولتي يا بخت قلبي بيك، وأنا بقولك يا بخت أيامي إن ضحكتك فيها، ويا بخت بكره إنه هيبدأ وانتِ أول دعوة فيه 🤲🌸 بكره امتحاني والمذاكرة واخدة وقتي، بس انتِ واخدة قلبي كله، ودعوتك هي السند اللي بيهون عليا تعب الليالي دي 📚💪 فاضل يوم والسنة الجديدة تبدأ، وأمنيتي فيها ما اتغيرتش: تفضلي جنبي، تفضلي اختياري الثابت، وتفضلي النعمة اللي بحمد ربنا عليها كل يوم 🫂🔐 استني مفاجأة أول السنة يا قمري، العدّاد بيقرب وقلبي بيجهزلك حاجة تليق بيكي 🎁🎆 ربنا يحفظك ليا ويفرح قلبك ويجمعنا في الحلال قريب تحت سقف واحد 💍🏡 بحبك أوي أوي يا ملاكي الصغير، يا بخت عمري بيكي 🌚😘💕", date: "30 / 12 / 2026 - 4:00 عصرًا" });
+      state.settings.happy20261230 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
