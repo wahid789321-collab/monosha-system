@@ -106,14 +106,14 @@ addEventListener('pointerdown',()=>{[countAudio,fwAudio].forEach(a=>{a.muted=tru
 function pad(n){return String(n).padStart(2,'0')}
 function tick(){
   let diff=(testEnd?testEnd-Date.now():target-Date.now());
-  if(diff<=10450&&diff>0&&!countPlayed){countPlayed=true;try{countAudio.currentTime=0;countAudio.play().catch(()=>{});}catch(e){}}
+  if(diff<=10000&&diff>0&&!countPlayed){countPlayed=true;try{countAudio.currentTime=0;countAudio.play().catch(()=>{});}catch(e){}}
   if(diff<=0){diff=0;if(!done){done=true;$('testBtn').style.display='none';$('openBtn').style.display='block';boom();}}
   const sec=Math.ceil(diff/1000);
   const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60;
   $('d').textContent=d;$('h').textContent=h;$('m').textContent=m;$('s').textContent=s;
   $('count').textContent=(d>0?d+'d ':'')+pad(h)+':'+pad(m)+':'+pad(s);
 }
-setInterval(tick,250);tick();
+setInterval(tick,50);tick();
 $('testBtn').onclick=()=>{testEnd=Date.now()+20000;done=false;countPlayed=false;$('openBtn').style.display='none';$('testBtn').textContent='العدّاد شغال… استنى الفرقعة 🎆';tick();};
 function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);}
 $('openBtn').onclick=()=>{go('s2');boom();setTimeout(boom,700);setTimeout(boom,1400);};
