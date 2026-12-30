@@ -249,3 +249,25 @@ input::placeholder,textarea::placeholder{color:#6d28d9!important;opacity:1!impor
 #newyearOverlay{position:fixed;inset:0;z-index:200;background:#020617}
 #newyearOverlay iframe{width:100%;height:100%;border:0}
 #newyearClose{position:fixed;top:14px;inset-inline-start:14px;z-index:201;background:rgba(2,6,23,.75);color:#fff;border:1.5px solid #7dd3fc;border-radius:999px;padding:10px 20px;font-weight:900;cursor:pointer}
+
+/* Design 8: light sky winter 2026-12-30 */
+:root{--violet:#1d5c8a;--violet2:#2f7fb8;--pink:#5b84a6;--bg:#a8d4f0;--card:rgba(210,235,250,.82);--border:rgba(255,255,255,.85);--text:#123a5c;--muted:#2c5a7d}
+body{background:linear-gradient(180deg,#8ec9ee 0%,#a8d4f0 45%,#c3e2f7 100%);color:#123a5c}
+body::after{content:"";position:fixed;left:0;right:0;bottom:-30px;height:70px;background:radial-gradient(180px 55px at 15% 100%,#fff 60%,transparent 61%),radial-gradient(240px 65px at 55% 100%,#fff 60%,transparent 61%),radial-gradient(200px 55px at 88% 100%,#fff 60%,transparent 61%);pointer-events:none;z-index:1;opacity:.95}
+.sidebar{background:rgba(190,224,247,.75);border-inline-end:1.5px solid rgba(255,255,255,.9)}
+.nav-btn{color:#123a5c}
+.nav-btn:hover{background:rgba(255,255,255,.55)}
+.nav-btn.active{background:linear-gradient(135deg,#1d5c8a,#5b84a6);color:#fff;box-shadow:0 10px 26px rgba(29,92,138,.35)}
+.card,.login-card,.countdown-card{position:relative;background:rgba(205,232,249,.88);border:1.5px solid rgba(255,255,255,.95);color:#123a5c;box-shadow:0 16px 36px rgba(29,92,138,.18)}
+.card::before,.login-card::before,.countdown-card::before{content:"";position:absolute;top:-13px;left:4%;right:4%;height:24px;background:radial-gradient(26px 15px at 8% 70%,#fff 62%,transparent 63%),radial-gradient(34px 18px at 28% 65%,#fff 62%,transparent 63%),radial-gradient(28px 15px at 50% 72%,#fff 62%,transparent 63%),radial-gradient(36px 18px at 72% 65%,#fff 62%,transparent 63%),radial-gradient(26px 15px at 92% 70%,#fff 62%,transparent 63%);pointer-events:none;z-index:2}
+.countdown-card{background:rgba(190,224,247,.92);border:2px solid #1d5c8a}
+.countdown-card h2{color:#123a5c}
+.countdown div{background:#7d9db5;color:#fff;border:1.5px solid rgba(255,255,255,.8)}
+.countdown b{color:#fff}
+#newyearHint{color:#1d5c8a}
+input,textarea,select{background:rgba(255,255,255,.75);border:1.5px solid rgba(255,255,255,.95);color:#123a5c}
+input::placeholder,textarea::placeholder{color:#5b84a6}
+.btn.gold{background:linear-gradient(135deg,#1d5c8a,#5b84a6);color:#fff;box-shadow:0 12px 30px rgba(29,92,138,.35)}
+.btn.outline{background:rgba(255,255,255,.65);color:#123a5c;border:1.5px solid #fff}
+.logo{background:radial-gradient(circle at 35% 30%,#fff7cc,#f5d76e 55%,#e8b93e);box-shadow:0 16px 36px rgba(232,185,62,.45)}
+.page header p,.subtitle,.hint,.brand span{color:#2c5a7d}
