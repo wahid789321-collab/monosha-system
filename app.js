@@ -519,6 +519,18 @@ async function renderProjects() {
       state.settings.happy20261230 = true;
     }
 
+
+    if (new Date() >= new Date("2026-12-31T16:00:00")) {
+      const khatmCode = await (await fetch("khatm.html?v=" + Date.now())).text();
+      const khatmExisting = state.projects.find(p => p.title.includes("بختم السنة بيكي"));
+      if (khatmExisting) khatmExisting.code = khatmCode;
+      else state.projects.unshift({ title: "بختم السنة بيكي 🎆💗", code: khatmCode, date: "31 / 12 / 2026" });
+    }
+    if (new Date() >= new Date("2026-12-31T16:00:00") && !(state.inbox || []).some(m => (m.text || "").startsWith("يا منوشة يا ختام السنة"))) {
+      state.inbox.push({ text: "يا منوشة يا ختام السنة وأجمل بداية ليها 🎆🌚💗 النهاردة آخر يوم في السنة، والناس بتودعها وبتستنى اللي جاية، وأنا بودعها وأنا شاكر ربنا عليها عشان كانت سنة ضحكتك فيها ودعوتك سندتني في تعب الامتحانات والسهر 📚🤲 بختم السنة بيكي يا ملاكي الصغير، وببدأ اللي جاية بيكي بردو، لأنك أول دعوة في صلاتي وآخر فكرة قبل ما أنام وأجمل ما حصل في عمري كله 🥹❤️ العدّاد بيقرب من أول السنة وقلبي بيقرب معاه من مفاجأة مجهزها ليكي بحب، استنيها يا قمري وما تستعجليش عليا 🎁🎇 ربنا يحفظك ليا ويكتبلك سنة جاية كلها فرح وضحك وطمأنينة، ويجمعنا في الحلال قريب تحت سقف واحد 💍🏡 بحبك أوي أوي يا منوشة، بختم السنة بيكي وكل سنة وانتِ عمري 🌚😘💕", date: "31 / 12 / 2026 - 4:00 عصرًا" });
+      state.settings.happy20261231 = true;
+    }
+
     if (new Date() >= new Date("2026-12-21T00:00:00")) {
       const sorryCode = await (await fetch("sorry.html?v=" + Date.now())).text();
       const sorryExisting = state.projects.find(p => p.title.includes("متزعليش مني"));
