@@ -4,9 +4,9 @@
 <title>مفاجأة رأس السنة 🌚🎆</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-body{min-height:100vh;background:radial-gradient(1000px 600px at 50% -10%,#3b0764,#0b0620 60%,#05030f);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+body{min-height:100vh;background:radial-gradient(1000px 600px at 50% -10%,#3b0764,#0b0620 60%,#05030f);color:#fff;display:flex;align-items:flex-start;justify-content:center;padding:28px 20px 40px;overflow-x:hidden}
 #fw{position:fixed;inset:0;pointer-events:none;z-index:0}
-.stage{position:relative;z-index:1;width:100%;max-width:680px;text-align:center}
+.stage{position:relative;z-index:2;margin:0 auto;width:100%;max-width:680px;text-align:center}
 .screen{display:none;animation:fade .7s ease}
 .screen.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -17,7 +17,7 @@ h1{font-size:34px;font-weight:900;text-shadow:0 0 24px #a855f7}
 .units div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px;min-width:70px}
 .units b{font-size:28px;display:block;color:#fff}
 .units span{font-size:12px;color:#ddd6fe}
-button{background:linear-gradient(90deg,#ec4899,#a855f7,#f59e0b);color:#fff;border:none;border-radius:999px;padding:16px 46px;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 12px 34px rgba(236,72,153,.45);transition:.25s}
+button{position:relative;z-index:3;background:linear-gradient(90deg,#ec4899,#a855f7,#f59e0b);color:#fff;border:none;border-radius:999px;padding:16px 46px;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 12px 34px rgba(236,72,153,.45);transition:.25s}
 button:hover{transform:scale(1.05)}
 .test{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);font-size:16px;padding:12px 30px;margin-top:16px}
 #openBtn{display:none;margin:26px auto 0;animation:pulse 1.2s infinite}
@@ -35,7 +35,7 @@ box-shadow:0 0 34px rgba(34,211,238,.65),inset 0 0 34px rgba(168,85,247,.55);dis
 @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.06)}}
 .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:30px 24px;backdrop-filter:blur(6px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .happy{font-size:21px;line-height:2.15;font-weight:700;text-align:center;white-space:pre-wrap}
-.next{margin-top:26px}
+.next{margin-top:26px;position:sticky;bottom:14px;z-index:5}
 .player{display:flex;align-items:center;gap:16px;direction:ltr;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:14px 18px;margin:22px auto;max-width:520px}
 #playBtn{width:64px;height:64px;border-radius:50%;padding:0;font-size:26px;flex:0 0 auto}
 .wave{flex:1;display:flex;align-items:center;gap:3px;height:56px;overflow:hidden}
@@ -45,6 +45,7 @@ box-shadow:0 0 34px rgba(34,211,238,.65),inset 0 0 34px rgba(168,85,247,.55);dis
 .time{font-size:14px;color:#e9d5ff;min-width:86px}
 .note{font-size:13px;color:#c4b5fd;margin-top:14px;line-height:1.8}
 .final{font-size:23px;line-height:2.1;font-weight:800}
+@media (max-width:520px){.ring{width:150px;height:150px;font-size:58px}.holoWrap{padding:14px 0 4px}h1{font-size:28px}.happy{font-size:19px;line-height:2}.sub{font-size:16px}}
 .float{position:fixed;top:-40px;pointer-events:none;z-index:0;opacity:.9}
 </style></head><body>
 <canvas id="fw"></canvas>
@@ -102,12 +103,11 @@ const target=new Date('2027-01-01T00:00:00');
 let testEnd=null,done=false,countPlayed=false,lastFw=0;
 const countAudio=document.getElementById('countAudio'),fwAudio=document.getElementById('fwAudio');
 function playFw(){const now=Date.now();if(now-lastFw<3000)return;lastFw=now;try{fwAudio.currentTime=0;fwAudio.play().catch(()=>{});}catch(e){}}
-addEventListener('pointerdown',()=>{[countAudio,fwAudio].forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false;}).catch(()=>{a.muted=false;});});},{once:true});
 function pad(n){return String(n).padStart(2,'0')}
 function tick(){
   let diff=(testEnd?testEnd-Date.now():target-Date.now());
   if(diff<=10000&&diff>0&&!countPlayed){countPlayed=true;try{countAudio.currentTime=0;countAudio.play().catch(()=>{});}catch(e){}}
-  if(diff<=0){diff=0;if(!done){done=true;$('testBtn').style.display='none';$('openBtn').style.display='block';boom();}}
+  if(diff<=0){diff=0;$('testBtn').style.display='none';$('openBtn').style.display='block';if(!done){done=true;try{boom();}catch(e){}}}
   const sec=Math.ceil(diff/1000);
   const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60;
   $('d').textContent=d;$('h').textContent=h;$('m').textContent=m;$('s').textContent=s;
@@ -116,8 +116,8 @@ function tick(){
 setInterval(tick,50);tick();
 $('testBtn').onclick=()=>{testEnd=Date.now()+20000;done=false;countPlayed=false;$('openBtn').style.display='none';$('testBtn').textContent='العدّاد شغال… استنى الفرقعة 🎆';tick();};
 function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);}
-$('openBtn').onclick=()=>{go('s2');boom();setTimeout(boom,700);setTimeout(boom,1400);};
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go);if(b.dataset.go==='s3')boom();});
+$('openBtn').addEventListener('click',()=>{go('s2');try{boom();setTimeout(boom,700);setTimeout(boom,1400);}catch(e){}});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);if(b.dataset.go==='s3'){try{boom();}catch(e){}}}));
 // fireworks
 const cv=$('fw'),ctx=cv.getContext('2d');let parts=[];
 function size(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',size);size();
@@ -150,7 +150,7 @@ voice.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(voice.currentT
 voice.addEventListener('play',()=>{$('playBtn').textContent='⏸';wave.classList.add('playing');});
 voice.addEventListener('pause',()=>{$('playBtn').textContent='▶';wave.classList.remove('playing');});
 voice.addEventListener('ended',()=>{$('playBtn').textContent='▶';wave.classList.remove('playing');$('cur').textContent='0:00';boom();});
-$('playBtn').onclick=()=>{if(voice.paused)voice.play().catch(()=>{});else voice.pause();};
+$('playBtn').addEventListener('click',()=>{if(voice.paused)voice.play().catch(()=>{});else voice.pause();});
 </script>
 <style>body{background:linear-gradient(180deg,#082f49,#0c4a6e 45%,#164e63)!important}#winterSnow{position:fixed;inset:0;pointer-events:none;z-index:50}</style>
 <script>

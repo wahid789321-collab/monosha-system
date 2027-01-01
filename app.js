@@ -896,7 +896,7 @@ $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendCha
   function openSurprise(){
     if(document.getElementById("newyearOverlay"))return;
     var ov=document.createElement("div");ov.id="newyearOverlay";
-    ov.innerHTML='<button id="newyearClose">إغلاق ✕</button><iframe src="newyear-preview.html?v=winter1" allow="autoplay" title="مفاجأة رأس السنة"></iframe>';
+    ov.innerHTML='<button id="newyearClose">إغلاق ✕</button><iframe src="newyear-preview.html?v=fix2027" allow="autoplay" title="مفاجأة رأس السنة"></iframe>';
     document.body.appendChild(ov);
     document.getElementById("newyearClose").onclick=function(){ov.remove();};
   }
