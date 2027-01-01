@@ -583,18 +583,24 @@ async function renderProjects() {
      <iframe id="projectFrame${i}" class="preview hidden" sandbox="allow-scripts" allow="autoplay; fullscreen" title="${esc(p.title)}"></iframe></div>`).join("");
 }
 let projectAudio = null;
+let projectAudioIndex = -1;
 window.fullscreenProject = i => {
   openProject(i);
   const frame = $("projectFrame" + i);
   if (frame.requestFullscreen) frame.requestFullscreen();
   try {
-    if (projectAudio) { projectAudio.pause(); projectAudio = null; }
+    // One song only: re-tapping the same project must not create/restart audio.
+    if (projectAudio && projectAudioIndex === i) {
+      if (projectAudio.paused) projectAudio.play().catch(() => {});
+      return;
+    }
+    if (projectAudio) { projectAudio.pause(); projectAudio = null; projectAudioIndex = -1; }
     const m = state.projects[i].code.match(/data:audio\/[^"']+/);
-    if (m) { projectAudio = new Audio(m[0]); projectAudio.loop = true; projectAudio.play().catch(() => {}); }
+    if (m) { projectAudio = new Audio(m[0]); projectAudio.loop = true; projectAudioIndex = i; projectAudio.play().catch(() => {}); }
   } catch (e) {}
 };
 document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement && projectAudio) { projectAudio.pause(); projectAudio = null; }
+  if (!document.fullscreenElement && projectAudio) { projectAudio.pause(); projectAudio = null; projectAudioIndex = -1; }
 });
 window.openProject = i => {
   const frame = $("projectFrame" + i);
