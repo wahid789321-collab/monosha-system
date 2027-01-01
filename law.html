@@ -51,8 +51,7 @@ const slides=[
 let i=0,timer,songStarted=false;
 const textEl=document.getElementById('text'),btn=document.getElementById('next'),dots=document.getElementById('dots');
 let audio;
-function startSong(){
- if(songStarted)return; songStarted=true;
+function startSong(){ if(window.parent!==window)return; if(songStarted)return; songStarted=true;
  audio=new Audio(window.LAW_AUDIO);audio.loop=true;audio.play().catch(()=>{songStarted=false;});
 }
 startSong();

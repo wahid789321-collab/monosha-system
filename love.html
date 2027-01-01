@@ -35,7 +35,7 @@ button:active{transform:scale(.95)}
 <script>
 const song=document.getElementById('song');
 if(window.LOVE_AUDIO)song.src=window.LOVE_AUDIO;
-const tryPlay=()=>song.play().catch(()=>{});
+const tryPlay=()=>{if(window.parent!==window||!song.paused)return;song.play().catch(()=>{});};
 tryPlay();
 
 const slides=[
